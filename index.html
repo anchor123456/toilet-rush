@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#132d36">
   <meta name="description" content="会议可以等，膀胱不可以。躲开同事和咖啡，冲过十二个离谱场景，在最后一秒保住体面。">
-  <title>憋不住啦！ · 十二关奇遇篇</title>
+  <title>憋不住啦！ · 门口有戏 · 十二关奇遇篇</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2378e6bd'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23132d36'%3EWC%3C/text%3E%3C/svg%3E">
   <style>
 :root{color-scheme:dark;--ink:#17343b;--night:#132d36;--mint:#8aefc5;--coral:#ff7e71;--paper:#f3fcf7;--yellow:#ffd56d;--muted:#a3b8bd;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-synthesis:none}
@@ -234,6 +234,258 @@
 .evidence-v3[data-signal=open]{color:#17573e;font-weight:bold}
 .event-toast{white-space:normal;width:max-content;max-width:90%;text-align:center}
 
+/* Door Stories • stage, records and input layout */
+:root{--hunter:#174742;--newink:#15353b;--foam:#eef7e9;--cream:#fffbec;--biscuit:#ffda80}
+button{font-family:inherit;cursor:pointer}button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #ea9430;outline-offset:3px}
+body{background-color:#123037;background-image:radial-gradient(circle at 50% 38%,#225053 2%,#122e35 73%),radial-gradient(#acc9bf22 1px,transparent 1px);background-attachment:fixed}
+.masthead{height:76px;max-width:1100px}.brand-sub{letter-spacing:2px}.masthead-tagline{color:#bdcfc9}
+.book-short{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#d0ffe2;font-size:14px;font-weight:bold;border:1px solid #68978e;background:#234b4b;border-radius:10px;padding:0 12px}
+.book-short svg{height:20px;width:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.book-short:hover{background:#30635c}.tools{align-items:stretch}
+.game-machine{width:min(100%,1080px,max(675px,calc((100dvh - 292px)*1.6129)));min-width:0;max-width:1080px}
+.hud{min-height:85px;padding:12px 21px;align-items:center}
+body[data-game=road] .game-machine{width:min(100%,1140px,max(580px,calc((100dvh - 214px)*1.6129)));max-width:1140px}
+body[data-game=story] .game-machine,body[data-game=end] .game-machine{width:min(100%,1020px)}
+body:not([data-game=intro]) .machine-footer,body:not([data-game=intro]) .page-footer,body:not([data-game=road]) .touch-controls{display:none!important}
+.campaign-footer{min-height:79px;padding:10px 16px}.campaign-tabs button{border-radius:7px;min-height:30px}
+.level-tab:disabled{color:#617972;background:#e6f0e9;opacity:.62}.page-footer{margin-top:20px}
+#road-info{display:flex;align-items:center;background:#153e40;color:#f5faeb;font-size:14px;gap:12px;line-height:1.4;padding:6px 15px}
+#road-info strong{color:#ffda81;white-space:nowrap}#road-info span{letter-spacing:.1px}
+.intro-overlay{padding:5.5% 6%;background:linear-gradient(100deg,#fbf8e9 15%,#f5f9e9 47%,#f0f9e6bc 76%,#a9e1c26e)}
+.intro-overlay:before{content:"";position:absolute;inset:0;background:radial-gradient(#25443d18 1px,transparent 1.5px) 0 0/8px 8px;mask-image:linear-gradient(90deg,transparent 25%,#222)}
+.intro-copy{width:55%}.intro-copy h1{font-size:clamp(38px,min(5.4vw,7.1vh),77px);letter-spacing:-.035em;margin:0 0 16px;line-height:1.14}
+.intro-copy>p{max-width:336px;font-size:clamp(14px,1.4vw,17px);line-height:1.6;color:#395755;margin-bottom:20px}
+.intro-copy .ticket{display:none}.chapter-tag{display:inline-flex;gap:6px;font-size:14px;letter-spacing:1px;margin:0 0 15px;color:#1c6953;font-weight:800;align-items:center}.chapter-tag:before{content:"";width:10px;height:10px;border:2px solid #213e37;background:#ff775e;border-radius:50%}
+.intro-controls{color:#385955;font-size:12px;margin-top:21px}.intro-art{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:49%;pointer-events:none}
+.poster{width:100%;height:auto;display:block;filter:drop-shadow(5px 7px 0 #20434222)}
+#start-button{background:#93edc0;padding-inline:25px;min-height:48px;font-size:17px}
+#start-button:hover{background:#ffdb83}
+body[data-game=story] .drama-panel{padding:clamp(16px,2.3vw,29px);background-color:#f5f6e8}
+body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(24px,3.1vw,37px);line-height:1.2;color:#13363a;margin:3px 0}
+.drama-head p{font-size:16px;line-height:1.55}.drama-place h3{font-size:18px}
+.drama-panel .drama-place{border-radius:12px;border:1.5px solid #4c7068;padding:15px;background-color:#fffcf0}
+.drama-place .place-clue{font-size:15px;line-height:1.55;background:#ecf3e6}
+.drama-panel .drama-btn{font-size:14px;line-height:1.24;border:1.5px solid #55736d;border-radius:8px;min-height:38px;padding:7px 11px;color:#153b3c;background:#fffcf2;font-weight:700;white-space:normal}
+.drama-panel button:disabled{opacity:.6}.drama-panel .drama-btn:enabled:hover{background:#f7d881}
+.drama-btn[data-drama=pick],.drama-btn[data-drama=polite],.drama-btn[data-drama=enter],.drama-btn[data-drama=resume]{background:#9fe9c4}
+.drama-btn[data-drama=rude]{background:#ffe6d7;color:#972e1a;border-color:#be795a}
+.drama-btn[data-drama=assist]{background:#ffe1a0}.drama-btn[data-drama=auto]{background:#224747;color:white}
+.drama-btn[data-drama=auto]:enabled:hover{color:#143432}
+.queue-top,.door-line,.guard,.waiting-live{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.queue-tip{margin:6px 0 12px;line-height:1.5;font-size:15px;color:#305250}
+.queue-top .grace{background:#ffdf95;box-shadow:2px 3px 0 #163b383b;border:1.5px solid #394432;border-radius:10px;display:grid;gap:3px;padding:8px 13px;text-align:center;flex-shrink:0;color:#524321}.grace b{font-size:17px;line-height:1.1}.grace span{font-size:11px;font-weight:650}
+.drama-doors{gap:11px}.drama-panel .drama-stall{padding:10px;border-radius:12px;border-color:#97b2a6;background:#fffcf0;position:relative;min-width:0}
+.drama-panel .drama-stall[data-selected=true]{background:#eeffe8;border-color:#22705b;box-shadow:0 0 0 2px #257458}
+.drama-panel .drama-door{display:flex;justify-content:center;min-height:84px;align-items:center;padding:8px 0 11px;gap:10px;border-width:2px 2px 6px;border-radius:7px}
+.drama-stall[data-attitude=angry] .drama-door{background-color:#ffc5a6}
+.drama-stall[data-open=true] .drama-door{background:linear-gradient(112deg,#85e9b4 0 68%,#13423d 69%)}
+.drama-door .door-number{font:900 27px/1 Consolas,monospace}.drama-door .door-lock{font-size:14px;padding:4px 8px;line-height:1.1}
+.under-door{position:absolute;bottom:-3px;width:51px;display:flex;justify-content:center;gap:5px;left:calc(50% - 25px)}
+.under-door i{display:block;width:15px;height:10px;background:#374854;border:1.5px solid #17343c;border-radius:9px 9px 2px 2px;transform:rotate(-12deg)}
+.under-door i+i{transform:rotate(12deg)}[data-open=true] .under-door{display:none}
+.door-meta{font-weight:750;text-align:center;font-size:13px;color:#345850}
+[data-open=true] .door-meta,[data-selected=true] .door-meta{color:#0a704c}
+.drama-panel .door-clue{font-size:14px;min-height:24px;margin:0;line-height:1.5;flex:1;color:#284648}
+.drama-panel .door-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(89px,1fr));gap:5px}
+.drama-panel .door-actions button{min-width:0;padding-inline:5px;font-size:13px}.drama-stall[data-guess=true] [data-drama=predict],.locked{background:#ffe39e;color:#603b04}.locked{display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:13px;font-weight:800}
+.drama-panel .drama-cues{display:grid;gap:8px;margin-top:13px;border:none;background:transparent;padding:0}
+.guard{justify-content:flex-start;align-items:baseline;font-size:14px;color:#3e5b52}.guard strong{color:#133d38}
+.drama-panel .drama-actions{display:flex;flex-wrap:wrap;gap:7px}.drama-panel .drama-actions button{flex:1 1 auto}
+.door-line{background:#173f40;color:#faffed;border-radius:12px;border:1px solid #0e3332;margin:12px 0 0;padding:10px 14px;justify-content:flex-start;min-height:77px}
+.door-line b{font-size:13px;color:#ffdc88}.door-line p{margin:3px 0 0;font-size:15px;line-height:1.5}
+.door-line .drama-btn{flex-shrink:0;background:none;color:#c8e8d9;border:1px solid #7aa193;min-height:32px;font-size:13px;margin-left:auto}
+.door-line .drama-btn:enabled:hover{color:#203932}.door-aside{font-size:13px;color:#64431b;background:#ffeac2;margin-top:6px;border-radius:7px;padding:6px 10px}
+.door-history{padding:10px 14px;max-height:220px;overflow:auto;background:#e0eddf;border-radius:10px;margin-top:6px}.door-history p{font-size:14px;line-height:1.6;margin:4px 0}
+.portrait-v4{width:57px;aspect-ratio:1;flex-shrink:0;border-radius:50%;background:#ffdea0;overflow:hidden;align-self:center;border:2px solid #173b3a}
+.portrait-v4 svg{display:block;width:100%}.field-speech{display:grid;grid-template-columns:66px 1fr;align-items:center;column-gap:10px}
+.field-speech .portrait-v4{grid-column:1;grid-row:1/3}.field-speech>.evidence-v3{grid-column:1/-1}
+.field-speech b{align-self:end}.field-speech>p{align-self:start;line-height:1.5}
+.waiting-live{padding:11px 14px;border:1px dashed #5b7869;border-radius:12px;font-size:14px;font-weight:bold;background:#ecf5de}.waiting-live .queue-wait-progress{flex:1;margin:0}
+@media(prefers-reduced-motion:no-preference){
+ .portrait-v4{animation:arrival .21s ease-out}
+ [data-attitude=flustered] .under-door i,[data-attitude=angry] .under-door i{animation:shuffle .35s alternate infinite}
+ [data-open=true] .drama-door{animation:ajar .23s ease-out}
+ @keyframes arrival{from{transform:translateY(3px) rotate(-7deg)}}
+ @keyframes shuffle{to{transform:translate(4px,-2px)}}
+ @keyframes ajar{from{transform:scaleX(.8);transform-origin:left}}
+}
+#album{max-width:min(680px,96vw);width:650px;border:2px solid #0f3034;border-radius:19px;background:#f5f7e9;color:#193638;padding:0;box-shadow:8px 9px 0 #061c2259;max-height:92dvh}
+#album[open]{display:flex;flex-direction:column}#album::backdrop{background:#0b232ada;backdrop-filter:blur(3px)}
+.album-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:18px 22px;color:#fffdf4;background:#173e40}
+.album-head h2,.theatre h3{font-size:27px;line-height:1.32;margin:3px 0 0;letter-spacing:-.02em}.album-head small{color:#bdeed2;letter-spacing:2px;font-size:11px}
+.album-x{border:1px solid #91aba2;background:none;color:#fafae8;border-radius:50%;width:38px;height:38px;font-size:24px;line-height:1}
+.album-scroll{overflow:auto;padding:0 20px 21px;overscroll-behavior:contain;min-height:0}
+.book-tabs{display:flex;flex-wrap:nowrap;gap:6px;position:sticky;top:0;background:#f5f7e9;padding:14px 0 10px;z-index:2}
+.book-tabs button{border:1px solid #88a69b;border-radius:8px;background:#fdfcf0;color:#22453f;font-size:14px;flex:1;padding:9px 3px;font-weight:750;min-height:38px}.book-tabs [aria-pressed=true]{background:#1d6756;color:#fff;border-color:#1d6756}
+.book-inside{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 14px}.book-inside span,.book-foot{font-size:13px;line-height:1.55;color:#486761}.book-foot{margin:12px 0 0}
+.recordlist>*{display:grid;grid-template-columns:1.4fr 1fr 1fr .53fr;padding:10px 9px;align-items:center;width:100%;gap:5px;text-align:right;border:0;border-bottom:1px solid #d6e0d5;background:none;border-radius:0;color:#1c4041;font-size:14px;font-variant-numeric:tabular-nums}
+.recordlist>* :first-child{text-align:left}.recordlist small{color:#568378;font:700 12px monospace}.recordlist button:disabled{opacity:.64}.recordlist button:enabled:hover{background:#cef4d9}.recordlist div{background:#e5eddc;border-radius:6px}
+.stamp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stamp-list article{display:flex;align-items:center;text-align:left;gap:11px;padding:12px;background:#fffdf1;border:1px dashed #c3d0c3;border-radius:12px}
+.stamp-list i{font-style:normal;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:3px double #91a4a0;font-size:19px;font-weight:850;color:#6a8a84;flex-shrink:0;transform:rotate(-9deg)}
+.stamp-list article.earned{border:1px solid #85b8a1;background:#e3f5de}.stamp-list .earned i{color:#9a4628;border-color:#b76b37;background:#ffd997}
+.stamp-list b{font-size:15px}.stamp-list p{font-size:13px;margin:4px 0 0;line-height:1.5;color:#4d635c}
+.theatre{background:#ffe6aa;border:1.5px solid #725c32;border-radius:12px;padding:25px;margin-top:12px}.theatre svg{float:right;width:110px}.theatre p{font-size:15px;line-height:1.7}.theatre small{font-weight:800;letter-spacing:2px}.theatre button:disabled{background:#e6dfc9;opacity:.76}
+#result-overlay{padding:10px}#result-overlay .result-card{width:min(545px,100%);max-width:545px;padding:26px 24px 18px;overscroll-behavior:contain}
+#result-overlay .result-card h2{margin:8px 0;font-size:clamp(24px,2.6vw,33px);line-height:1.25}
+#result-description{font-size:15px;color:#43615b;line-height:1.55;max-width:420px;margin:6px auto 10px}
+#result-kicker{display:block;text-align:left;padding-right:80px;font-size:13px;letter-spacing:.7px}
+#result-overlay .result-stats{padding:11px 0;margin:6px 0}
+#result-overlay .result-score{margin:6px 0}
+#yield-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:4px 0}
+#yield-tags span{font-size:13px;font-weight:700;background:#d6efda;padding:4px 7px;border-radius:6px;color:#1a5943}
+#yield-tags .unlocked{background:#ffe3a4;color:#72501a}
+#chapter-record{font-weight:600;color:#4a665e;font-size:13px;margin:6px 0 13px}
+#result-overlay .primary-button{width:auto;min-width:150px;font-size:15px;min-height:42px;padding:9px 15px}
+#result-overlay .text-button,#pause-overlay .text-button{display:inline-flex;width:auto;margin:4px 3px;font-size:14px;padding:8px 9px}
+#help-overlay .help-card{max-height:90dvh;overscroll-behavior:contain}#help-overlay .help-grid p,#help-overlay .small-note{font-size:14px;line-height:1.6}
+
+@media(min-width:801px) and (max-height:765px){
+ .masthead{height:64px}.hud{min-height:74px;padding:9px 16px}
+ .intro-controls{margin-top:15px}.intro-copy>p{margin-bottom:15px}
+ body[data-game=road] .game-machine{width:min(100%,1120px,max(540px,calc((100dvh - 190px)*1.6129)))}
+ body[data-game=story] .drama-panel{padding:16px 22px}
+}
+@media(max-width:880px){
+ .masthead{height:68px;gap:12px}.masthead-tagline{display:none}.book-short{padding:0 9px}
+ .game-machine,.game-machine .arena{min-width:0}body .game-machine,body[data-game=road] .game-machine{width:100%}
+ .shell{padding-inline:12px}.campaign-footer{height:auto}
+ .drama-panel .drama-door{min-height:78px}
+ .door-line{padding:8px 11px}.drama-panel .drama-actions button{padding-inline:8px}
+ .intro-copy{width:57%}.chapter-tag{margin:0 0 9px}.intro-copy>p,.intro-copy h1{margin-bottom:9px}
+ .intro-copy h1{font-size:clamp(31px,6vw,48px)}.intro-mobile-hint{margin-top:11px}
+ body[data-game=end] .arena{min-height:0}
+ body[data-game=end] #result-overlay,body[data-game=paused] #pause-overlay{position:fixed;inset:0;z-index:20;max-height:100dvh;overflow:auto}
+ body:is([data-game=end],[data-game=paused]) .arena{isolation:auto}
+ .book-tabs button{font-size:13px}
+ .drama-panel .door-actions{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .brand{gap:7px}.brand-sub{font-size:8px;letter-spacing:1px}.brand-name{font-size:20px}.brand-mark{width:34px;height:34px}
+ .masthead{height:62px;gap:4px}.tools{gap:5px}.tools .icon-button,.book-short{width:35px;height:36px;padding:0;flex-shrink:0;border-radius:9px}
+ .book-short span{display:none}.book-short svg{width:19px}
+ .shell{padding-inline:8px}.game-machine{border-radius:13px}
+ .hud{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px 9px;min-height:0;padding:9px 12px}
+ .floor-info{grid-column:1;grid-row:1}.floor-info #floor-name{font-size:15px;line-height:1.22}.floor-info .eyebrow{font-size:10px;line-height:1.1}
+ .timer-block{grid-column:2;grid-row:1;gap:1px}.timer-block>strong{font-size:22px}.timer-block .eyebrow{display:none}.timer-block .best-label{font-size:10px}
+ .hud .pressure-block{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr minmax(95px,.82fr);gap:3px 13px}
+ .hud .meter-heading{grid-column:1;grid-row:1;font-size:11px;gap:6px}.meter-heading strong{font-size:14px!important}.meter-heading .mood,#stamina-hint{display:none}
+ .pressure-track{height:8px;grid-column:1;grid-row:2}.hud .stamina-row{grid-row:1/3;grid-column:2;margin:0;display:grid;gap:4px;align-content:end;font-size:11px}
+ .hud .stamina-track{width:100%;height:7px}.floor-info .scene-corner{font-size:10px!important}
+ .campaign-footer{min-height:0;padding:8px}.campaign-tabs{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .campaign-tabs .level-tab{min-height:36px;padding:4px;justify-content:center;gap:2px}
+ .campaign-tabs .level-tab .level-caption{font-size:12px}
+ body[data-game=intro] .arena{aspect-ratio:auto;height:clamp(300px,49dvh,425px)}
+ body[data-game=intro] .arena canvas{height:100%;width:100%;object-fit:cover}
+ .intro-overlay{padding:6% 5%;align-items:flex-start;background:linear-gradient(117deg,#f9f9e8 10%,#f5f9e7ee 53%,#edf9e6a8 100%)}
+ .intro-art{width:54%;right:0;top:39%}.intro-copy{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start}
+ .intro-copy h1{font-size:clamp(30px,8.9vw,45px);line-height:1.16;margin-bottom:12px}.chapter-tag{font-size:12px}
+ .intro-copy>p{font-size:14px;max-width:48%;line-height:1.55}
+ #start-button{margin-top:auto;align-self:stretch;min-height:46px;font-size:16px}
+ .intro-copy .intro-mobile-hint{display:block;text-align:center;align-self:center;font-size:12px}
+ #road-info{font-size:12px;gap:8px;padding:7px 9px;min-height:37px}
+ .touch-controls{margin:21px auto 0;max-width:460px;gap:10px;padding:0 9px}
+ .joystick{width:clamp(104px,31vw,135px);height:clamp(104px,31vw,135px);background:#21494c}
+ .touch-action{width:clamp(65px,20vw,90px);height:clamp(75px,22vw,98px)}
+ .touch-action strong{font-size:15px}.touch-action small{font-size:10px}
+ body[data-game=road] .event-toast{font-size:12px;line-height:1.42;max-width:88%;padding:5px 9px;bottom:8px;box-shadow:2px 2px 0 #17343b36}
+ body[data-game=story] .drama-panel{padding:13px 11px}
+ .drama-panel .drama-head h2,.drama-panel .queue-top h2{font-size:23px}
+ .drama-panel .drama-head p,.drama-panel .queue-tip{font-size:14px;line-height:1.45;margin:6px 0 10px}
+ .drama-panel .drama-head{margin:0}.drama-panel .drama-place{padding:9px 10px;display:grid;grid-template-columns:1fr auto;gap:6px}
+ .drama-panel .drama-place>p{display:none}.drama-place .place-heading,.drama-place .place-clue{grid-column:1/-1}
+ .drama-place .place-icon{width:25px;height:25px;font-size:15px}.drama-place h3{font-size:16px}
+ .drama-panel .place-clue{min-height:auto;padding:6px 8px;font-size:14px;line-height:1.46}
+ .drama-panel .place-actions{grid-column:1/-1;display:flex;gap:6px;flex-direction:row;margin-top:0}.place-actions button{flex:1}
+ .drama-panel .drama-btn{font-size:13px;min-height:37px;padding:6px 8px}
+ .drama-panel .drama-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .drama-panel .drama-stall{padding:5px;gap:5px;border-radius:9px}
+ .drama-panel .drama-door{min-height:64px;flex-direction:column;gap:4px;padding:5px 0 7px;border-bottom-width:4px}
+ .drama-door .door-number{font-size:19px}.drama-door .door-lock{font-size:12px;padding:3px 6px}
+ .drama-panel .door-light{top:6px;left:6px;width:6px;height:6px}.drama-panel .door-handle{width:12px;right:4px}
+ .drama-panel .door-clue{font-size:12px;line-height:1.44;min-height:17px;overflow-wrap:anywhere}.drama-panel .door-meta{font-size:11px;line-height:1.3}
+ .drama-panel .door-actions{grid-template-columns:1fr;gap:4px;margin-top:auto}
+ .drama-panel .door-actions button,.locked{font-size:12px;padding:5px 1px;margin:0;min-height:34px}
+ .guard{font-size:12px;gap:8px;align-items:center}.guard strong{white-space:nowrap}
+ .drama-panel .drama-cues{margin-top:10px;gap:6px}.drama-panel .drama-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .drama-panel .drama-actions button{grid-column:span 2;padding-inline:3px;font-size:12px}
+ .drama-panel .drama-actions:not(:has([data-drama=assist])) :is([data-drama=wait],[data-drama=auto]){grid-column:span 3}
+ .door-line{gap:7px;min-height:64px;padding:7px;margin-top:9px}.door-line .portrait-v4{width:40px}.door-line p{font-size:13px;line-height:1.45}.door-line b{font-size:12px}
+ .queue-top .grace{padding:6px 7px}.queue-top .grace b{font-size:14px}.queue-top .grace span{font-size:10px}
+ .field-speech{grid-template-columns:45px 1fr;padding:9px;column-gap:9px}.field-speech .portrait-v4{width:44px}.field-speech>p{font-size:14px}
+ .album-scroll{padding:0 11px 12px}.album-head{padding:12px}.album-head h2{font-size:23px}
+ .book-tabs{gap:4px}.book-tabs button{font-size:12px;line-height:1.25}
+ .recordlist>*{font-size:12px;line-height:1.3;padding:11px 3px;grid-template-columns:1.37fr .9fr .9fr .52fr;gap:2px}
+ .recordlist small{font-size:10px}.stamp-list{grid-template-columns:1fr}.stamp-list article{padding:10px}.book-inside b{font-size:14px}.book-inside span{font-size:11px}
+ #result-overlay .result-card{padding:18px 13px 14px}#result-overlay .result-card h2{font-size:21px;margin-top:15px}
+ #result-description{font-size:14px}.result-stamp{font-size:13px}#result-kicker{font-size:12px}
+ #result-overlay .primary-button{display:flex;width:100%;font-size:16px}
+ #yield-tags span,#chapter-record{font-size:12px}#result-overlay .text-button{margin-top:9px}#result-overlay .result-stats b{font-size:13px}
+ .theatre{padding:17px}.theatre svg{width:83px}.theatre p{font-size:14px}
+ .page-footer{font-size:11px;margin-top:17px}.page-footer span{white-space:nowrap}
+}
+@media(max-width:370px){
+ .shell{padding-inline:5px}.tools{gap:3px}.tools .icon-button,.tools .book-short{width:31px;height:33px}
+ .brand-mark{width:29px;height:29px}.brand-name{font-size:18px}.brand-sub{font-size:7px}
+ .intro-copy>p{font-size:13px}.intro-copy h1{font-size:28px}
+ .campaign-tabs .level-number{display:none}.drama-panel .door-actions button{font-size:11px}
+ .drama-panel .drama-actions button{font-size:11px}.drama-panel .door-handle{display:none}
+ .touch-controls{padding:0 4px}.touch-action small{display:none}
+}
+@media(orientation:landscape) and (max-height:570px) and (pointer:coarse),(orientation:landscape) and (max-height:500px) and (max-width:1000px){
+ body[data-game=road]{--side:clamp(86px,15vw,134px);--cw:min(calc(100vw - 2 * var(--side) - 8px),calc((100dvh - 94px)*1.6129));overflow:hidden}
+ body[data-game=road] .shell{width:100vw;height:100dvh;display:grid;place-items:center;padding:0}
+ body[data-game=road] .game-machine{width:var(--cw);min-width:0;box-shadow:none;border-width:1px;border-radius:9px}
+ body[data-game=road] .masthead{position:fixed;top:10px;left:max(6px,env(safe-area-inset-left));width:calc(var(--side) - 12px);height:auto;display:flex;justify-content:center}
+ body[data-game=road] .masthead :is(.brand,.masthead-tagline,.book-short){display:none}
+ body[data-game=road] .tools{display:grid;grid-template-columns:repeat(2,33px);gap:5px;margin:0}
+ body[data-game=road] .tools .icon-button{height:32px;width:33px;padding:3px}
+ body[data-game=road] #pause-button{grid-row:1;grid-column:1}
+ body[data-game=road] .hud{min-height:0;padding:5px 7px;display:grid;grid-template-columns:.92fr 1fr auto;grid-template-rows:1fr;gap:7px;align-items:center;height:54px}
+ body[data-game=road] .hud>*{grid-column:auto;grid-row:auto;min-width:0}
+ body[data-game=road] .timer-block{padding:0}.timer-block>strong{font-size:20px}
+ body[data-game=road] .timer-block .eyebrow,body[data-game=road] .floor-info .eyebrow,body[data-game=road] .mood,body[data-game=road] #stamina-hint{display:none}
+ body[data-game=road] .floor-info #floor-name{font-size:13px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;max-width:100%;display:block}
+ body[data-game=road] .pressure-block{display:grid;grid-template-columns:1fr;grid-template-rows:18px 7px 10px;gap:2px}
+ body[data-game=road] .hud .meter-heading{grid-area:auto;display:flex;align-items:center;font-size:10px;gap:3px}
+ body[data-game=road] .meter-heading strong{font-size:14px}
+ body[data-game=road] .hud .pressure-track{grid-area:auto;height:7px}
+ body[data-game=road] .hud .stamina-row{grid-area:auto;margin:0;display:flex;gap:3px;align-items:center;font-size:9px}
+ body[data-game=road] .stamina-row span{white-space:nowrap}
+ body[data-game=road] #road-info{font-size:11px;line-height:1.3;min-height:25px;max-height:34px;padding:3px 6px;gap:6px}
+ body[data-game=road] .event-toast{font-size:12px;padding:4px 7px;bottom:7px}
+ body[data-game=road] .touch-controls{display:contents!important}
+ body[data-game=road] .touch-controls[hidden]{display:none!important}
+ body[data-game=road] .joystick-group{position:fixed;left:0;bottom:14%;width:var(--side);display:flex;align-items:center;flex-direction:column;margin:0;gap:6px}
+ body[data-game=road] .joystick{width:calc(var(--side) - 12px);height:calc(var(--side) - 12px);max-width:119px;max-height:119px}
+ body[data-game=road] .touch-actions{position:fixed;right:0;top:0;height:100dvh;width:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px}
+ body[data-game=road] .touch-action{width:calc(var(--side) - 15px);height:clamp(64px,23vh,90px);max-width:95px;display:flex;flex-direction:column;border-radius:18px}
+ body[data-game=road] .touch-action small{display:none}.touch-action svg{height:20px}body[data-game=road] .touch-action strong{font-size:14px}
+ #field-encounter{max-height:92dvh}.field-content{padding:11px 15px}.field-head{padding:6px 12px}.field-content h2{font-size:22px;margin:0 0 6px}.field-speech{padding:7px 9px;margin-bottom:8px}.field-speech p{font-size:14px}.field-actions{gap:4px}.field-actions button{min-height:34px;padding:6px 9px}
+ #result-overlay,#pause-overlay{position:fixed;inset:0;z-index:25;overflow:auto;padding:8px}
+ body:is([data-game=end],[data-game=paused]) .arena{isolation:auto}
+ #result-overlay .result-card{padding:12px 20px;max-height:94dvh}.result-stats{margin:3px 0;padding:5px 0}
+}
+
+.portrait-v4 svg,.theatre svg{height:auto;stroke:none}.poster{stroke:none}
+#near-toggle{display:none}
+#floor-name,.floor-subtitle{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.floor-info{min-width:0}
+.under-door i{box-shadow:inset 0 2px 0 #ffffff3d}
+.intro-copy>p{max-width:min(87%,322px);text-wrap:pretty}.intro-art{right:2.3%;width:48%}
+@media(max-width:650px){
+ .intro-copy>p{max-width:46%;font-size:clamp(12px,3.6vw,15px)}.intro-art{right:2%;width:51%;top:40%}
+ .chapter-tag{margin-bottom:13px}.intro-overlay .intro-copy{padding-top:1%}
+ .theatre h3{font-size:23px}.theatre svg{width:76px}
+}
+@media(orientation:portrait) and (max-width:650px) and (min-height:620px){
+ #near-toggle{flex-shrink:0;display:block;margin-left:auto;border:1px solid #8cbfb0;color:#d2ffdf;background:#235151;font-size:12px;line-height:1.3;padding:7px 10px;border-radius:7px}
+ body[data-game=road].nearby #arena{aspect-ratio:auto;height:min(calc(100dvh - 372px),calc((100vw - 20px)*1.03))}
+}
+@media(max-width:370px){.intro-overlay .intro-copy{padding-top:0}.intro-copy>p{line-height:1.45}}
+@media(min-width:881px) and (max-height:790px){
+ body[data-game=end] .game-machine{width:min(100%,950px)}
+}
+
 
 </style>
 </head>
@@ -244,14 +496,23 @@
     <div class="field-speech"><b data-text="name"></b><p data-text="line"></p></div>
     <span class="field-inventory" data-text="item"></span><div class="field-actions"></div>
   </div></dialog>
+<dialog id="album" aria-labelledby="album-title">
+ <div class="album-head"><div><small>TOILET RUSH　/　收集与挑战</small><h2 id="album-title">体面手册</h2></div>
+ <button class="album-x" aria-label="关闭体面手册">×</button></div>
+ <div class="album-scroll"><div class="book-tabs" role="group" aria-label="手册分类">
+ <button data-book="records">逐关纪录</button><button data-book="badges">成就</button><button data-book="stories">结局</button><button data-book="rush">三关加演</button>
+ </div><section id="book-content"></section></div>
+</dialog>
+
 <div class="shell">
     <header class="masthead">
       <a class="brand" href="" aria-label="憋不住啦！游戏首页">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 8h14v10H11zM9 20h22v4c0 6-5 9-11 9s-11-3-11-9zM18 32v3h10"/><path d="M20 8V5m4 10h-5"/></svg></span>
-        <span><span class="brand-name">憋不住啦<span class="coral">！</span></span><span class="brand-sub">TOILET RUSH · 十二关奇遇篇</span></span>
+        <span><span class="brand-name">憋不住啦<span class="coral">！</span></span><span class="brand-sub">TOILET RUSH · 门口有戏</span></span>
       </a>
       <p class="masthead-tagline">一场关于<span>体面</span>的极限运动。</p>
       <div class="tools">
+<button class="book-short" id="book-button" title="成绩、徽章与随机挑战" aria-label="打开体面手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 4v16M12 9h5m-5 4h4"/></svg><span>手册</span></button>
         <button id="sound-button" class="icon-button" aria-label="开启音效" aria-pressed="false" title="开启音效">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sound-waves" d="m16 9 6 6m0-6-6 6"/></svg>
         </button>
@@ -271,6 +532,7 @@
           </div>
           <div class="timer-block"><span class="eyebrow">剩余时间</span><strong id="time-value">00:00<span>.0</span></strong><span class="best-label">最高体面值 <b id="best-value">0</b></span></div>
         </div>
+<div id="road-info" hidden><strong></strong><span></span><button id="near-toggle" aria-pressed="false" type="button">放大</button></div>
 
         <section id="drama-panel" class="drama-panel" aria-labelledby="drama-title" hidden></section>
 
@@ -280,14 +542,15 @@
           <div class="event-toast" id="event-toast" role="status" aria-live="polite"></div>
           <div class="overlay intro-overlay" id="intro-overlay">
             <div class="intro-copy">
-              <span class="ticket"><span></span>紧急事件 · 请勿模仿老板</span>
+<div class="chapter-tag"></div>
+<span class="ticket"><span></span>突发状况　·　十二关奇遇篇</span>
               <h1>事已至此，<br>先找<span>厕所。</span></h1>
-              <p>认地标，找厕所，留意脚下的水。<br>有人请你帮忙，有人正好挡在路上。</p>
-              <button class="primary-button" id="start-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>在哪儿？我去看看！</button>
+<p id="intro-line">认地标，穿过人群，再猜哪扇门先开。</p>
+              <button class="primary-button" id="start-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>出发，找厕所！</button>
               <div class="intro-controls"><span><kbd>W A S D</kbd> 移动</span><span><kbd>Shift</kbd> 冲刺</span><span><kbd>空格</kbd> 夹紧</span></div>
               <div class="intro-mobile-hint">左侧摇杆移动 · 右侧按钮冲刺 / 夹紧</div>
             </div>
-            <div class="intro-sticker"><span>生存目标</span><strong>保住体面</strong><i>DRY PANTS CLUB</i></div>
+<div class="intro-art" aria-hidden="true"></div>
           </div>
 
           <div class="overlay center-overlay" id="pause-overlay" hidden>
@@ -295,20 +558,23 @@
               <span class="dialog-symbol">Ⅱ</span><span class="eyebrow">时间暂停，尊严尚在</span>
               <h2 id="pause-title">容我缓一缓。</h2><p>膀胱也暂停了。准备好了再继续。</p>
               <button class="primary-button" id="resume-button">继续找厕所</button>
+<button class="text-button" id="home-paused">返回选关</button>
               <button class="text-button" id="restart-paused">这层重新来</button>
             </section>
           </div>
 
           <div class="overlay center-overlay" id="help-overlay" hidden>
             <section class="dialog-card help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
-              <span class="eyebrow">THE ART OF HOLDING IT</span><h2 id="help-title">保住体面指南</h2>
-              <div class="help-grid">
-                <div><kbd>W A S D / 方向键</kbd><strong>找到 WC</strong><p>移动黄色衣服的角色。压力满格前，碰到厕所就算成功。</p></div>
-                <div><kbd>Shift / 冲刺</kbd><strong>跑快点，也更急了</strong><p>冲刺会增加压力。开阔处赶路，转弯时松开。</p></div>
-                <div><kbd>空格 / 夹紧</kbd><strong>留住最后一点体面</strong><p>减缓压力增长，代价是速度和力气。松开后力气恢复。</p></div>
-                <div><span class="help-pickups">纸巾 − 压力 · 咖啡 ＋ 压力</span><strong>别被生活绊住</strong><p>同事会撞你，水洼会打滑；路上的纸巾能让你镇定一些。</p></div>
-              </div>
-              <p class="small-note">看展柜、货架和闸机认路。留意通道与 WC 门牌，金色物件可以捡。滑倒后找回脚步会花时间，湿地上收住冲刺更稳。每关须在倒计时结束前进到真空位。门口可听动静、选门、敲门或开口询问。调查和候位只在操作时推进时间。P / Esc 暂停。</p>
+<span class="eyebrow">TOILET RUSH　/　玩法</span><h2 id="help-title">保住体面指南</h2>
+<div class="help-grid">
+<div><kbd>01　认门</kbd><strong>先看地标，再做判断</strong><p>观察一次花 1 秒，走错花 4 秒。临时检修时，厕所会换地方。看过证据再一次选对，额外得 75 分。</p></div>
+<div><kbd>02　赶路</kbd><strong>方向键 / WASD / 摇杆</strong><p>Shift 冲刺，空格夹紧。湿地上夹紧、走、冲分别耽误 1、3、5 秒。捡纸巾，避开咖啡，留意上方的场景提示。</p></div>
+<div><kbd>03　猜门</kbd><strong>先听动静，猜谁本来会先走</strong><p>听过后可点「猜它先开」。第一次等待、敲门或交涉即锁定。猜对加 200 分。交涉改变开门顺序，预测仍按原来的快慢结算。</p></div>
+<div><kbd>04　交涉</kbd><strong>点门守位，亮绿灯就能进</strong><p>敲门、开口或帮忙都会推进时间。连敲可能惹恼对方。说服和帮忙分别计分。「等到有动静」可随时叫停。有人争位时选中那扇门就能守住。</p></div>
+</div>
+<p class="small-note">每关到门口补 8–12 秒，只补一次。倒计时见零或压力满格就失败。阅读停钟。P / Esc 暂停。过完第十二关，在「手册」里开启三关加演。</p>
+
+
               <button class="primary-button" id="close-help">懂了，厕所要紧</button>
             </section>
           </div>
@@ -318,8 +584,10 @@
               <div class="result-stamp" id="result-stamp">安全抵达</div><span class="eyebrow" id="result-kicker">DIGNITY SAVED</span>
               <h2 id="result-title">保住了！</h2><p id="result-description">这一刻，连空气都是自由的。</p>
               <div class="result-score"><strong id="result-score">0</strong><span>体面值</span><small id="record-badge" hidden>新纪录</small></div>
-              <div class="result-stats"><div><span>用时</span><b id="result-time">0.0 秒</b></div><div><span>剩余压力</span><b id="result-pressure">0%</b></div><div><span>撞到同事</span><b id="result-bumps">0 次</b></div></div>
+              <div class="result-stats"><div><span>用时</span><b id="result-time">0.0 秒</b></div><div><span>最终压力</span><b id="result-pressure">0%</b></div><div><span>碰撞</span><b id="result-bumps">0 次</b></div></div>
+<div id="yield-tags"></div><div id="chapter-record"></div>
               <button class="primary-button" id="next-button">下一层，继续忍</button><button class="text-button" id="retry-button">这层再来一次</button>
+<button class="text-button" id="result-home">选关</button>
             </section>
           </div>
           <div class="error-overlay" id="error-overlay" hidden><h2>游戏没有顺利载入</h2><p>请刷新页面再试一次。</p><button class="primary-button" onclick="location.reload()">重新载入</button></div>
@@ -335,7 +603,7 @@
         <div class="joystick-group"><div class="joystick" id="joystick" role="group" aria-label="拖动摇杆移动"><div class="joystick-cross" aria-hidden="true"></div><div class="joystick-knob" id="joystick-knob"></div></div><span>拖动移动</span></div>
         <div class="touch-actions"><button class="touch-action brace-action" id="brace-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 8l4 4M16 4l4 4-4 4M4 8h5m6 0h5M10 14l2 6 2-6"/></svg><strong>夹紧</strong><small>压力慢点涨</small></button><button class="touch-action sprint-action" id="sprint-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-9 12h7l-2 8L21 9h-8z"/></svg><strong>冲刺</strong><small>跑快也更急</small></button></div>
       </div>
-      <footer class="page-footer"><span><i></i> 一点荒诞，一点求生欲。</span><span>纯属游戏 · 现实里有尿就去</span></footer>
+      <footer class="page-footer"><span><i></i> 门口有戏　·　十二关奇遇篇</span><span>纯属游戏 · 现实里有尿就去</span></footer>
     </main>
   </div>
   <script>
@@ -661,12 +929,9 @@
     const map=engine.level;
     const brief=window.RushEncounters?.[map.chapter];
     if(!brief) return null;
-    return {
-      brief, kind:gates[map.chapter], first:map.leg===0,
-      item:along(map.solution,.15), host:along(map.solution,.34),
-      gate:along(map.solution,map.leg===0?.69:.47),
-      collected:false, met:false, passed:false, hits:0, cooldown:0, slow:0, drag:1
-    };
+    return window.RushRoad.setup(engine,{brief,kind:gates[map.chapter],collected:false,met:false,passed:false,hits:0,cooldown:0,slow:0,drag:1},along);
+
+
   }
   function phase(engine) {
     const f=engine.field;
@@ -681,7 +946,7 @@
     if(!f)return 1;
     f.slow=Math.max(0,f.slow-dt);
     f.cooldown=Math.max(0,f.cooldown-dt);
-    if(f.first && !f.met && !f.collected && near(engine.player,f.item,26)) {
+    if(f.showsItem && !f.met && !f.collected && near(engine.player,f.item,26)) {
       f.collected=true;
       engine.emit('field','拿到'+f.brief.item+'，先带着。','tissue');
     }
@@ -711,13 +976,13 @@
       engine.pressure=Math.min(100,engine.pressure+(bracing ? 1 : 3));
       engine.emit('field',bracing?'稳住了，慢慢通过。':f.brief.obstacle+'！'+cue,'bump');
     }
-    if(engine.progress>.84)f.passed=true;
+    if(engine.progress>.995)f.passed=true;
     return f.slow>0 ? f.drag : 1;
   }
   function snapshot(engine){
     const f=engine.field;
     if(!f)return null;
-    return {brief:f.brief,item:f.item,host:f.host,gate:f.gate,kind:f.kind,first:f.first,
+    return {brief:f.brief,item:f.item,host:f.host,gate:f.gate,kind:f.kind,first:f.first,showsItem:f.showsItem,
       met:f.met,itemHeld:f.collected,hit:f.hits,passed:f.passed,stage:phase(engine)};
   }
   function capsule(c,value,x,y,background,foreground){
@@ -733,8 +998,8 @@
     const {box,oval,line,poly}=window.ToiletMapArt;
     const ink='#263d41';
     c.save();
-    if(f.first&&!f.met){
-      if(!f.itemHeld) {
+    if((f.first||f.showsItem)&&!f.met){
+      if(f.showsItem&&!f.itemHeld) {
         const {x,y}=f.item, bob=Math.sin(t*3)*1.7;
         oval(c,x,y+9,15,5,'#294d4b47');
         c.save();c.translate(x,y+bob);c.rotate(-.12);
@@ -744,11 +1009,11 @@
         c.fillText(f.brief.itemMark,0,1);c.restore();
         if(near(s.player,f.item,120))capsule(c,f.brief.item,x,y-28,'#ffeb9b',ink);
       }
-      const {x,y}=f.host;
+      if(f.first){ const {x,y}=f.host;
       oval(c,x,y,25,14,'#fcac7846','#bd6349',1.7);
       character(c,{x,y,kind:f.brief.kind,tint:f.brief.color,r:17,vx:0,vy:0,facing:0},false,t,0);
       window.RushWardrobe.prop(c,f.brief.prop,x,y,f.brief.color,t);
-      capsule(c,near(s.player,f.host,180)?f.brief.blocker:'!',x,y-53,'#ffcb8b',ink);
+      capsule(c,near(s.player,f.host,180)?f.brief.blocker:'!',x,y-53,'#ffcb8b',ink); }
     }
     if(!f.passed){
       const {x,y,active,warning}=f.stage;
@@ -779,8 +1044,294 @@
     }
     c.restore();
   }
-  window.RushField={limits,tune,setup,update,snapshot,draw,near,phase};
+  window.RushField={limits,along,tune,setup,update,snapshot,draw,near,phase};
 })();
+
+</script>
+<script>
+/* The street props use the same coordinates and clock as the player. */
+(function(W){
+ 'use strict';
+ const rules=[
+ ['主管巡楼','躲开红圈，或按住夹紧假装等电梯。','经理一眼认出你：“帮我带句话！”'],
+ ['拿对餐牌','看清叫号。拿到错牌，经过取餐台还得退回去。','取餐员把你叫回来换了一次牌。'],
+ ['水管试压','表针转红会喷水。压低脚步，或等水退。','水管又试了一次压，裤脚遭殃。'],
+ ['散场人潮','别顶着人群跑。夹紧侧身能挤过去。','你跟散场的人流走了几步才挤出来。'],
+ ['失控购物车','慢慢走能把车推开。冲过去会碰翻桃子。','桃子滚了一地。你追了两颗，第三颗自己跑了。'],
+ ['检票换乘','过黄圈时别冲刺，验好的车票能直接过下一道闸。','票没刷上，红帽站务留你补了票。'],
+ ['定时喷水','蓝色泡泡出现时先收脚。水幕落下会打滑。','水帘落了下来，今天你也成了展品。'],
+ ['涨水收摊','棚布放下时支巷暂时封住。绕行，或等伙计卷棚。','摊主卷起了棚布，刚好够一个人钻过去。'],
+ ['婚礼跟拍','相机闪光时夹紧站好，当一秒伴郎。','新郎拉住你：“伴郎，笑一个！”'],
+ ['行李复核','在扫描带内步行盖章。冲闸会被叫回来复查。','安检员：“那位飞奔的旅客，请回来重扫。”'],
+ ['展厅静音','冲刺或撞人会惊动保安。放轻脚步让音量降下来。','保安把食指放到唇边。周围十个人跟你一起停了。'],
+ ['山口阵风','风袋绷直时，按住夹紧就能稳住脚步。','风把帽子吹回候车室，幸好人还在。']
+ ];
+ const actors=[.41,.57,.30,.755,.84,.39,.30,.46,.63,.34,.944,.56];
+ const hostLegs=[0,0,0,0,0,1,1,0,0,1,0,0];
+ const gates=[.73,.78,.64,.88,.94,.67,.71,.73,.79,.72,.981,.68];
+ const propAt=[.69,.29,.51,.38,.40,.65,.50,.32,.37,.67,.57,.78];
+ const alt=[0,0,0,0,0,0,0,1,0,1,0,0];
+ const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+ function setup(e,f,along){
+  const m=e.level,k=m.chapter,l=m.leg;
+  f.first=l===hostLegs[k];f.showsItem=l===0;
+  f.item=k===0||k===11?along(m.solution,k===0?.16:.24):{...m.shortcuts[l?0:alt[k]][1]};
+  f.host=along(m.solution,actors[k]);f.gate=along(m.solution,l===hostLegs[k]?gates[k]:.71);
+  f.kind=['cart','spill','spill','curtain','cart','cart','cart','curtain','cart','barrier','barrier','wind'][k];
+  return f;
+ }
+ function attach(e,seed=0,old=null){
+  const m=e.level,k=m.chapter,l=m.leg,f=e.field;
+  const along=a=>W.RushField.along(m.solution,a);
+  const variation=(seed%997)/997;
+  const s=e.street={
+   k,l,seed,rule:rules[k],phase:variation*4.7,score:0,penalty:0,clock:0,noise:0,hold:0,lock:0,lastBumps:0,
+   pass:false,block:false,wet:false,waited:false,avoided:false,move:0,motion:0,rush:0,hit:false,flag:false,fade:0,
+   order:seed%2?'醋':'葱',label:'',ticket:old?.ticket||false,
+   stamps:old?.stamps||0,solved:old?.solved||false,usedItem:old?.usedItem||false,
+   accomplished:old?.accomplished||0,blunders:old?.blunders||0,
+   nudge:0,point:along(l===1&&k===5?.58:propAt[k]),point2:along(k===1?.67:k===6?.82:k===2?.79:.84),
+   branch:m.shortcuts[0][1],zones:[],crowd:[],spray:[],story:old?.story||'',bumped:0
+  };
+  if(old){f.collected=old.carry||false;}
+  if(k===1){
+   const a=along(.20),b=along(.36);
+   s.zones=[{...a,sign:seed%3?'醋':'葱'},{...b,sign:seed%3?'葱':'醋'}];
+   s.rule=[rules[k][0],'叫号要「'+s.order+'」。步行取牌，按住夹紧可跳过不想拿的牌。',rules[k][2]];
+  }
+  if(k===2||k===6)s.zones=[s.point,s.point2];
+  if(k===3)s.zones=[along(.29),along(.453),along(.565)];
+  if(k===5&&l)s.rule=['换乘验票',s.ticket?'车票已验，闸机前直接通过。':'上一程漏验了，闸机处要补票。',rules[k][2]];
+  if(k===7){
+   s.branch={...m.shortcuts[l?0:1][1]};
+   s.rainSpot=along(l?.62:.76);s.rule=[rules[k][0],'雨棚落下会挡住侧巷，稍等就会抬起。蓝色积水会越涨越大。',rules[k][2]];
+  }
+  if(k===9&&l===2)s.rule=['登机复查','有两枚章可以直接通行。少一枚也能补验。',rules[k][2]];
+  if(k===11)s.zones=[along(.39),s.point];
+  live(e);
+  return s;
+ }
+ function live(e){
+  const s=e.street,t=e.time+s.phase;
+  s.clock=t;
+  const wave=t%5.4;
+  s.open=wave<2.8;s.warning=wave>=2.8&&wave<3.8;s.active=wave>=3.8;
+  s.cycle=wave;
+  if(s.k===2||s.k===6){
+   s.spray=s.zones.map((p,i)=>{const u=(t+i*2.9)%(s.k===2?6:4.8);return {...p,on:u>=3.3,soon:u>2.3&&u<3.3,r:s.k===2?24:31};});
+  }
+  if(s.k===3){
+    s.crowd=s.zones.map((p,i)=>{
+     const u=(t+i*1.45)%5.4,move=Math.sin(u*1.16)*17;
+     return {...p,x:p.x+Math.cos(p.angle)*move,y:p.y+Math.sin(p.angle)*move,soon:u>1.25&&u<2,on:u>=2&&u<4.65};
+    });
+  }
+  if(s.k===7){
+   s.cover=t%6<2.45;
+   if(s.cover&&!s.closed&&dist(s.branch,e.player)<40)s.safeUnder=true;
+   if(!s.cover||dist(s.branch,e.player)>54)s.safeUnder=false;
+   s.closed=s.cover&&!s.safeUnder;
+   s.spray=[{...s.rainSpot,r:16+16*(.5+.5*Math.sin(t*1.35)),on:true}];
+  }
+ }
+ function step(e,dt,controls){
+  const s=e.street;if(!s)return 1;
+  const k=s.k,p=e.player,a=p.action,b=a==='brace',fast=a==='sprint',moving=Math.hypot(controls.x,controls.y)>.05;
+  const t=e.time;live(e);s.lock=Math.max(0,s.lock-dt);s.hold=Math.max(0,s.hold-dt);s.fade=Math.max(0,s.fade-dt);
+  const near=(q,r)=>dist(q,p)<r;
+  function praise(text,points=55){
+   s.score+=points;s.accomplished++;s.fade=1;s.pass=true;
+   e.emit('field',text,'tissue','+'+points+' 体面');
+  }
+  function cost(n,message=s.rule[2]){
+   s.penalty+=n;s.blunders++;s.hit=true;s.lock=2;s.hold=.40;
+   e.emit('field',message+'　耽误 '+n+' 秒','bump','耗时 '+n+' 秒');
+  }
+  if(k===0){
+   const q=s.point,z=Math.sin(s.clock*1.62)*18;s.boss={x:q.x-Math.sin(q.angle)*z,y:q.y+Math.cos(q.angle)*z};
+   if(!s.pass&&!s.hit&&near(s.boss,fast?66:36)){
+    if(b)praise('你盯着不存在的电梯灯，经理从身后走了。');
+    else if(s.active||fast)cost(2);
+    else if(near(s.boss,24))praise('趁经理低头看表，溜过去了。');
+   }
+  }else if(k===1){
+   if(!s.hit&&!s.pass){
+    for(const z of s.zones)if(!z.taken&&near(z,26)&&!b){
+     z.taken=true;s.label=z.sign;e.emit('field','取到「'+z.sign+'」牌，取餐台等的是「'+s.order+'」。','tissue');
+    }
+    if(near(s.point2,30)){if(s.label===s.order)praise('小票一对，老板娘挥手放行。',90);else if(s.label)cost(2);else{s.pass=true;e.emit('field','没拿餐牌，贴着外卖架溜过去了。','tissue');}}
+   }
+  }else if(k===2||k===6){
+   if(!s.pass&&s.spray.some(z=>near(z,z.r)&&!z.on)&&b)praise(k===2?'踩着干砖，赶在下一股水前过去了。':'你和玻璃里的鳐鱼同步侧身。');
+  }else if(k===3){
+   const hit=s.crowd.find(z=>z.on&&near(z,34));
+   if(hit&&!b){if(!s.lock&&fast)cost(1);return fast?.62:.58;}
+   if(!s.pass&&hit&&b)praise('你跟着最后一排侧着身子挤了出来。');
+  }else if(k===4){
+   if(!s.pass&&!s.hit&&near(s.point,38)&&moving){
+    if(fast)cost(3);
+    else{s.move=Math.min(1,s.move+dt*(b?2.6:1.95));if(s.move>=1)praise('车轮咯噔一声，整排桃子保住了。',80);else return .16;}
+   }
+  }else if(k===5){
+   if(!s.pass&&!s.hit&&near(s.point,31)){
+    if(!s.l){s.pass=true;s.ticket=!fast;
+     if(s.ticket)praise('滴！票角打了孔，换乘时收好。');
+     else e.emit('field','跑得太快，票没打孔。换乘还要补。','bump');
+    }else if(s.ticket)praise('查验通过，一路绿灯。');else cost(2);
+   }
+  }else if(k===7){
+   if(s.closed&&near(s.branch,37)){s.waited=true;if(!s.lock){e.emit('field','摊主还在收棚，等一会儿就能钻过去。','bump');s.lock=2.5;}}
+   if(!s.closed&&near(s.branch,31)&&!s.pass)praise(s.waited?s.rule[2]:'棚子刚掀开，你就钻了过去。');
+  }else if(k===8){
+   if(!s.pass&&!s.hit&&near(s.point,45)){
+    if(b){s.pose=(s.pose||0)+dt;if(s.pose>.32)praise('你比了个耶，摄影师说这是今天最自然的一张。',95);}
+    else if(s.active&&near(s.point,28))cost(2);
+    else if(!s.active&&near(s.point,18))praise('趁闪光灯回电，顺利躲过跟拍。');
+   }
+  }else if(k===9){
+   if(!s.pass&&!s.hit&&near(s.point,31)){
+    if(s.l<2){
+     if(!fast){s.stamps++;praise('盖章成功，登机牌上有 '+s.stamps+' 枚章。',45);}
+     else{s.pass=true;e.emit('field','扫得太快，这一枚没盖上。','bump');}
+    }else if(s.stamps>=2)praise('两枚章都在，机器安静放行。',100);
+    else cost(2*(2-s.stamps));
+   }
+  }else if(k===10){
+   if(e.stats.bumps>s.lastBumps)s.noise+=19;
+   s.lastBumps=e.stats.bumps;
+   s.noise=clip(s.noise+(fast?36:b?-44:-17)*dt,0,100);
+   if(s.noise>=99.99&&!s.lock){s.noise=15;cost(2);s.hold=.65;}
+   if(!s.pass&&!s.hit&&e.progress>.87)praise('静得连恐龙都没回头。',105);
+  }else if(k===11){
+   const z=s.zones.find(q=>near(q,76));
+   if(z&&s.active){
+    if(b||e.shoeGrip){if(!s.pass)praise('压低重心，踩住了风口。',80);}
+    else if(moving){
+     const side=Math.sin(s.clock*1.26)>0?1:-1;
+     e.move(-Math.sin(z.angle)*dt*40*side,Math.cos(z.angle)*dt*40*side);
+     if(fast&&!s.hit)cost(1);
+     return .71;
+    }
+   }
+  }
+  return s.hold>0?.25:1;
+ }
+ function fence(e,x,y){
+  const s=e.street;
+  if(s?.k!==7||!s.closed)return false;
+  return Math.hypot(x-s.branch.x,y-s.branch.y)<25 && Math.hypot(x-s.branch.x,y-s.branch.y)<dist(e.player,s.branch);
+ }
+ function wet(e){
+  const s=e.street;if(!s||!s.spray.length)return null;
+  return s.spray.find(p=>p.on&&dist(p,e.player)<p.r+3);
+ }
+ function info(e){
+  const s=e.street;if(!s)return '';
+  if(s.k===10)return '脚步声 '+Math.round(s.noise)+' / 100　·　'+(s.noise>70?'保安在看你，松开冲刺！':'放轻脚步能降下来');
+  if(s.k===1)return '叫号「'+s.order+'」　·　'+(s.label?'拿着「'+s.label+'」牌，夹紧可跳过下一张':'路过取牌，夹紧时不拿');
+  if(s.k===9)return s.rule[1]+'　'+s.stamps+' / 2';
+  if(s.k===11)return (s.active?'风袋绷直':s.warning?'风要起了':'风袋垂着')+'　·　'+s.rule[1];
+  return s.rule[1];
+ }
+
+ function draw(c,snap,t,character){
+  const s=snap.street;if(!s)return;
+  const {box,oval,line,poly}=W.ToiletMapArt,ink='#173b40',mint='#a0efc0',salmon='#fc8c68',gold='#ffe28e';
+  const k=s.k,p=s.point;
+  const circle=(x,y,r,color,edge)=>oval(c,x,y,r,r,color,edge,1.5);
+  const stroke=(pts,color=ink,width=2)=>line(c,pts,color,width);
+  const phaseColor=s.active?salmon:s.warning?gold:mint;
+  const symbol=(x,y,txt,bg=gold,small=false)=>{
+   const size=small?13:15;c.font='900 '+size+'px "Microsoft YaHei",sans-serif';
+   const w=Math.ceil(c.measureText(txt).width)+14;
+   x=clip(x,w/2+2,998-w/2);y=clip(y,13,606);
+   box(c,x-w/2,y-11,w,22,6,bg,ink,1.6);
+   c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink;c.fillText(txt,x,y+.8);
+  };
+  const ring=(q,r,col)=>{c.save();circle(q.x,q.y,r,col+'44',col);c.setLineDash([4,5]);circle(q.x,q.y,r-5,'#ffffff0c',ink);c.restore();};
+  const npc=(q,kind,tint,dx=0,dy=0)=>character(c,{x:q.x+dx,y:q.y+dy,kind,tint,r:16,vx:8,vy:0,facing:(s.clock%4<2?0:3.14)},false,t,0);
+  c.save();
+  if(k===0&&!s.pass&&!s.hit){
+    const pos=s.boss||p;
+    ring(pos,36,s.active?'#ed623d':s.warning?'#cf8b2a':'#73bea0');
+    npc(pos,'manager','#a45e56');symbol(pos.x,pos.y-54,s.active?'点名！':s.warning?'抬头':'经理',phaseColor,true);
+  }
+  if(k===1&&!s.hit&&!s.pass){
+   for(const q of s.zones)if(!q.taken){
+    c.save();c.translate(q.x,q.y);c.rotate(-.12);box(c,-14,-16,28,32,4,'#fffbee',ink,2);stroke([-10,-10,9,-10]);c.fillStyle=ink;c.font='bold 17px sans-serif';c.textAlign='center';c.fillText(q.sign,0,10);c.restore();
+   }
+   const j=s.point2;ring(j,26,'#c58328');symbol(j.x,j.y-12,'取餐 · '+s.order,gold,true);
+  }
+  if(k===2||k===6||k===7){
+   for(const q of s.spray){
+    if(q.on){
+     circle(q.x,q.y,q.r,'#58cdec73','#388ea8');
+     oval(c,q.x,q.y+1,q.r*.72,q.r*.47,'#82e4ee77','#e5ffff',1.3);
+     for(let i=0;i<6;i++){
+       const a=i*1.047+t*.7,u=(t*1.4+i*.55)%1;
+       const x=q.x+Math.cos(a)*q.r*u,y=q.y+Math.sin(a)*q.r*u-26*u*(1-u)*4;
+       circle(x,y,1.6+2*u,'#dbfbff','#57acc6');
+     }
+    }else{
+     circle(q.x,q.y,15,q.soon?'#ffcf64bb':'#217d9c33',ink);
+     for(let i=0;i<3;i++)stroke([q.x-7,q.y-4+i*4,q.x+7,q.y-4+i*4],ink,1.5);
+     if(q.soon)symbol(q.x,q.y-31,k===2?'试压':'喷水',gold,true);
+    }
+   }
+  }
+  if(k===3){
+   for(const q of s.crowd){
+    if(q.on){ring(q,32,'#d47b5a');npc(q,'phone','#8f74b7',-11,3);npc(q,'shopper','#ea864a',12,9);}
+    else if(q.soon)symbol(q.x,q.y-13,'散场',gold,true);
+   }
+  }
+  if(k===4&&!s.pass){
+   const x=p.x+Math.cos(p.angle)*s.move*32,y=p.y+Math.sin(p.angle)*s.move*32;
+   if(!s.hit){
+    oval(c,x,y+10,20,6,'#183c3940');box(c,x-14,y-13,27,17,4,'#dce8df',ink,2);
+    for(let i=0;i<3;i++)circle(x+i*8-9,y-13-(i%2)*4,5,'#ff9078',ink);
+    for(let i=-1;i<=1;i++)stroke([x+i*8,y-9,x+i*8,y+2],ink,1);stroke([x-13,y,x-19,y-19,x-25,y-19]);
+    for(let j of [-9,9])circle(x+j,y+8,4,'#829793',ink);symbol(x,y-39,'轻推',gold,true);
+   }else for(let i=-2;i<=2;i++)circle(x+13*i,y+Math.sin(i)*12,6,'#ff9973',ink);
+  }
+  if(k===5||k===9){
+   ring(p,30,s.pass?'#4bb38a':'#d89930');c.save();c.translate(p.x,p.y);c.rotate(p.angle);
+   box(c,-10,-25,20,50,3,'#264e58aa',ink,2);
+   for(let i=-6;i<8;i+=4)stroke([i,-22,i,22],'#f4ffec',1);
+   stroke([7*Math.sin(t*4),-24,7*Math.sin(t*4),24],s.pass?mint:'#ff9072',3);
+   c.restore();symbol(p.x,p.y-38,s.pass?'通过':s.hit?'复核':k===5?s.l?'验票':'打孔':s.l===2?'核章':'扫描',s.pass?mint:gold,true);
+  }
+  if(k===7){
+   const q=s.branch,x=q.x,y=q.y;
+   const h=s.closed?28:9;box(c,x-25,y-20,50,h,4,'#ffe6b1',ink,1.7);
+   for(let i=0;i<5;i++)box(c,x-24+10*i,y-19,7,h-1,3,i%2?'#fdd693':'#d4654c');
+   for(const d of [-23,23])stroke([x+d,y-12,x+d,y+15],ink,2);
+   symbol(x,y-34,s.closed?'收棚中':'穿巷',s.closed?salmon:mint,true);
+  }
+  if(k===8&&!s.pass&&!s.hit){
+   circle(p.x,p.y,44,s.active?'#fff6b580':'#cce3dd35',phaseColor);
+   const x=p.x,y=p.y;box(c,x-16,y-10,32,22,4,'#3d485a',ink,1.7);
+   box(c,x-11,y-14,15,6,2,'#f6c77e',ink,1.2);circle(x,y,8,'#e7ebe7',ink);circle(x,y,5,'#477b86',ink);
+   if(s.active)for(let i=0;i<8;i++){const a=i*Math.PI/4;stroke([x+Math.cos(a)*21,y+Math.sin(a)*21,x+Math.cos(a)*36,y+Math.sin(a)*36],'#fffce1',3);}
+   symbol(x,y-39,s.active?'看镜头！':s.warning?'准备':'合照',phaseColor,true);
+  }
+  if(k===10){
+   const x=clip(snap.player.x,68,932),y=clip(snap.player.y-69,19,595);
+   if(s.noise>4){box(c,x-38,y-4,76,9,5,'#f7f1dc',ink,2);box(c,x-36,y-2,Math.max(4,.72*s.noise),5,3,s.noise>70?salmon:'#51b99c');}
+   if(!s.hit&&!s.pass){npc(p,'manager','#475977');symbol(p.x,p.y-52,'轻声',mint,true);}
+  }
+  if(k===11)for(const q of s.zones){
+    const x=q.x,y=q.y,len=s.active?30:s.warning?21:10,drop=s.active?3:20;
+    stroke([x-13,y+13,x-13,y-22]);poly(c,[x-13,y-23,x-13+len,y-20+drop,x-13+len,y-13+drop,x-13,y-9],'#fb775b',ink,1.4);
+    stroke([x-13+len*.4,y-20+drop*.4,x-13+len*.4,y-11+drop*.4],'#fff9e6',3);
+    if(s.active)for(let i=0;i<4;i++){const dx=(t*98+21*i)%90-51;stroke([x+dx,y-25+i*13,x+dx+21,y-26+i*13],'#e8ffff',2);}
+  }
+  c.restore();
+ }
+ W.RushRoad={setup,attach,info,step,draw,fence,wet,rules,hostLegs};
+})(window);
+
 
 </script>
 <script>
@@ -956,7 +1507,7 @@
     reset(levelIndex = 0) {
       this.levelIndex = Number.isInteger(levelIndex) ? clamp(levelIndex, 0, LEVELS.length - 1) : 0;
       this.level = LEVELS[this.levelIndex];
-      this.state = 'ready';this.field = window.RushField.setup(this);
+      this.state = 'ready';this.street=null;this.field = window.RushField.setup(this);
       this.time = 0;
       this.pressure = this.level.pressure;
       this.stamina = 100;
@@ -983,6 +1534,7 @@
         const current = this.level.solution[index];
         this.routeDistances.push(this.routeDistances[index - 1] + Math.hypot(current.x - previous.x, current.y - previous.y));
       }
+      window.RushRoad.attach(this,0);
       return this.getSnapshot();
     }
 
@@ -1033,7 +1585,7 @@
 
       const pressureRate = bracing ? this.level.rate * 0.45 : this.level.rate + (sprinting ? 2.25 : 0);
       this.pressure = Math.max(0, this.pressure + pressureRate * dt);
-      const pace = (bracing ? BRACE_SPEED : sprinting ? SPRINT_SPEED : WALK_SPEED) * (this.level.speedScale || 1) * window.RushField.update(this,dt,controls);
+      const pace = (bracing ? BRACE_SPEED : sprinting ? SPRINT_SPEED : WALK_SPEED) * (this.level.speedScale || 1) * window.RushField.update(this,dt,controls)*window.RushRoad.step(this,dt,controls);
       const steering = this.time < this.slipUntil ? (bracing ? 7 : 3.2) : (moving ? 18 : 26);
       const player = this.player;
       const easing = 1 - Math.exp(-steering * dt);
@@ -1080,7 +1632,7 @@
           if (dx < 0 && player.x >= wall.x + wall.w && nextX < wall.x + wall.w + reach) nextX = wall.x + wall.w + reach;
         }
       }
-      player.x = nextX;
+      if(window.RushRoad.fence(this,nextX,player.y))nextX=player.x;player.x = nextX;
 
       const targetY = player.y + dy;
       let nextY = clamp(targetY, r, WORLD.h - r);
@@ -1093,7 +1645,7 @@
           if (dy < 0 && player.y >= wall.y + wall.h && nextY < wall.y + wall.h + reach) nextY = wall.y + wall.h + reach;
         }
       }
-      player.y = nextY;
+      if(window.RushRoad.fence(this,player.x,nextY))nextY=player.y;player.y = nextY;
       return { x: Math.abs(nextX - targetX) > 0.001, y: Math.abs(nextY - targetY) > 0.001 };
     }
 
@@ -1122,7 +1674,7 @@
 
 checkHazards() {
       const p=this.player, f=this.field;
-      const puddle=this.level.hazards.find(h=>Math.hypot(p.x-h.x,p.y-h.y)<h.r+5);
+      const puddle=window.RushRoad.wet(this)||this.level.hazards.find(h=>Math.hypot(p.x-h.x,p.y-h.y)<h.r+5);
       const gate=f?.kind==='spill'&&!f.passed ? window.RushField.phase(this) : null;
       const inSpill=gate?.active && Math.hypot(p.x-gate.x,p.y-gate.y)<20;
       // Standing within a spill's footprint never counts as a fresh entry, even between pulses.
@@ -1190,8 +1742,8 @@ checkHazards() {
       this.player.action = 'walk';
       if (state === 'won') {
         this.progress = 1;
-        this.score = Math.max(100, Math.round(1650 + 9 * (100 - this.pressure) - 22 * (this.time+this.slipSeconds)
-          + 80 * this.stats.tissues - 90 * this.stats.bumps - 60 * this.stats.coffees));
+        this.score = Math.max(100, Math.round(1650 + 9 * (100 - this.pressure) - 22 * (this.time+this.slipSeconds+this.street.penalty)
+          + this.street.score + 80 * this.stats.tissues - 90 * this.stats.bumps - 60 * this.stats.coffees));
         this.emit('win', '赶上了！', 'finish');
       } else {
         this.emit('lose', '还是晚了一步。', 'finish');
@@ -1206,9 +1758,9 @@ checkHazards() {
     getSnapshot() {
       const level = this.level;
       return {
-        field: window.RushField.snapshot(this), world: { ...WORLD }, levelIndex: this.levelIndex,
+        street:this.street, field: window.RushField.snapshot(this), world: { ...WORLD }, levelIndex: this.levelIndex,
         level: { name: level.name, subtitle: level.subtitle, theme: level.theme, zoneName: level.zoneName },
-        state: this.state, time: this.time+this.slipSeconds, motionTime:this.time, pressure: this.pressure, stamina: this.stamina, progress: this.progress,
+        state: this.state, time: this.time+this.slipSeconds+this.street.penalty, motionTime:this.time, pressure: this.pressure, stamina: this.stamina, progress: this.progress,
         player: { ...this.player }, start: { ...level.start }, goal: { ...level.goal },
         walls: level.walls.map((wall) => ({ ...wall })),
         npcs: this.npcs.map(({ x, y, r, vx, vy, kind }) => ({ x, y, r, vx, vy, kind })),
@@ -1836,7 +2388,7 @@ checkHazards() {
     const f=typeof actor.facing==='number'?Math.cos(actor.facing):
       (actor.facing==='left'?-1:actor.facing==='right'?1:actor.vx||1);
     const flip=f<-.12?-1:1;
-    const scale=hero?Math.max(1,Math.min(1.28,(actor.r||16)/14)):
+    const scale=hero?Math.max(1.12,Math.min(1.52,(actor.r||16)/14*(typeof globalThis.innerWidth==="number"&&globalThis.innerWidth<650?1.27:1.04))):
       Math.max(.90,Math.min(1.15,(actor.r||18)/18));
     c.save(); c.translate(actor.x,actor.y);
     oval(c,1,4,(hero?15.8:13)*scale,5.1*scale,'rgba(40,83,73,.23)');
@@ -1986,22 +2538,24 @@ checkHazards() {
       const pixelH=Math.max(1,Math.round((canvas.clientHeight||h)*dpr));
       if(canvas.width!==pixelW)canvas.width=pixelW;
       if(canvas.height!==pixelH)canvas.height=pixelH;
-      const scale=Math.min(pixelW/w,pixelH/h);
-      const ox=(pixelW-w*scale)/2, oy=(pixelH-h*scale)/2;
+      const closeUp=document.body.dataset.game==='road'&&document.body.classList.contains('nearby')&&window.matchMedia('(orientation:portrait) and (max-width:650px) and (min-height:620px)').matches;
+      const scale=(closeUp?Math.max:Math.min)(pixelW/w,pixelH/h);
+      const ox=closeUp?Math.max(pixelW-w*scale,Math.min(0,pixelW/2-snapshot.player.x*scale)):(pixelW-w*scale)/2,oy=(pixelH-h*scale)/2;
+
       const theme=snapshot.levelIndex||0;
-      const key=[theme,pixelW,pixelH,w,h,snapshot.walls?.length].join('/');
+      const key=[theme,closeUp,pixelW,pixelH,w,h,snapshot.walls?.length].join('/');
       if(key!==this.backgroundKey){
         this.backgroundKey=key;
         this.background=document.createElement('canvas');
-        this.background.width=pixelW; this.background.height=pixelH;
+        this.background.width=closeUp?Math.ceil(w*scale):pixelW; this.background.height=pixelH;
         const b=this.background.getContext('2d');
-        b.setTransform(scale,0,0,scale,ox,oy);
+        b.setTransform(scale,0,0,scale,closeUp?0:ox,oy);
         b.lineCap='round'; b.lineJoin='round';
         if(theme<3)tileFloor(b,w,h,theme); window.ToiletScenery.floor(b,snapshot); window.ToiletScenery.drawSceneLayer(b,snapshot,"ground"); entrance(b,snapshot.start,w,h);
         if(snapshot.goal.kind==='passage')window.ToiletScenery.passage(b,snapshot.goal,snapshot);else restroom(b,snapshot.goal);
         (snapshot.walls||[]).forEach((wall,i)=>{if(theme<3)furniture(b,wall,i,theme);window.ToiletScenery.wall(b,snapshot,wall,i);});window.ToiletScenery.marks(b,snapshot);
       }
-      c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,pixelW,pixelH); c.drawImage(this.background,0,0);
+      c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,pixelW,pixelH); c.drawImage(this.background,closeUp?ox:0,0);
       c.setTransform(scale,0,0,scale,ox,oy); c.lineCap='round'; c.lineJoin='round';
       const t=reducedMotion?0:time;window.ToiletScenery.ambient(c,snapshot,t);
       if(snapshot.goal) {
@@ -2011,7 +2565,7 @@ checkHazards() {
       }
       for(const p of snapshot.hazards||[])puddle(c,p,t);
       for(const p of snapshot.pickups||[])if(p.active!==false)item(c,p,t);
-      window.RushField.draw(c,snapshot,t,character);
+      window.RushRoad.draw(c,snapshot,t,character);window.RushField.draw(c,snapshot,t,character);
       const styles=window.RushWardrobe.passers[window.TOILET_LEVELS[theme].chapter];
       const people=(snapshot.npcs||[]).map((npc,i)=>({...npc,kind:styles[i%styles.length]}));
       if(snapshot.player)people.push(snapshot.player);
@@ -3457,7 +4011,7 @@ checkHazards() {
       if (this.context.state !== 'running' && !this.resumePromise) return;
 
       const ending = type === 'win' || type === 'lose';
-      if (!this.playing && !ending && type !== 'start') return;
+      if (!this.playing && !ending && !['start','knock','door','voice','stamp'].includes(type)) return;
       if (ending) this.stopVoices('game');
       if (type === 'start') this.stopVoices('ending');
 
@@ -3475,6 +4029,10 @@ checkHazards() {
       };
 
       switch (type) {
+        case 'knock': for(const t of [0,.135]){note(t,.09,270,114,.075,'triangle');noise(t,.05,900,.047);}break;
+        case 'door': noise(0,.05,1300,.04);note(.02,.12,613,847,.075,'sine');note(.11,.19,880,1174,.055,'sine');break;
+        case 'voice':note(0,.06,360,442,.038,'triangle');note(.075,.07,466,356,.033,'triangle');break;
+        case 'stamp':note(0,.07,620,620,.045,'sine');note(.068,.09,830,830,.055,'sine');break;
         case 'start':
           note(0, 0.085, 400, 495, 0.11, 'triangle');
           note(0.082, 0.09, 520, 660, 0.13, 'triangle');
@@ -4363,232 +4921,224 @@ checkHazards() {
 
 </script>
 <script>
-/* Toilet Rush — turn-based stall queues. The clock advances only on a player action. */
-(function (root) {
-  'use strict';
-
-  const ACTION_SECONDS = Object.freeze({ listen: 1, wait: 4, knock: 2, polite: 3, rude: 2 });
-  const TEMPERS = {
-    soft:  { politeChance: 0.90, quickFinish: 4, rudeChance: 0.28, delay: 5 },
-    busy:  { politeChance: 0.45, quickFinish: 6, rudeChance: 0.14, delay: 7 },
-    proud: { politeChance: 0.56, quickFinish: 5, rudeChance: 0.02, delay: 10 }
-  };
-  const DEFAULT_REPLIES = {
-    knock: '门里传来一声：“有人，有人！”',
-    agree: '“行行行，我尽量快。你先让我找着裤腰带。”',
-    refuse: '“我也想快。现在真出不来。”',
-    angry: '“你再催，我连刚叠好的纸都要重新叠一遍。”',
-    leave: '门锁咔哒一声。里面的人出来了。'
-  };
-
-  function pick(items, rng) {
-    return items[Math.min(items.length - 1, Math.floor(rng() * items.length))];
+/* Door stories. Base order never changes when somebody intervenes. */
+(function(root) {
+'use strict';
+const pick=(a,rng)=>a[Math.floor(rng()*a.length)];
+const mix=(a,rng)=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const seconds={listen:1,knock:2,polite:3,rude:2,wait:4,assist:2};
+const voices=[
+  ['shy','特别怕生的人','门缝下两只鞋一直往里缩。有个人练了三遍“借过”，声音越来越小。','让开半步','外面真没人盯着我了？那我出来了。','别敲了，我一紧张就不知道怎么开锁。','好。麻烦你往边上站，好吗？','门口有人，我就紧张。','你别对着门喊，我得再缓一会儿。','谢谢，刚才其实我一直站着。'],
+  ['gamer','正在守家的玩家','“别投！还能守！”紧跟着是复活倒数。屏幕刚又亮起，鞋纹丝没动。','提醒他能暂停','这是单机！我怎么打得跟决赛似的？','谁在敲我家的塔？','行，我点暂停。你比队友还急。','等我先把这波兵清了。','好好好，我再开一局。','别告诉我老婆我在这儿练走位。'],
+  ['joke','爱演的段子手','三次冲水，连背景里的咳嗽都一模一样。随后传来一声“已循环播放”。','拆穿录音','糟了，连我自己的咳嗽也录进去了。散场！','哪位点的冲水声？','行，再给我五秒谢幕。','快了快了，你听！哗——','觉得不够真？我给你放加长版。','感谢收听。'],
+  ['paper','没带纸的旅客','纸筒空转了好几圈。“有人能递两张吗？就差这一步了。”','递两张纸','救星！我这就出来，纸还你半包。','没锁错，我在找纸！','找着一张备用的了！','我也想出去，纸筒空了。','你喊得再响也印不出纸来！','谢谢，出门一定先查口袋。'],
+  ['lazy','在里面摸鱼的员工','门后是摁键盘的录音，偶尔夹着鼾声。“领导来了，记得叫我。”','轻声说在点名','点名？我在！我马上回座位！','我一直在忙。哪位？','行，借你这扇门躲一躲。','我才睡了两分钟。','不走，今天的考勤我打过了。','别跟人说我来这儿补觉啊。'],
+  ['kind','热心的邻居','水已经停了，袋子打好结。有人轻声问门外是不是也在排队。','帮忙扶住包','正愁腾不出手，你赶紧进去！','我正往外走呢。','听见了，你先用。','稍等，我的袋子挂住了。','好心问你，你还凶我？','不着急，包我自己拿。'],
+  ['tough','吃硬不吃软的大叔','“要催就直说，别拐弯！”一张报纸翻了一页，又慢悠悠翻回去。','提醒报纸拿反了','哟，怪不得看半天没看懂。','有话快讲！','这还差不多。','听不懂客套话，直说。','这么大声？我偏要把广告看完。','行啦，给你腾地方。']
+].map(([role,name,clue,aid,help,knock,agree,refuse,angry,leave])=>({role,name,clue,aid,help,responses:{knock,agree,refuse,angry,leave}}));
+const beats=[
+  [0,'经理在走廊点名。开会的同事忽然想起，刚才一直没关麦。'],
+  [1,'取餐机喊到最后一单。骑手把手机往兜里一塞。'],
+  [0,'对讲机里突然喊“换岗”。保安握着钥匙站了起来。'],
+  [0,'散场灯亮了，外面有人说“今天没有彩蛋”。'],
+  [2,'收银台急喊补货。理货员把袖子一卷。'],
+  [0,'末班车开始检票。鞋底在地砖上猛地转了个方向。'],
+  [2,'玻璃另一侧响起饭铃。赶着看喂食的人急了。'],
+  [0,'雨突然停了，等雨停的食客收起了手机。'],
+  [2,'司仪跳过祝酒词，直接叫大家入席。有人松了口气。'],
+  [1,'延误的航班突然恢复登机。门里有人差点把登机牌掉进水里。'],
+  [1,'值班铃响，交接的保安把钥匙挂回了腰间。'],
+  [2,'末班缆车响了第一声铃！背包带啪地扣紧了。']
+];
+const personalities={
+ soft:[.83,.10,4,5],busy:[.36,.10,7,7],proud:[.32,.08,6,10],
+ shy:[.42,.03,7,9],gamer:[.16,.16,8,8],joke:[.21,.04,6,8],
+ paper:[.07,.02,5,7],lazy:[.24,.32,6,8],kind:[.98,.06,3,6],tough:[.09,.79,5,9]
+};
+const backups=[
+ ['董事会旁的木门','秘书把一叠擦手纸搬进去。门上刚贴了一张“用后请冲水”。'],
+ ['冷饮柜后的布帘','洗手液的味道从帘子里飘出来，外卖员拿着头盔在等干手机。'],
+ ['楼梯口的小隔间','门口摆着三只新纸篓，门里的人说“等我冲完再进”。'],
+ ['海报背后的短廊','海报上贴了小告示“散场勿挤，隔间需排队”。'],
+ ['员工通道的绿门','门上的“内部使用”被盖住了，手写的“顾客也可如厕”墨迹还没干。'],
+ ['站务室旁的新门','站务员刚换了指示牌。里面传来隔间锁扣和感应水龙头的声音。'],
+ ['海星涂鸦的小门','涂鸦里画着洗手池。刚出来的游客抱怨第三间没有纸。'],
+ ['烤炉后的小院','院里排着三间移动隔间。摊主伸手拦住想把纸巾带走的人。'],
+ ['宴会厅侧边的屏风','屏风后有人整理洗手台，旁边的牌子写着“宾客请在黄线外候位”。'],
+ ['母婴室对面的银门','保洁员刚把换下来的卷纸芯放上小车，手背上全是洗手液泡沫。'],
+ ['教育厅的侧门','有人把卷纸当成了展品。讲解员指着里面说“这是给隔间补的”。'],
+ ['售票亭后的板房','窗上结着水汽。进门的人问“这三间我排哪一间？”']
+];
+function places(scene,level,rng,remix){
+ const list=scene.places.map(p=>({...p}));
+ if(rng()<(remix?.66:level===0?.18:.36)){
+   const old=list.find(p=>p.wc),other=pick(list.filter(p=>!p.wc),rng),[title,clue]=backups[level];
+   Object.assign(old,{wc:false,clue:'推车横在入口，纸胶带贴着“临时检修”。保洁员正把人往另一边领。',wrong:'这边在检修！有人隔着门喊：“今天换地方了。”'});
+   Object.assign(other,{label:title,short:'刚撤走围挡',clue,wc:true,wrong:''});
+ }
+ return mix(list,rng);
+}
+function lineup(level,rng,remix=false){
+ const original=root.TOILET_DRAMA.levels[level].stalls;
+ const persons=original.map((s,i)=>({...s,storyId:s.id,role:s.temper,remaining:s.remaining+root.RushField.queueOffsets[level]+Math.floor(rng()*5)-2,local:i}));
+ const candidates=mix(persons.filter(p=>p.local!==beats[level][0]),rng);
+ const guests=mix(voices,rng);
+ const count=remix?2:rng()<(level===0?.46:.72)?1:0;
+ for(let i=0;i<count;i++){
+  const g=guests[i],p=candidates[i];
+  const time=({kind:10,shy:22,gamer:34,paper:31,lazy:32,tough:25,joke:29})[g.role]+Math.floor(rng()*4);
+  Object.assign(p,g,{storyId:'guest-'+g.role,local:-1,remaining:time});
+ }
+ const order=mix(persons,rng);
+ const seen=new Set();
+ for(let i=0;i<order.length;i++){
+   let p=order[i];while(seen.has(p.remaining))p.remaining++;seen.add(p.remaining);
+   p.label=(i+1)+' 号门';p.id=String(i+1);
+ }
+ return order;
+}
+class Queue{
+ constructor({level=0,stalls,events,quips,pressure=40,rng=Math.random,remix=false,spare=40,tissues=0,hint=false,kindness=false}={}){
+  const scene=root.TOILET_DRAMA.levels[level];
+  this.level=level;this.phase='queue';this.turn=0;this.elapsed=0;this.selected=null;this.selection=null;this.firstOpened=null;
+  this.tactics={knocks:0,polite:0,rude:0,waits:0,listens:0};this.outcome=null;this.rng=rng;this.feed=[];this.logSequence=0;
+  this.lastAction=null;this.predictionLocked=false;this.entered=false;this.helped=false;this.persuaded=false;this.gotAngry=false;
+  this.tissues=tissues;this.kindness=kindness;this.pressure=pressure;this.spare=spare;
+  this.bonus=Math.max(8,Math.min(12,27-spare));this.allowed=spare+this.bonus;
+  this.stalls=(stalls||lineup(level,rng,remix)).map((p,i)=>({...p,id:String(i+1),role:p.role||p.temper||'busy',label:(i+1)+' 号门',initial:p.remaining,status:'occupied',heard:false,attitude:'neutral',used:{}}));
+  this.natural=this.stalls.reduce((best,p,i,a)=>p.initial<a[best].initial?i:best,0);
+  this.rival=(remix||(level>1&&spare>12&&rng()<.31))?Math.floor(rng()*3):null;
+  this.rivalTook=null;this.rivalBlocked=false;this.stole=false;
+  this.quips=mix(quips||scene.quips,rng);this.events=mix((events||scene.events).slice(1),rng).filter(e=>!e.doorChange||this.stalls.some(p=>p.storyId===e.doorChange.id));
+  this.focus=null;this.cueAt=level===11?6:7+Math.floor(rng()*5);this.sceneDone=false;this.lastEvent=0;
+  this.add('scene','走廊','听完可以先猜。只想快点进去，选中一扇门就能开口。');
+  if(hint){this.stalls[this.natural].heard=true;this.add('scene','路上听来的消息',(this.natural+1)+' 号门 · '+this.stalls[this.natural].clue);}
+ }
+ add(kind,who,text,role=''){
+   if(!text)return;
+   this.feed.push({id:++this.logSequence,kind,who,text,role});
+   if(this.feed.length>26)this.feed.shift();
+ }
+ reply(p,k){
+  const v=p.responses?.[k];
+  this.add(k==='leave'?'door':'reply',p.name,Array.isArray(v)?pick(v,this.rng):v||'有人！',p.role);
+ }
+ snapshot(){
+  const s={};for(const key of ['phase','elapsed','turn','selected','selection','firstOpened','outcome','lastAction','predictionLocked','tissues','bonus','rival','rivalTook','rivalBlocked','gotAngry','helped','persuaded','kindness','sceneDone','level'])s[key]=this[key];
+  s.pressure=Math.round(this.pressure*10)/10;
+  s.left=Math.max(0,this.allowed-this.elapsed);
+  s.feed=this.feed.slice();
+  s.stalls=this.stalls.map(p=>({id:p.id,label:p.label,heard:p.heard,status:p.status,attitude:p.attitude,used:{...p.used},clue:p.heard?p.clue:null,aid:p.heard?p.aid:null,role:p.role,name:p.heard?p.name:'里面的人',paper:p.role==='paper',taken:p.taken,advanced:!!p.advanced}));
+  return s;
+ }
+ shorten(p,n){if(p.remaining>n){p.advanced=true;p.remaining=n;}}
+ speak(p,action){
+  const [polite,rude,quick,delay]=personalities[p.role]||personalities.busy;
+  if(action==='assist'){
+   if(p.role==='paper')this.tissues--;
+   this.shorten(p,4);this.helped=true;p.attitude='helped';
+   this.add('reply',p.name,p.help,p.role);return;
   }
-
-  class Queue {
-    constructor({ stalls, events = [], quips = [], pressure = 45, rng = Math.random }) {
-      if (!Array.isArray(stalls) || stalls.length === 0) throw new TypeError('A queue needs occupied stalls.');
-      this.phase = 'queue';
-      this.pressure = Math.max(0, Math.min(99, pressure));
-      this.turn = 0;
-      this.elapsed = 0;
-      this.selected = null;
-      this.selection = null;
-      this.firstOpened = null;
-      this.lastAction = null;
-      this.outcome = null;
-      this.tactics = { knocks: 0, polite: 0, rude: 0, waits: 0 };
-      this.rng = rng;
-      this.stalls = stalls.map((person, index) => ({
-        ...person,
-        id: person.id ?? String(index),
-        label: person.label ?? (index + 1) + ' 号门',
-        remaining: Math.max(1, person.remaining),
-        heard: false,
-        status: 'occupied',
-        interaction: null,
-        attitude: 'neutral',
-        used: { knock: false, polite: false, rude: false }
-      }));
-      this.events = [...events];
-      this.quips = [...quips];
-      this.feed = [];
-      this.logSequence = 0;
-      this.lastEventTurn = 0;
-      this.add('scene', '走廊', '三个门都锁着。门里的声音，可能比“马上”更可靠。');
-    }
-
-    add(kind, who, text) {
-      this.feed.push({ id: ++this.logSequence, kind, who, text, turn: this.turn });
-      if (this.feed.length > 24) this.feed.shift();
-    }
-
-    reply(person, response) {
-      const line = person.responses?.[response] ?? DEFAULT_REPLIES[response];
-      const text = Array.isArray(line) && line.length ? pick(line, this.rng) : line;
-      this.add(response === 'leave' ? 'door' : 'reply', person.name || person.label, text);
-    }
-
-    snapshot() {
-      return {
-        phase: this.phase,
-        pressure: Math.round(this.pressure * 10) / 10,
-        turn: this.turn,
-        elapsed: this.elapsed,
-        selected: this.selected,
-        selection: this.selection,
-        firstOpened: this.firstOpened,
-        lastAction: this.lastAction,
-        outcome: this.outcome && { ...this.outcome, tactics: { ...this.outcome.tactics } },
-        stalls: this.stalls.map(person => ({
-          id: person.id,
-          label: person.label,
-          status: person.status,
-          heard: person.heard,
-          clue: person.heard ? person.clue : null,
-          interaction: person.interaction,
-          attitude: person.attitude,
-          used: { ...person.used }
-        })),
-        feed: this.feed.map(entry => ({ ...entry }))
-      };
-    }
-
-    advance(seconds, pressureAdjustment = 0) {
-      this.elapsed += seconds;
-      this.pressure = Math.max(0, Math.min(100, this.pressure + seconds * 1.18 + pressureAdjustment));
-      if (this.pressure >= 100) {
-        this.phase = 'lost';
-        this.outcome = { elapsed: this.elapsed, tactics: { ...this.tactics } };
-        this.add('result', '我', '最难熬的几秒，偏偏就在厕所门口。');
-        return;
-      }
-
-      const departing = this.stalls
-        .map((person, index) => ({ person, index }))
-        .filter(({ person }) => person.status === 'occupied')
-        .sort((a, b) => a.person.remaining - b.person.remaining);
-      for (const { person, index } of departing) {
-        person.remaining -= seconds;
-        if (person.remaining > 0) continue;
-        person.status = 'free';
-        person.interaction = '已空出';
-        if (this.firstOpened === null) this.firstOpened = index;
-        this.reply(person, 'leave');
-        this.add('door', person.label, '门开了，可以进去。');
-      }
-    }
-
-    speak(person, action) {
-      const temper = TEMPERS[person.temper] ?? TEMPERS.busy;
-      const seconds = ACTION_SECONDS[action];
-      if (action === 'knock') {
-        ++this.tactics.knocks;
-        person.interaction = '已经敲过门';
-        this.add('player', '我', '叩、叩。');
-        this.reply(person, 'knock');
-        return;
-      }
-
-      const polite = action === 'polite';
-      const alreadyAngry = person.attitude === 'angry';
-      const alreadyConceded = person.attitude === 'conceded';
-      const chance = polite
-        ? (alreadyAngry ? 0.08 : temper.politeChance) + (person.used.knock ? 0.08 : 0)
-        : temper.rudeChance;
-      this.add('player', '我', polite
-        ? '不好意思，我实在有点急。您大概要多久？'
-        : '里面那位！这门是打算锁到下班吗？');
-      if (polite) ++this.tactics.polite;
-      else ++this.tactics.rude;
-
-      if (this.rng() < chance) {
-        person.remaining = Math.min(person.remaining, seconds + temper.quickFinish);
-        person.interaction = '答应尽快出来';
-        person.attitude = 'conceded';
-        this.reply(person, 'agree');
-      } else if (polite) {
-        if (!alreadyAngry && !alreadyConceded) person.attitude = 'refused';
-        person.interaction = alreadyAngry ? '还在生气，拒绝让步' : '婉拒，按原节奏';
-        this.reply(person, 'refuse');
-      } else {
-        person.remaining += temper.delay;
-        person.attitude = 'angry';
-        person.interaction = '生气了，故意拖一会儿';
-        this.reply(person, 'angry');
-      }
-    }
-
-    extras() {
-      if (this.events.length && this.turn > 1 && this.turn - this.lastEventTurn >= 2 && this.rng() < 0.43) {
-        const event = pick(this.events, this.rng);
-        this.events.splice(this.events.indexOf(event), 1);
-        this.lastEventTurn = this.turn;
-        this.add('event', event.who || '走廊', event.text);
-        const changed = event.doorChange && this.stalls.find(person =>
-          person.storyId === event.doorChange.id && person.status === 'occupied');
-        if(changed)changed.remaining=Math.max(1,changed.remaining+event.doorChange.seconds);
-        this.advance(event.time || 0, event.pressure || 0);
-      }
-      if (this.phase === 'queue' && this.quips.length && (this.turn % 3 === 1 || this.rng() < 0.28)) {
-        const line = pick(this.quips, this.rng);
-        this.quips.splice(this.quips.indexOf(line), 1);
-        this.add('quip', '我的内心', line);
-      }
-    }
-
-    act(action, index = this.selected) {
-      if (this.phase !== 'queue') return this.snapshot();
-      const person = Number.isInteger(index) ? this.stalls[index] : null;
-      if (action !== 'wait' && !person) return this.snapshot();
-
-      if (action === 'select') {
-        if (index === this.selected) return this.snapshot();
-        this.selected = index;
-        if (this.firstOpened === null) this.selection = index;
-        this.lastAction = action;
-        this.add('player', '我', '先排在' + person.label + '。');
-        return this.snapshot();
-      }
-      if (action === 'enter') {
-        if (person.status !== 'free') return this.snapshot();
-        this.selected = index;
-        this.lastAction = action;
-        this.phase = 'won';
-        this.outcome = {
-          door: index,
-          predictionCorrect: this.selection === null ? null : this.selection === this.firstOpened,
-          elapsed: this.elapsed,
-          tactics: { ...this.tactics }
-        };
-        this.add('result', '我', '门终于关在我这边了。');
-        return this.snapshot();
-      }
-      if (!Object.hasOwn(ACTION_SECONDS, action)) return this.snapshot();
-      if (action !== 'wait' && person.status !== 'occupied') return this.snapshot();
-      if (action === 'listen' && person.heard) return this.snapshot();
-      if (person?.used[action]) return this.snapshot();
-
-      ++this.turn;
-      this.lastAction = action;
-      if (action === 'wait') {
-        ++this.tactics.waits;
-        this.add('player', '我', '先等四秒。四秒应该……很快。');
-      } else if (action === 'listen') {
-        person.heard = true;
-        this.add('clue', person.label, person.clue);
-      } else {
-        person.used[action] = true;
-        this.speak(person, action);
-      }
-      this.advance(ACTION_SECONDS[action]);
-      if (this.phase === 'queue' && !this.stalls.some(stall => stall.status === 'free')) this.extras();
-      return this.snapshot();
-    }
+  if(action==='knock'){
+   this.tactics.knocks++;
+   p.knocks=(p.knocks||0)+1;
+   if(p.knocks>1){
+    if(p.role==='kind'){this.add('reply',p.name,'听见了，我真在开门！',p.role);return;}
+    if(p.role==='shy'){p.remaining+=5;p.attitude='flustered';this.add('reply',p.name,'我好不容易才敢开门……你又敲！',p.role);return;}
+    if(p.role==='tough'){this.add('reply',p.name,'敲两下是什么意思？有话直说！',p.role);return;}
+    p.remaining+=Math.min(5,delay);this.gotAngry=true;p.attitude='angry';
+    this.add('reply',p.name,p.role==='gamer'?'刚才点错了。这盘重来！':p.role==='paper'?'敲门能把纸敲出来吗？':'敲敲敲！再敲我就等你走了再出来。',p.role);return;
+   }
+   if(p.role==='shy'){p.remaining+=3;p.attitude='flustered';}
+   this.reply(p,'knock');return;
   }
-
-  root.ToiletDrama = Object.freeze({ Queue, ACTION_SECONDS });
-})(typeof window === 'undefined' ? globalThis : window);
+  const ask=action==='polite',loud=this.tactics.polite+this.tactics.rude;
+  if(ask)this.tactics.polite++;else this.tactics.rude++;
+  const courtesy=(p.used.knock&&p.role!=='shy'?.10:0)+(p.heard?.09:0)+(this.kindness?.07:0);
+  const chance=p.attitude==='angry'?.04:ask?Math.max(.04,polite+courtesy-.21*loud):rude;
+  if(this.rng()<chance){
+   this.shorten(p,seconds[action]+quick);
+   p.attitude='conceded';this.persuaded=true;this.reply(p,'agree');
+  }else if(ask){
+   if(p.attitude==='neutral')p.attitude='refused';this.reply(p,'refuse');
+   if(loud&&p.attitude==='refused')this.add('scene','隔壁','“你刚才也跟隔壁说最信他！”');
+  }else{
+   p.attitude='angry';this.gotAngry=true;p.remaining+=delay;this.reply(p,'angry');
+  }
+ }
+ tick(n,waiting){
+  for(let t=0;t<n&&this.phase==='queue'&&this.firstOpened===null;t++){
+   this.elapsed++;this.pressure=Math.min(100,this.pressure+(waiting?.83:1.04));
+   if(this.elapsed>=this.allowed-1e-7||this.pressure>=100){this.phase='lost';this.reason=this.elapsed>=this.allowed-1e-7?'time':'pressure';return;}
+   if(!this.sceneDone&&this.elapsed>=this.cueAt){
+    this.sceneDone=true;
+    const [local,line]=beats[this.level],person=this.stalls.find(p=>p.local===local);
+    if(person&&!person.taken&&person.attitude!=='angry'){
+      person.remaining=Math.max(1,person.remaining-(this.level===11?8:4));this.add('event','门外',line);
+    }
+   }
+   for(const [i,p] of this.stalls.entries()){
+    if(p.status==='free'||--p.remaining>0)continue;
+    if(this.rival===i){
+     this.rival=null;
+     if(i!==this.selected){
+      this.rivalTook=i;p.taken=true;p.attitude='taken';p.remaining=6;p.heard=true;p.aid='';p.clue='刚才插进来的人说只用一会儿。';
+      this.add('event','排在旁边的人','“没人守这间？那我先！” '+p.label+'刚开又关了。','rival');continue;
+     }
+     this.rivalBlocked=true;this.add('event','排在旁边的人','“你排在这里啊，那你先。”','rival');
+    }
+    if(!p.taken)this.reply(p,'leave');
+    p.status='free';if(this.firstOpened===null)this.firstOpened=i;
+    this.add('door',p.label,'咔哒，开了！');
+   }
+  }
+ }
+ act(action,index=this.selected){
+  const p=this.stalls[index];
+  if(this.phase!=='queue')return this.snapshot();
+  if(action==='enter'&&p?.status==='free'){
+   this.phase='won';this.outcome={door:index,predictionCorrect:this.selection===null?null:this.selection===this.natural,natural:this.natural,elapsed:this.elapsed,tactics:{...this.tactics},persuaded:this.persuaded,helped:this.helped,guarded:this.rivalBlocked};
+   return this.snapshot();
+  }
+  if(this.firstOpened!==null)return this.snapshot();
+  if(action==='select'){
+   if(p)this.selected=index;
+   return this.snapshot();
+  }
+  if(action==='predict'){
+   if(p?.heard&&!this.predictionLocked){this.selection=this.selection===index?null:index;this.selected=index;}
+   return this.snapshot();
+  }
+  if(!Object.hasOwn(seconds,action)||(action!=='wait'&&(!p||p.taken||(action==='knock'?p.knocks>=2:p.used[action]))))return this.snapshot();
+  if(action==='listen'&&p.heard)return this.snapshot();
+  if(action==='assist'&&(!p.aid||!p.heard||p.role==='paper'&&!this.tissues))return this.snapshot();
+  this.lastAction=action;this.turn++;
+  if(action!=='listen')this.predictionLocked=true;
+  if(action==='wait'){
+   this.tactics.waits++;
+  }else if(action==='listen'){
+   if(this.selected===null)this.selected=index;
+   p.heard=true;this.tactics.listens++;this.add('clue',p.label,p.clue,p.role);
+  }else{
+   this.selected=index;p.used[action]=action==='knock'?(p.knocks||0)+1:true;this.speak(p,action);
+  }
+  this.tick(seconds[action],action==='wait');
+  if(this.phase==='queue'&&this.firstOpened===null){
+   if(this.events.length&&this.turn-this.lastEvent>=2&&this.rng()<(action==='wait'?.62:.24)){
+    const e=this.events.shift();this.lastEvent=this.turn;
+    const who=e.doorChange&&this.stalls.find(s=>s.storyId===e.doorChange.id&&!s.taken);
+    if(who)who.remaining=Math.max(1,who.remaining+e.doorChange.seconds);
+    this.add('event',e.who||'走廊',e.text);
+    this.pressure=Math.min(99,Math.max(0,this.pressure+(e.pressure||0)));
+    if(e.time>0)this.tick(e.time,false);
+   }
+   if(this.quips.length&&(action==='wait'||this.turn%3===0))this.add('quip','我',this.quips.shift());
+  }
+  return this.snapshot();
+ }
+}
+root.ToiletDrama={Queue,ACTION_SECONDS:seconds,places,lineup,voices};
+})(window);
 
 
 </script>
@@ -5645,6 +6195,159 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
 
 </script>
 <script>
+/* Original character portraits. Flat ink, cut paper, and one very anxious face. */
+(function(W){
+const palette=['#007f74','#bc6152','#856fb0','#418d9d','#aa7b32','#8d5d7f','#ca6341','#28826a','#3d688c','#7b6650','#637b56','#c6543d'];
+function face(id=0,mood='ok',hero=false){
+ const n=Math.abs(id|0)%12,c=hero?'#ffca4f':palette[n],skin=['#ffc79a','#e6a47c','#ffd0a3','#dc9169'][hero?0:n%4],hair=['#263f47','#754331','#463034','#393a4d'][hero?0:(n>>1)%4];
+ const angry=mood==='angry',smile=['conceded','helped','free'].includes(mood),scared=hero||mood==='flustered'||mood==='refused';
+ const hairdo=[
+ 'M22 49Q12 37 26 28L18 24Q27 24 35 21L34 14Q52 20 62 16Q74 15 76 26Q90 28 79 53L73 39Q55 42 48 31Q39 40 29 39L26 51Z',
+ 'M18 62Q4 31 27 19Q54 6 71 21Q94 37 80 66L72 46Q57 42 45 31Q38 43 25 45L28 62Z',
+ 'M21 43Q13 24 29 19Q38 8 61 18Q85 11 80 44Q68 33 61 32Q45 41 27 35L26 50Z',
+ 'M18 55Q8 37 21 25Q31 12 46 18Q57 8 64 20Q83 15 82 31Q92 46 78 54L71 37Q54 43 42 35Q36 45 26 42L25 55Z'
+ ][hero?0:n%4];
+ let acc='';
+ if(hero||[0,4,8,10].includes(n))acc+='<g stroke-width="3.1" fill="none"><rect x="27" y="44" width="21" height="16" rx="6"/><rect x="53" y="44" width="21" height="16" rx="6"/><path d="M48 49h5M27 48l-7-3M74 48l7-4"/></g>';
+ if(!hero&&[2,5,9].includes(n))acc+='<path d="M18 32Q18 9 49 10Q80 8 82 32Z" fill="'+c+'"/><path d="M24 31Q62 23 88 32Q94 38 72 38L23 38Z" fill="#ffda87"/><path d="M44 17h10v7H44Z" fill="#fff8ec"/>';
+ if(!hero&&[1,6,7].includes(n))acc+='<path d="M19 42Q18 10 50 11Q82 10 81 42" fill="none" stroke-width="5"/><rect x="11" y="39" width="11" height="22" rx="5" fill="'+c+'"/><rect x="78" y="39" width="11" height="22" rx="5" fill="'+c+'"/><path d="M83 61Q82 72 64 70" fill="none"/>';
+ const face='<g stroke="#152f38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 102Q14 77 40 74H60Q88 75 90 102" fill="'+c+'"/><path d="M39 74L50 86 62 74L64 85 50 92 36 85Z" fill="#fff8e6"/><path d="M46 88H54L56 99H44Z" fill="#d55943"/><path d="M23 45C10 36 9 66 24 61M77 45C89 36 93 65 77 61" fill="'+skin+'"/><rect x="22" y="23" width="56" height="55" rx="21" fill="'+skin+'"/><path d="'+hairdo+'" fill="'+hair+'"/><path d="M30 30l8-4m14 1 7-2" stroke="#fff8ec" opacity=".37"/><g fill="#15343b" stroke="none"><ellipse cx="39" cy="51" rx="2.6" ry="4"/><ellipse cx="62" cy="51" rx="2.6" ry="4"/><path d="M30 60h8m25 0h8" stroke="#e58168" stroke-width="3"/></g><path d="'+(smile?'M44 64q6 8 13 0':angry?'M43 68q8-10 16 0':scared?'M43 68q3-7 7-2t7-1':'M46 66h8')+'" fill="none"/><path d="'+(angry?'M32 40l12 4m12 0 11-5':scared?'M32 43l11-5m14 0 10 5':'M33 41h9m16 0h10')+'" fill="none"/>'+acc+(scared?'<path d="M85 15Q65 41 85 39Q99 36 85 15Z" fill="#73deeb"/><path d="M85 26l-2 6" stroke="#fff"/>':'')+(angry?'<path d="M83 11l1 8 8 1m-16 0 2-9m-1 16-2 8m9-8 7-2" stroke="#e65f43" stroke-width="4"/>':'')+'</g>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+face+'</svg>';
+}
+function poster(){
+ return '<svg viewBox="0 0 400 350" aria-hidden="true" class="poster"><g fill="none" stroke="#163a3e" stroke-linejoin="round" stroke-linecap="round">'+
+ '<circle cx="222" cy="172" r="143" fill="#a3e6c8" stroke-width="3"/><path d="M53 193L4 204 62 169 9 126 103 142 69 102 129 117 148 42 190 96 279 45 269 113 389 144 303 184 324 253 236 216 216 313 172 244 92 281 117 219Z" fill="#ffdb75" stroke-width="3.4"/>'+
+ '<g transform="translate(295 12) rotate(12)" stroke-width="4"><rect x="3" y="7" width="89" height="92" rx="14" fill="#18393b"/><rect x="0" y="0" width="89" height="92" rx="14" fill="#26836f"/><rect x="6" y="6" width="77" height="80" rx="10" stroke-width="2" stroke="#e7ffdf"/><text x="44" y="52" text-anchor="middle" font-family="Arial" font-size="40" font-weight="900" stroke="none" fill="#fffef0">WC</text><path d="M25 68h39" stroke="#ffffea"/></g>'+
+ '<g stroke-width="5"><path d="M40 84h52M23 94h42M5 252h77M42 264h56M323 274h56M344 286h29"/><path d="M304 138l17-16m-7 33 23-8m-23 25 22 3" stroke="#d65435"/></g>'+
+ '<ellipse cx="204" cy="315" rx="113" ry="11" fill="#1d474039" stroke="none"/><g stroke-width="5"><path d="M186 214L119 267 69 244 57 269 125 306 229 245Z" fill="#317678"/><path d="M75 239L47 223Q33 220 30 247L32 286Q38 294 49 285L72 278 61 261Z" fill="#f7f3da"/><path d="M211 214Q281 178 296 225L302 287H265L251 243 200 265Z" fill="#3e8380"/><path d="M260 281L302 277 344 297Q354 317 329 318L264 317Z" fill="#fff6dd"/><path d="M268 307h72M39 232v46"/>'+
+ '<path d="M193 167Q139 136 92 178L99 203 158 189" fill="#ffc947"/><path d="M107 173Q76 158 69 186Q64 207 88 207L107 194" fill="#ffc69c"/><path d="M219 174Q256 205 296 172L282 145 256 161 243 141" fill="#ffcd50"/><path d="M281 154Q283 123 307 132Q321 148 310 164L292 173Z" fill="#ffc393"/><path d="M159 135Q200 104 248 148L242 236Q205 261 142 228Z" fill="#ffcb49"/><path d="M137 215q50 22 106 3" stroke="#d89736"/>'+
+ '<path d="M213 169L199 195 119 200 84 175 160 176 197 149Z" fill="#e96846"/></g></g>'+
+ '<g transform="translate(124 -1) rotate(8 86 92)"><svg width="179" height="180" x="0" y="1" viewBox="0 0 100 100">'+face(0,"ok",true).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")+'</svg></g>'+
+ '</svg>';
+}
+function field(node,i){
+ const panel=node.querySelector('.field-speech');
+ let icon=panel.querySelector('.portrait-v4');
+ if(!icon){icon=document.createElement('div');icon.className='portrait-v4';panel.prepend(icon);}
+ icon.innerHTML=face(i);
+}
+W.RushArt={face,poster,field};
+})(window);
+
+
+</script>
+<script>
+/* Per-chapter results live beside the original unlock and sound settings. */
+(function(W){
+'use strict';
+const key='toilet-rush-album-v4';
+const finite=(n,max=9999999)=>Number.isFinite(n)&&n>=0&&n<=max?n:0;
+const names=['写字楼','美食广场','最后五十米','影院','超市','车站','水族馆','夜市','酒店','机场','博物馆','缆车站'];
+const badges=[
+ ['first','绝处逢生','第一次等到空位。','初'],['sleuth','耳听为实','先听动静，猜中自然顺序。','听'],
+ ['polite','厕所外交官','说服对方提前出来，全程没有吼人。','和'],['kind','有纸同享','把纸巾递给正在找纸的人。','纸'],
+ ['clean','全程体面','入口一次选对，跑图没滑倒、没撞人。','稳'],['last','掐着秒进门','剩余不足 5 秒时进门。','秒'],
+ ['patient','忍辱负重','没有开口也没敲门，安静等到空位。','等'],['empty','一扇门都没猜对','在三个不同关卡猜错并坚持过关。','谜'],
+ ['save','守住我的位置','拦住一个试图抢位的人。','守'],['smart','路见不平','解开判断、排序或时机挑战并过关。','巧'],
+ ['tour','十二站全勤','十二关都有个人通关纪录。','全'],['trio','即兴王者','完成一次随机三关加演。','演']
+];
+const endings=[
+ ['ordinary','全身而退','拉上门的这一刻，世界终于安静了。','稳稳走进一间空位。'],
+ ['kind','隔板那边的朋友','门缝下又推回来一张手写的“谢谢”。','先帮忙，再等到门开。'],
+ ['guard','排队也有先来后到','你往前挪了半步，对方只好转身看洗手液。','守住有人想抢的那扇门。'],
+ ['fate','门算不如人算','你猜准了原本的顺序，却亲口改写了结局。','猜中原来的快慢，再让另一扇先开。'],
+ ['escape','最后一点体面','锁舌弹起的那一秒，倒计时只剩一口气。','在最后 5 秒里赶上。'],
+ ['lucky','有惊无险','他还在门里生气，旁边的门先开了。','惹恼过人，仍然赶上。'],
+ ['summit','山顶末班车','赶上了！车厢里的人都以为你在为风景流泪。','通过山顶缆车站。'],
+ ['timeout','迟到通告','广播叫了三遍你的名字。倒计时也没等你。','路上把时间用完。'],
+ ['pressure','体面离线','你决定回去好好反省那一杯咖啡。','在路上压力满格。'],
+ ['tooLate','离门只差一步','门后的脚步近了，又停了。','已经到了门口，却没等到空位。'],
+ ['lostSeat','一步之遥，两人之争','你排了半天，别人先把门关上了。','有人抢先，最后没能进门。']
+];
+const doc=document,dialog=doc.getElementById('album'),body=doc.getElementById('book-content');
+let input={};try{input=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
+const save={
+ levels:names.map((name,i)=>{const r=input.levels?.[i];return {top:finite(r?.top),fast:finite(r?.fast,200),wins:finite(r?.wins),attempts:finite(r?.attempts),missed:r?.missed===true};}),
+ badges:badges.filter(row=>Array.isArray(input.badges)&&input.badges.includes(row[0])).map(r=>r[0]),
+ endings:endings.filter(row=>Array.isArray(input.endings)&&input.endings.includes(row[0])).map(r=>r[0]),
+ finish:input.finish===true,streakBest:finite(input.streakBest),runs:finite(input.runs)
+};
+let stored=true,actions={},tab='records',run=null;
+function persist(){try{localStorage.setItem(key,JSON.stringify(save));stored=true;}catch{stored=false;}}
+const fmt=n=>String(n).padStart(2,'0');
+function elapsed(s){return s?s.toFixed(1)+' 秒':'—';}
+function row(i){return save.levels[i];}
+function start(level){if(!run){row(level).attempts++;persist();}}
+function complete(i,s,q){
+ const win=s.state==='won',rr=row(i),o=q?.outcome||{},t=o.tactics||{};
+ const newTime=win&&!run&&(!rr.fast||s.time<rr.fast),newTop=win&&!run&&s.score>rr.top;
+ const awards=[];const give=(id,yes=true)=>{if(yes&&!save.badges.includes(id)){save.badges.push(id);awards.push(badges.find(r=>r[0]===id)[1]);}};
+ if(win){
+  if(!run){
+    if(newTime)rr.fast=s.time;if(newTop)rr.top=s.score;rr.wins++;
+    if(o.predictionCorrect===false)rr.missed=true;
+    if(i===11)save.finish=true;
+  }
+  give('first');give('sleuth',o.predictionCorrect===true);give('polite',o.persuaded&&!t.rude);give('kind',o.helped&&q.stalls.some(p=>p.paper&&p.used.assist));
+  give('clean',!s.wrong&&!s.stats.slips&&!s.stats.bumps);give('last',s.spare<5);
+  give('patient',!t.knocks&&!t.polite&&!t.rude&&!o.helped&&t.waits>0);give('empty',save.levels.filter(v=>v.missed).length>=3);
+  give('save',o.guarded);give('smart',s.solved);give('tour',save.levels.every(v=>v.wins));
+  if(run){run.scores[run.at]=s.score;run.done=run.at===2;if(run.done){
+    const total=run.scores.reduce((a,b)=>a+b,0);
+    save.runs++;run.record=total>save.streakBest;save.streakBest=Math.max(total,save.streakBest);give('trio');
+  }}
+ }
+ const canFate=o.predictionCorrect&&q?.firstOpened!==o.natural&&q?.stalls[q.firstOpened]?.advanced;
+ const id=!win?(q?q.rivalTook!=null?'lostSeat':'tooLate':s.reason==='time'?'timeout':'pressure'):
+   i===11&&!run&&!save.endings.includes('summit')?'summit':
+   s.spare<5?'escape':canFate?'fate':o.helped?'kind':o.guarded?'guard':q?.gotAngry?'lucky':'ordinary';
+ const ending=endings.find(r=>r[0]===id),fresh=!save.endings.includes(id);
+ if(fresh)save.endings.push(id);
+ persist();return {ending,fresh,awards,newTime,newTop,stored};
+}
+function newRun(){
+ if(!save.finish)return null;
+ const pool=names.map((_,i)=>i),route=[];
+ while(route.length<3)route.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ return run={at:0,route,scores:[0,0,0],done:false};
+}
+function record(i){const r=row(i);return r.wins?'最佳 '+r.top.toLocaleString('zh-CN')+'　·　最快 '+elapsed(r.fast):'本关还没有纪录';}
+function show(which){
+ tab=which;
+ for(const b of dialog.querySelectorAll('[data-book]'))b.setAttribute('aria-pressed',String(b.dataset.book===tab));
+ const latest=actions.latest?.()||0,allowed=actions.canStart?.();
+ let html='';
+ if(which==='records'){
+  html='<div class="book-inside"><b>已通关 '+save.levels.filter(x=>x.wins>0).length+' / 12</b><span>加时不从纪录用时中扣除</span></div>'+
+  '<div class="recordlist"><div><b>关卡</b><b>最高体面</b><b>最快</b><b>通过</b></div>'+
+  save.levels.map((r,i)=>'<button data-play="'+i+'" '+(allowed&&i<=latest?'':'disabled')+'><span><small>'+fmt(i+1)+'</small> '+names[i]+'</span><span>'+(r.top||'—')+'</span><span>'+elapsed(r.fast)+'</span><span>'+(i<=latest?r.wins:'锁')+'</span></button>').join('')+'</div>'+
+  '<p class="book-foot">'+(allowed?'点已解锁的关卡可以重玩。':'本局结束后可以在这里选关。')+'旧版保留解锁进度，逐关成绩从这一版开始记录。</p>';
+ }else if(which==='rush'){
+  html='<div class="theatre">'+W.RushArt.face(3,'ok',true)+'<small>即兴场　/　03</small><h3>今天，连赶三场。</h3><p>随机抽三关，不重复。两位新面孔混进队伍，还会有人抢位。每关都保留候位加时。失手可以重试当关，三关的分数相加，单独记榜。</p><p>完成 '+save.runs+' 场　·　最高 '+save.streakBest.toLocaleString('zh-CN')+' 分</p>'+
+  '<button id="start-trio" class="primary-button" '+(save.finish&&allowed?'':'disabled')+'>'+(save.finish?allowed?'抽三关，开演！':'回到选关再开演':'通过第十二关解锁')+'</button></div>';
+ }else{
+  const award=which==='badges',list=award?badges:endings,got=award?save.badges:save.endings;
+  html='<div class="book-inside"><b>已收集 '+got.length+' / '+list.length+'</b><span>'+(award?'每一枚都有来头':'赢了输了都有故事')+'</span></div><div class="stamp-list">'+
+  list.map(([id,title,text,extra],i)=>'<article class="'+(got.includes(id)?'earned':'waiting')+'"><i>'+(award?extra:fmt(i+1))+'</i><div><b>'+(award||got.includes(id)?title:'未揭晓的结局')+'</b><p>'+(award||got.includes(id)?text:extra)+'</p></div></article>').join('')+'</div>';
+ }
+ body.innerHTML=html+(stored?'':'<p>此浏览器限制保存，纪录仅在本次打开期间有效。</p>');
+ dialog.querySelector('.album-scroll').scrollTop=0;
+}
+dialog.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.matches('.album-x'))dialog.close();
+ else if(b.hasAttribute('data-book'))show(b.dataset.book);
+ else if(b.hasAttribute('data-play')&&actions.canStart()){dialog.close();actions.replay(Number(b.dataset.play));}
+ else if(b.id==='start-trio'&&save.finish&&actions.canStart()){dialog.close();actions.trio(newRun());}
+});
+dialog.addEventListener('close',()=>actions.restore?.());
+W.RushAlbum={boot(a){actions=a;},get open(){return dialog.open;},show(which=tab){show(which);if(!dialog.open)dialog.showModal();},
+ record,row,start,complete,save,clear(){run=null;},get run(){return run;},get names(){return names;}};
+})(window);
+
+
+</script>
+<script>
 /* Native dialog pauses the road while players read evidence or perform a scene action. */
 (() => {
   'use strict';
@@ -5676,7 +6379,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
       set('number',String(chapter+1).padStart(2,'0')+' · '+brief.job);
       set('name',brief.actor);set('title',brief.title);set('line',brief.line);
       set('item',hasItem?'口袋里有'+brief.item:'');
-      this.node.style.setProperty('--role-color',brief.color);
+      window.RushArt.field(this.node,chapter);this.node.style.setProperty('--role-color',brief.color);
       this.variant=brief.variants ? Math.floor(Math.random()*brief.variants.length) : 0;
       this.node.showModal();this.menu();
     }
@@ -5700,7 +6403,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
     back(){this.button('换个办法',()=>this.menu(),{class:'field-back'});this.focus();}
     finish(choice){this.close();this.resolve(choice);}
     miss(choice,text){
-      this.finish({...choice,reply:text,seconds:choice.seconds+4,pressure:2,outcome:''});
+      this.finish({...choice,failed:true,reply:text,seconds:choice.seconds+4,pressure:2,outcome:''});
     }
     match(choice){
       const s=this.brief;this.stage(s.variants[this.variant][0]);
@@ -5779,12 +6482,12 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
       stage.hidden = false;
       arena.hidden = true;
       touch.hidden = true;
-      this.render();
+      this.render();window.scrollTo(0,0);
       stage.querySelector('#drama-title')?.focus({preventScroll:true});
     }
 
     hide() {
-      this.pendingWait = 0;this.mode = null;
+      this.pendingWait=0;this.autoWait=false;this.mode = null;
       this.paused = false;
       stage.hidden = true;
       arena.hidden = false;
@@ -5792,7 +6495,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
     }
 
     investigate(level, initialPressure) {
-      this.level = level;
+      this.level=level;this.queue=null;this.map=null;this.findBonus=0;this.autoWait=false;this.pendingWait=0;this.expanded=false;
       this.scene = story()[level];
       this.basePressure = initialPressure;
       this.pressure = initialPressure;
@@ -5800,24 +6503,24 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
       this.misses = 0;
       this.inspected = new Set();
       this.rejected = new Set();
-      this.places = shuffled(this.scene.places);
+      this.places = window.ToiletDrama.places(this.scene,level,Math.random,this.remix);
       this.searchQuip = random(this.scene.searchQuips);
       this.searchNotice = '';
       this.randomAt = Math.random() < 0.5 ? 1 : 2;
       this.show('search');
     }
 
-    reachDoor(map) {
-      this.map = map;
-      const pressure = Math.max(37, Math.min(61, Math.round(31 + map.pressure * .30)));
-      const stalls = shuffled(this.scene.stalls).map((person, i) => ({...person, remaining:person.remaining + window.RushField.queueOffsets[this.level], storyId:person.id, id:String(i+1), label:(i+1)+' 号门'}));
-      this.queue = new window.ToiletDrama.Queue({stalls, events:this.scene.events, quips:this.scene.quips, pressure});
-      if(map.heardHint){
-        const ready=this.queue.stalls.reduce((a,b)=>a.remaining<b.remaining?a:b);
-        ready.heard=true;this.queue.add('scene','路上听来的消息',ready.label+' · '+ready.clue);
-      }
+reachDoor(map) {
+      this.map=map;
+      const spare=window.ToiletJourney.budget(this.level)-this.seconds-map.time;
+      const pressure=Math.max(32,Math.min(66,Math.round(23+map.pressure*.47)));
+      this.queue=new window.ToiletDrama.Queue({
+        level:this.level,pressure,spare,tissues:map.stats.tissues,remix:this.remix,kindness:map.solved,hint:map.heardHint
+      });
+      this.autoWait=false;this.expanded=false;this.keeper=0;
       this.show('queue');
     }
+
 
     setPaused(paused) {
       if (!this.active || this.paused === paused) return;
@@ -5841,49 +6544,66 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
         this.pressure = Math.max(this.basePressure, Math.min(this.basePressure + 11,this.pressure));
       }
       if (action === 'pick' && place.wc) {
-        this.hide();
+        this.findBonus=this.inspected.has(id)&&!this.misses?75:0;this.hide();
         this.callbacks.run(this.pressure, this.seconds);
         return;
       }
       if (action === 'pick') {
         this.rejected.add(id);
-        this.seconds += 3;
+        this.seconds += 4;
         this.misses++;
         this.pressure = Math.min(this.basePressure + 11,this.pressure + 5);
         this.searchNotice = place.wrong;
         this.searchQuip = random(this.scene.searchQuips);
       }
     }
-
-    handle(action, target) {
-      if (action === 'resume') { this.setPaused(false); return; }
-      if (action === 'restart') { this.callbacks.restart(); return; }
-      if (this.paused || this.pendingWait > 0) return;
-      if (action==='wait' && this.mode==='queue' && !this.settlingWait) {
-        this.pendingWait=4;this.render();return;
-      }
-      if (this.mode === 'search') this.search(action, target?.place);
-      else if (this.mode === 'queue') {
-        const index = target?.door !== undefined ? Number(target.door) : undefined;
-        const q = this.queue.act(action,index);
-        const spent = this.seconds + this.map.time + q.elapsed;
-        const limit = window.ToiletJourney.budget(this.level);
-        const overtime = spent >= limit;
-        if (q.phase !== 'queue' || overtime) {
-          const result = {
-            ...this.map,
-            state:overtime ? 'lost' : q.phase, reason:overtime ? 'time' : undefined,
-            time:Math.min(limit, spent),
-            pressure:q.pressure,
-            score:!overtime && q.phase === 'won' ? Math.max(100, Math.round(
-              this.map.score - this.misses * 85 - q.elapsed * 14 + (q.outcome?.predictionCorrect ? 200 : 0)
-            )) : 0,
-          };
-          this.hide();
-          this.callbacks.finish(result, q);
-          return;
+handle(action,target){
+      if(action==='resume'){this.setPaused(false);return;}
+      if(action==='restart'){this.callbacks.restart();return;}
+      if(action==='home'){this.callbacks.home();return;}
+      if(this.paused)return;
+      if(action==='stop'){this.autoWait=false;this.pendingWait=0;this.render();return;}
+      if(action==='history'){this.expanded=!this.expanded;this.render();return;}
+      if(this.pendingWait>0)return;
+      if(this.mode==='search')this.search(action,target?.place);
+      else if(this.mode==='queue'){
+        if((action==='wait'||action==='auto')&&!this.settlingWait){
+          if(this.queue.firstOpened!==null)return;
+          this.autoWait=action==='auto';
+          this.waitPulse();return;
         }
+        const i=target?.door===undefined?undefined:Number(target.door);
+        const before=this.queue.logSequence;
+        const q=this.queue.act(action,i);
+        const spent=this.seconds+this.map.time+q.elapsed;
+        const limit=window.ToiletJourney.budget(this.level)+q.bonus;
+        const overtime=spent>=limit-1e-7;
+        if(action==='knock')this.callbacks.sfx('knock');
+        else if(action==='predict')this.callbacks.sfx('stamp');
+        else if(q.firstOpened!==null)this.callbacks.sfx('door');
+        else if(['assist','polite','rude','listen'].includes(action))this.callbacks.sfx('voice');
+        if(q.phase!=='queue'||overtime){
+          const win=!overtime&&q.phase==='won',o=q.outcome;
+          const rewards=[];
+          if(this.findBonus)rewards.push(['认门',this.findBonus]);
+          if(this.map.solved)rewards.push(['巧解',140]);
+          if(o?.predictionCorrect)rewards.push(['猜中',200]);
+          if(o?.persuaded)rewards.push(['说服',85]);
+          if(o?.helped)rewards.push(['帮忙',140]);
+          if(o?.guarded)rewards.push(['守位',50]);
+          const score=Math.max(100,Math.round(this.map.score-this.misses*85-q.elapsed*12+rewards.reduce((n,r)=>n+r[1],0)));
+          const result={...this.map,state:win?'won':'lost',reason:overtime?'time':this.queue.reason,
+            time:Math.min(limit,spent),bonus:q.bonus,pressure:q.pressure,score:win?score:0,rewards:win?rewards:[],wrong:this.misses,investigation:this.seconds,spare:limit-spent};
+          this.hide();this.callbacks.finish(result,q);return;
+        }
+        if(this.autoWait&&action==='wait'&&q.firstOpened===null&&
+          !q.feed.some(e=>e.id>before&&e.kind!=='quip')&&q.left>4&&q.pressure<91){
+          this.waitPulse();return;
+        }
+        this.autoWait=false;
       }
+
+
       if (this.active) this.render();
     }
 
@@ -5903,7 +6623,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
           + escape(item.label) + '</h3></div><p>' + escape(item.short) + '</p><div class="place-clue">'
           + (rejected ? '<b>已排除</b> ' + escape(item.wrong)
             : inspected ? '<b>线索</b> ' + escape(item.clue) : '还没仔细看。')
-          + '</div><div class="place-actions">' + option('inspect', inspected ? '已观察' : '观察线索', inspected || rejected)
+          + '</div><div class="place-actions">' + option('inspect', inspected ? '已观察' : '观察线索 · 1 秒', inspected || rejected)
           + option('pick', '认准这边', rejected) + '</div></article>';
       }).join('');
       return this.header('找厕所', '哪边才是厕所？', this.scene.intro)
@@ -5912,58 +6632,68 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
         + '</span></div><p class="drama-notice" data-drama-event role="status">' + escape(this.searchNotice) + '</p></div>';
     }
 
-    queueScreen(q) {
-      const selection = q.stalls[q.selected];
-      const owner = selection?.status === 'occupied';
-      const labels = {neutral:'有人', refused:'暂时拒绝', angry:'生气了', conceded:'答应尽快'};
-      const cards = q.stalls.map((stall, i) => {
-        const open = stall.status === 'free';
-        const selected = i === q.selected;
-        return '<article class="drama-stall" data-door="' + i + '" data-open="' + open
-          + '" data-selected="' + selected + '" data-attitude="' + escape(stall.attitude)
-          + '"><button type="button" data-drama="select" class="drama-door" aria-pressed="' + selected
-          + '"><span class="door-light" aria-hidden="true"></span><span class="door-number">'
-          + String(i + 1).padStart(2, '0') + '</span><span class="door-lock">'
-          + (open ? '空　闲' : escape(labels[stall.attitude] || '有人')) + '</span><span class="door-handle"></span></button>'
-          + '<p class="door-clue">' + escape(open ? '门开了，可以进。' : stall.heard ? stall.clue : '听一听门里的动静。')
-          + '</p><div class="door-actions">' + option('listen', stall.heard ? '已听过' : '听动静 · 1 秒', stall.heard || open)
-          + option(open ? 'enter' : 'select', open ? '进这个坑位' : selected ? '正在等这间' : '等这间', selected && !open)
-          + '</div></article>';
+queueScreen(q){
+      const free=q.firstOpened!==null,sel=q.selected,p=q.stalls[sel],canTalk=p&&!p.taken&&!free;
+      const badge={neutral:'有人',angry:'生气了',refused:'婉拒',conceded:'答应了',helped:'在收拾',flustered:'紧张了',taken:'被抢先'};
+      const doors=q.stalls.map((d,i)=>{
+        const open=d.status==='free',chosen=sel===i,pred=q.selection===i;
+        const clue=d.heard?d.clue:'还没听清';
+        const action=(open?option('enter','进这间'):free?'':option('listen',d.heard?'已听过':'听动静 · 1 秒',d.heard||d.taken));
+        let decide='';
+        if(!free&&!d.taken){
+         if(!q.predictionLocked)decide=option('predict',pred?'已猜 · 可取消':'猜它先开',!d.heard);
+         else if(pred)decide='<span class="locked">已猜这间</span>';
+        }
+        return '<article class="drama-stall" data-door="'+i+'" data-attitude="'+d.attitude+'" data-open="'+open+'" data-selected="'+chosen+'" data-guess="'+pred+'">'+
+        '<button class="drama-door" type="button" data-drama="'+(open?'enter':'select')+'" aria-pressed="'+chosen+'" aria-label="'+(open?'进入':chosen?'守在':'选中')+d.label+'"'+muted(free&&!open)+'>'+
+        '<span class="door-light"></span><span class="door-number">0'+(i+1)+'</span><span class="door-lock">'+(open?'空闲':badge[d.attitude])+'</span><span class="door-handle"></span>'+
+        '<span class="under-door"><i></i><i></i></span></button>'+
+        '<div class="door-meta">'+(open?'快进去！':q.rival===i?'有人盯着':chosen?'正在守位':d.heard?escape(d.name):'点门守位')+'</div>'+
+        '<p class="door-clue">'+(open?'门开了。':escape(clue))+'</p><div class="door-actions">'+action+decide+'</div></article>';
       }).join('');
-      const quip = q.feed.findLast(entry => entry.kind === 'quip');
-      const recent = q.feed.filter(entry => entry.kind !== 'quip').slice(-5).reverse().map(entry =>
-        '<p data-feed-kind="' + escape(entry.kind) + '"><b>' + escape(entry.who) + '</b><span>' + escape(entry.text) + '</span></p>'
-      ).join('');
-      const chatter = '<div class="drama-feed" role="log" aria-label="隔间门口的对话">'
-        + recent + '</div>';
-      const free = q.stalls.some(stall => stall.status === 'free');
-      const hint = free ? '空门亮绿灯，选「进这个坑位」即可。' : '先听门里的动静，选一间等。';
-      return this.header('等坑位', free ? '有空位了！' : '三间都有人。', hint)
-        + '<div class="drama-cards drama-doors">' + cards + '</div>'
-        + '<section class="drama-cues" aria-label="跟坑位里的人交涉"><p>' + (selection
-          ? '你在等 <b>' + (q.selected+1) + ' 号门</b>'
-            + (selection.interaction ? '<span class="door-reaction"> · ' + escape(selection.interaction) + '</span>' : '')
-          : '选一扇门，就能敲门或开口询问。')
-        + '</p><div class="drama-actions">' + option('wait', '安静等 · 4 秒')
-        + option('knock','轻轻敲门 · 2 秒', !owner || selection?.used.knock)
-        + option('polite','礼貌询问 · 3 秒', !owner || selection?.used.polite)
-        + option('rude','暴躁催促 · 2 秒', !owner || selection?.used.rude)
-        + '</div></section>' + chatter + '<p class="queue-quip" data-drama-quip data-feed-kind="quip">'
-        + (quip ? '<b>我</b> ' + escape(quip.text) : '') + '</p>';
+      const picked=q.selection===null?'':('已猜 '+(q.selection+1)+' 号门');
+      const note=q.predictionLocked?(picked?picked+' · 已锁定':'本轮未猜门'):picked?picked+' · 交涉前可改':'听过再猜，开口或等待就锁定';
+      const rival=q.rival!==null?'旁边有人盯着 '+(q.rival+1)+' 号门，想守住就点门。':q.rivalTook!==null?'有人抢了 '+(q.rivalTook+1)+' 号门，只占一会儿。':'';
+      const brief=free?'点亮绿灯的门就能进去。':rival||'点门选人。猜的是没人催时，谁本来会先出来。';
+      const latest=q.feed.slice().reverse().find(e=>e.kind!=='quip'&&e.kind!=='clue'&&e.kind!=='door');
+      const reply=q.feed.slice().reverse().find(e=>e.kind==='reply'&&e.role);
+      const quip=q.feed.slice().reverse().find(e=>e.kind==='quip');
+      const shown=free?{who:'门锁',text:'咔哒！'+(q.firstOpened+1)+' 号门空了。',kind:'door'}:
+        q.lastAction==='listen'?q.feed.slice().reverse().find(e=>e.kind==='clue')||latest:
+        ['assist','polite','knock','rude'].includes(q.lastAction)&&reply?reply:
+        q.lastAction==='wait'&&quip&&(!latest||latest.id<quip.id&&latest.kind!=='event')?quip:latest;
+      const roleIndex=shown?.kind==='reply'?Math.max(0,['soft','busy','proud','kind','gamer','shy','paper','joke','tough','lazy'].indexOf(shown.role)):this.level;
+      const balloon=shown?'<div class="door-line" role="status"><div class="portrait-v4">'+window.RushArt.face(roleIndex,shown.kind==='reply'?q.stalls.find(s=>s.name===shown.who)?.attitude:'ok',shown.kind!=='reply')+'</div>'+
+        '<div><b>'+escape(shown.who)+'</b><p>'+escape(shown.text)+'</p></div>'+option('history',this.expanded?'收起':'回看')+'</div>':'';
+      const history=this.expanded?'<div class="door-history">'+q.feed.slice().reverse().map(e=>'<p><b>'+escape(e.who)+'</b> '+escape(e.text)+'</p>').join('')+'</div>':'';
+      const assist=canTalk&&p.aid?option('assist',p.aid+(p.paper&&!q.tissues?' · 没有纸':' · 2 秒'),p.used.assist||p.paper&&!q.tissues):'';
+      const rate=Math.round(q.bonus*10)/10;
+      const actions=free?'': '<section class="drama-cues">'+
+        '<div class="guard"><strong>'+(p?'守 '+(sel+1)+' 号门':'点门选人')+'</strong><span>'+note+'</span></div>'+
+        '<div class="drama-actions">'+option('knock',p?.used.knock?'再敲 · 2 秒':'敲门 · 2 秒',!canTalk||p?.used.knock>=2)+option('polite','礼貌问 · 3 秒',!canTalk||p?.used.polite)+option('rude','暴躁催 · 2 秒',!canTalk||p?.used.rude)+assist+
+        option('wait','安静等 · 4 秒')+option('auto','等到有动静')+'</div></section>';
+      const extra=latest&&latest!==shown&&latest.kind==='event'&&this.keeper<latest.id?'<div class="door-aside">'+escape(latest.text)+'</div>':'';
+      return '<div class="queue-top"><div><div class="drama-kicker">候位区　·　纸巾 '+q.tissues+'</div><h2 tabindex="-1" id="drama-title">'+(free?'有空位了！':'三间都有人。')+'</h2></div>'+
+        '<div class="grace"><b>候位 +'+rate+' 秒</b><span>每关一次 · 阅读停钟</span></div></div><p class="queue-tip">'+escape(brief)+'</p>'+
+        '<div class="drama-cards drama-doors">'+doors+'</div>'+actions+balloon+extra+history;
     }
-
+    waitPulse(){
+      this.pendingWait=1.05;
+      this.keeper=this.queue.logSequence;
+      this.render();
+    }
     tickWait(dt){
-      if(!this.pendingWait||this.paused || document.hidden)return;
+      if(!this.pendingWait||this.paused||document.hidden)return;
       this.pendingWait=Math.max(0,this.pendingWait-dt);
       const bar=stage.querySelector('.queue-wait-progress b');
-      if(bar)bar.style.transform='scaleX('+((4-this.pendingWait)/4)+')';
-      const count=stage.querySelector('.queue-wait-count');
-      if(count)count.textContent='听着门锁的动静… '+Math.ceil(this.pendingWait)+' 秒';
+      if(bar)bar.style.transform='scaleX('+(1-this.pendingWait/1.05)+')';
       if(!this.pendingWait){
         this.settlingWait=true;
         try{this.handle('wait');}finally{this.settlingWait=false;}
       }
     }
+
+
     render() {
       const previouslyFocused = stage.contains(document.activeElement) ? document.activeElement : null;
       const oldAction = previouslyFocused?.dataset.drama;
@@ -5972,14 +6702,15 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
       stage.dataset.stage = this.paused ? 'paused' : this.mode;
       stage.innerHTML = this.paused
         ? '<div class="drama-paused"><h2 id="drama-title" tabindex="-1">容我缓一缓。</h2><p>调查与排队均已暂停。</p>'
-          + option('resume','继续游戏') + option('restart','本关从头再来') + '</div>'
+          + option('resume','继续游戏') + option('restart','本关从头再来')+option('home','返回选关') + '</div>'
         : q ? this.queueScreen(q) : this.searchScreen();
-      if (this.pendingWait>0 && !this.paused){
-        const buttons=stage.querySelectorAll('button');
-        for (const button of buttons)button.disabled=true;
-        const cues=stage.querySelector('.drama-cues');
-        cues.insertAdjacentHTML('afterend','<div class="queue-wait-progress"><b style="transform:scaleX(0)"></b></div><div class="queue-wait-count">等门开…</div>');
+if(this.pendingWait>0&&!this.paused){
+        for(const button of stage.querySelectorAll('button'))button.disabled=true;
+        const el=stage.querySelector('.drama-cues');
+        el.innerHTML='<div class="waiting-live"><span>留心门锁声…</span><div class="queue-wait-progress"><b></b></div>'+option('stop','停一下')+'</div>';
       }
+
+
       if (oldAction) {
         const oldCard = [...stage.querySelectorAll('[data-place],[data-door]')].find(node => oldTarget
           && ((oldTarget.place !== undefined && node.dataset.place === oldTarget.place)
@@ -5992,7 +6723,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
       this.callbacks.hud({
         state:this.paused ? 'paused' : 'playing',
         pressure:q ? q.pressure : this.pressure,
-        time:this.seconds + (q ? this.map.time + q.elapsed : 0),
+        bonus:q?q.bonus:0,time:this.seconds + (q ? this.map.time + q.elapsed : 0),
         stamina:q ? this.map.stamina : 100,
       }, this.paused ? '继续游戏' : '暂停游戏');
     }
@@ -6017,6 +6748,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
   const touch = { x:0, y:0, sprint:false, brace:false, stickId:null };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const floorNames=window.TOILET_DRAMA.levels.map(level=>level.name);
+  const book=window.RushAlbum;
   const journey=new window.ToiletJourney.Journey();
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem('toilet-rush-twelve-v1') || '{}') || {}; } catch (_) {}
@@ -6028,7 +6760,7 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
   let investigationSeconds = 0, helpPausedDrama = false, wonRound = false;
   const dramaPanel = $('drama-panel');
   const drama = new window.DramaUI({
-    restart: () => begin(),
+    restart: () => begin(),home:()=>home(),sfx:type=>audio.play(type),
     run: (pressure, seconds) => start(selected, pressure, seconds),
     finish: (snapshot, queue) => {audio.play(snapshot.state === 'won' ? 'win' : 'lose');finish(snapshot, queue);refreshHUD(snapshot);},
     hud: (snapshot, label) => {refreshHUD(snapshot);$('pause-button').setAttribute('aria-label',label);}
@@ -6036,8 +6768,12 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
   let fieldDecision=false;
   const fieldPanel=new window.RushFieldEncounter(choice=>{
     fieldDecision=true;
-    clearInput();
-    engine.field.met=true;
+clearInput();engine.field.met=true;
+    const game=engine.street,brief=engine.field.brief;
+    const puzzle=brief.variants?brief.choices[0]:brief.choices[1];
+    game.solved=choice===puzzle&&!choice.failed;
+    game.usedItem=!!choice.needsItem;
+    game.story=choice.reply;
     if(choice.needsItem)engine.field.collected=false;
     if(choice.outcome==='clear')engine.field.passed=true;
     if(choice.outcome==='grip')engine.shoeGrip=true;
@@ -6047,8 +6783,10 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
     engine.resume();
     if(engine.pressure>=100)engine.finish('lost');
     $('touch-controls').hidden=false;
-    toast(choice.reply,choice.outcome?'good':'');toastUntil=performance.now()+5200;
-    canvas.focus({preventScroll:true});
+    toast(choice.reply+(game.solved?'　巧解 +140':''),game.solved||choice.outcome?'good':'');toastUntil=performance.now()+4700;
+    canvas.focus({preventScroll:true});window.scrollTo(0,0);
+
+
   });
   function confront() {
     engine.pause();clearInput();audio.update(engine.getSnapshot());
@@ -6077,24 +6815,56 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
   function updateTabs() {
     document.querySelectorAll('.level-tab').forEach((el,i)=>{el.disabled=i>unlocked;el.classList.toggle('active',i===selected);el.classList.toggle('unlocked',i<=unlocked);if(i===selected)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');el.setAttribute('aria-label',`第${i+1}层：${floorNames[i]}${i>unlocked?'，尚未解锁':''}`);});
   }
-  function prepare(level=0) {
+let runSeed=0,lastFinish=null,returnLevel=0;
+  function screen(name){
+   document.body.dataset.game=name;
+   $('road-info').hidden=name!=='road';
+   if(['intro','road','end'].includes(name))window.scrollTo(0,0);
+  }
+  function goLevel(level){book.clear();prepare(level);}
+  function home(){goLevel(book.run?returnLevel:selected);}
+  function prepare(level=0){
     fieldPanel.close();fieldDecision=false;drama.hide();dramaPanel.inert=false;investigationSeconds=0;
-    clearInput();selected=level;journey.prepare(level);lastResultHandled=false;lastState='ready';engine.reset(journey.index);showOverlay('intro-overlay');$('scene-corner').hidden=true;$('pause-button').disabled=true;$('event-toast').classList.remove('visible');toastUntil=0;updateTabs();refreshHUD(engine.getSnapshot());
+    clearInput();selected=level;journey.prepare(level);lastResultHandled=false;lastState='ready';lastFinish=null;
+    engine.reset(journey.index);showOverlay('intro-overlay');$('scene-corner').hidden=true;$('pause-button').disabled=true;
+    $('event-toast').classList.remove('visible');toastUntil=0;updateTabs();screen('intro');
+    document.querySelector('.chapter-tag').textContent='第 '+String(level+1).padStart(2,'0')+' 关　/　'+book.names[level];
+    $('intro-line').textContent=level===0?'找对入口，躲开经理。到了门口，还得跟里面的人商量。':window.RushRoad.rules[level][1];
+    $('start-button').lastChild.textContent=book.row(level).wins?'再闯一次':'出发，找厕所！';
+    $('start-button').focus({preventScroll:true});
+    refreshHUD(engine.getSnapshot());
   }
-  function begin(level=selected) {
-    prepare(level);showOverlay(null);audio.unlock();
-    $('pause-button').disabled=false;drama.investigate(level,engine.getSnapshot().pressure);
+  function begin(level=selected){
+    prepare(level);showOverlay(null);audio.unlock();runSeed=Math.floor(Math.random()*2147483647);
+    book.start(level);drama.remix=!!book.run;$('pause-button').disabled=false;screen('story');
+    drama.investigate(level,engine.getSnapshot().pressure);
   }
-  function start(level=selected, pressure, seconds=0) {
-    investigationSeconds=seconds;
-    clearInput();selected=level;lastResultHandled=false;engine.reset(journey.index);if(Number.isFinite(pressure))engine.pressure=pressure;engine.start();showOverlay(null);audio.unlock();audio.play('start');$('scene-corner').hidden=false;$('pause-button').disabled=false;lastState='playing';updateTabs();canvas.focus({preventScroll:true});
-    toast('找对了！'+journey.label,'good');
+  function start(level=selected,pressure,seconds=0){
+    investigationSeconds=seconds;clearInput();selected=level;lastResultHandled=false;
+    engine.reset(journey.index);window.RushRoad.attach(engine,runSeed);
+    if(Number.isFinite(pressure))engine.pressure=pressure;
+    engine.start();showOverlay(null);audio.unlock();audio.play('start');$('scene-corner').hidden=false;
+    $('pause-button').disabled=false;lastState='playing';screen('road');
+    canvas.focus({preventScroll:true});refreshHUD({...engine.getSnapshot(),time:seconds});
+    toast((drama.findBonus?'认门 +75　':'找对了！')+journey.label,'good');
   }
+  function advancePage(){
+    if(!wonRound){begin();return;}
+    const run=book.run;
+    if(run){
+     if(run.done){home();return;}
+     run.at++;begin(run.route[run.at]);return;
+    }
+    if(selected===11){book.show('rush');return;}
+    begin(selected+1);
+  }
+
+
   function pause() {
-    if(engine.getSnapshot().state!=='playing')return;engine.pause();audio.update(engine.getSnapshot());clearInput();showOverlay('pause-overlay');$('pause-button').setAttribute('aria-label','继续游戏');$('resume-button').focus({preventScroll:true});
+    if(engine.getSnapshot().state!=='playing')return;screen("paused");engine.pause();audio.update(engine.getSnapshot());clearInput();showOverlay('pause-overlay');$('pause-button').setAttribute('aria-label','继续游戏');$('resume-button').focus({preventScroll:true});
   }
   function resume() {
-    clearInput();showOverlay(null);engine.resume();$('pause-button').setAttribute('aria-label','暂停游戏');canvas.focus({preventScroll:true});
+    clearInput();showOverlay(null);screen("road");engine.resume();$('pause-button').setAttribute('aria-label','暂停游戏');canvas.focus({preventScroll:true});
   }
   function togglePause() {
     if(!$('help-overlay').hidden){closeHelp();return;}
@@ -6103,42 +6873,80 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
   }
   function openHelp(){if(drama.active){helpPausedDrama=!drama.paused;drama.setPaused(true);dramaPanel.inert=true;showOverlay('help-overlay');$('close-help').focus();return;}helpWasPlaying=engine.getSnapshot().state==='playing';if(helpWasPlaying){engine.pause();audio.update(engine.getSnapshot());}clearInput();showOverlay('help-overlay');$('close-help').focus({preventScroll:true});}
   function closeHelp(){if(drama.active){showOverlay(null);dramaPanel.inert=false;if(helpPausedDrama)drama.setPaused(false);else dramaPanel.querySelector('[data-drama=resume]')?.focus();helpPausedDrama=false;return;}const s=engine.getSnapshot().state;if(helpWasPlaying){resume();}else if(s==='ready'){showOverlay('intro-overlay');$('start-button').focus({preventScroll:true});}else if(s==='paused'){showOverlay('pause-overlay');$('resume-button').focus({preventScroll:true});}else{showOverlay('result-overlay');$('next-button').focus({preventScroll:true});}helpWasPlaying=false;}
-  function finish(s, queue) {
-    if(lastResultHandled)return;lastResultHandled=true;clearInput();$('pause-button').disabled=true;$('scene-corner').hidden=true;$('event-toast').classList.remove('visible');
-    const win=s.state==='won';wonRound=win;const lastChapter=selected===floorNames.length-1;const score=Math.max(0,Math.round(s.score||0));const newRecord=win&&score>best;if(win){best=Math.max(best,score);unlocked=Math.min(floorNames.length-1,Math.max(unlocked,selected+1));persist();}
-    const card=$('result-overlay').querySelector('.dialog-card');card.classList.toggle('lost',!win);
-    $('result-stamp').textContent=win?(lastChapter?'十二关通关':'安全抵达'):'体面下线';
-    $('result-kicker').textContent=win?'DIGNITY SAVED':'IT WAS SO CLOSE';
-    $('result-title').textContent=win?(lastChapter?'终于赶上山顶的末班车！':'保住了，最后的体面。'):'就差亿点点。';
-    const outcome = queue?.outcome;
-  const firstDoor = queue?.firstOpened == null ? '' : '最先开的是 '+(queue.firstOpened+1)+' 号门。';
-  const prediction = outcome?.predictionCorrect === true ? '你猜对了，体面值 +200。' : outcome?.predictionCorrect === false ? '你起初等了另一间。' : '';
-  $('result-description').textContent = win
-    ? '你进了 '+(outcome.door+1)+' 号门。'+firstDoor+prediction
-    : s.reason==='time' ? '本关时间用完了。' : queue ? '门就在眼前，偏偏没等到。' : '还没跑到厕所，压力已经满了。';
-    $('result-score').textContent=score.toLocaleString('zh-CN');$('record-badge').hidden=!newRecord;
+function finish(s,queue){
+    if(lastResultHandled)return;
+    lastResultHandled=true;clearInput();$('pause-button').disabled=true;$('scene-corner').hidden=true;
+    $('event-toast').classList.remove('visible');toastUntil=0;
+    const win=s.state==='won',lastChapter=selected===11,run=book.run;
+    wonRound=win;const score=win?Math.max(0,Math.round(s.score||0)):0;
+    if(win&&!run){
+      best=Math.max(best,score);unlocked=Math.min(floorNames.length-1,Math.max(unlocked,selected+1));persist();
+    }
+    const a=book.complete(selected,s,queue);lastFinish=a;screen('end');
+    const label=a.ending,card=$('result-overlay').querySelector('.dialog-card');
+    card.classList.toggle('lost',!win);
+    $('result-stamp').textContent=win?run?(run.done?'加演完成':'加演 '+(run.at+1)+' / 3'):lastChapter?'十二关通关':'安全抵达':'体面下线';
+    $('result-kicker').textContent=(a.fresh?'新结局　/　':'结局　/　')+label[1];
+    $('result-title').textContent=run?.done?'三场全赶上了！':win&&lastChapter&&!run?'赶上山顶末班车！':win?label[1]+'！':s.reason==='time'?'倒计时走完了。':'压力满格了。';
+    const o=queue?.outcome;
+    let why=label[2];
+    if(o){
+      const how=o.predictionCorrect===true?'猜中了，本来是 '+(o.natural+1)+' 号门。':o.predictionCorrect===false?'原本最快的是 '+(o.natural+1)+' 号门。':'';
+      why=how+'你进了 '+(o.door+1)+' 号门。'+(run?.done?'三关总分 '+run.scores.reduce((x,y)=>x+y,0).toLocaleString('zh-CN')+'，'+(run.record?'刷新纪录！':'期待下一场。'):label[2]);
+    }
+    $('result-description').textContent=why;
+    $('result-score').textContent=score.toLocaleString('zh-CN');
+    $('record-badge').hidden=!a.newTop&&!a.newTime;
+    $('record-badge').textContent=a.newTop&&a.newTime?'双纪录':a.newTop?'新高分':'新速度';
     $('result-time').textContent=Number(s.time||0).toFixed(1)+' 秒';$('result-pressure').textContent=Math.round(s.pressure||0)+'%';$('result-bumps').textContent=(s.stats?.bumps||0)+' 次';
-    $('next-button').textContent=win?(!lastChapter?'下一关':'再来一轮'):'这次一定来得及';$('retry-button').textContent=win?'这层再来一次':'回到起点，缓一缓';
+    const chips=$('yield-tags');chips.replaceChildren();
+    const tag=(txt,style)=>{const span=document.createElement('span');span.textContent=txt;span.className=style;chips.append(span);};
+    for(const [name,value] of s.rewards||[])tag(name+' +'+value,'perks');
+    if(a.awards.length)tag('新成就　'+a.awards.slice(0,2).join(' · ')+(a.awards.length>2?' 等 '+a.awards.length+' 枚':''),'unlocked');
+    const line=run?'三关加演　'+run.route.map(i=>book.names[i]).join(' · '):book.record(selected);
+    $('chapter-record').textContent=(a.stored?line:'浏览器限制存档 · 本次成绩仅暂存')+(s.bonus?'　/　候位 +'+(Math.round(s.bonus*10)/10)+' 秒':'');
+    $('next-button').textContent=!win?'重试本关':run?run.done?'回到选关':'下一场 · '+book.names[run.route[run.at+1]]:lastChapter?'抽三关加演':'下一关 · '+book.names[selected+1];
+    $('retry-button').hidden=!win||!!run?.done;
+    $('retry-button').textContent=run?'重演本场':'重玩本关';
+    $('result-home').textContent=run?.done?'看手册':run?'退出加演':'选关';
     showOverlay('result-overlay');updateTabs();$('next-button').focus({preventScroll:true});
   }
+
+
   function refreshHUD(s) {
     const pressure=Math.max(0,Math.min(100,s.pressure||0));const stamina=Math.max(0,Math.min(100,s.stamina??100));
-    $('floor-kicker').textContent=`LEVEL ${String(selected+1).padStart(2,'0')} / ${floorNames.length}`;$('floor-name').textContent=floorNames[selected];$('floor-subtitle').textContent=window.TOILET_LEVELS[journey.index].subtitle || window.TOILET_DRAMA.levels[selected].intro;
+    $('floor-kicker').textContent=`LEVEL ${String(selected+1).padStart(2,'0')} / ${floorNames.length}`;$('floor-name').textContent=floorNames[selected];$('floor-subtitle').textContent=window.TOILET_LEVELS[journey.index].routeShape+' · '+(journey.maps.length>1?journey.maps.length+' 段路':'单段路线');
     $('pressure-value').textContent=Math.floor(pressure);$('pressure-fill').style.width=pressure+'%';$('pressure-fill').style.backgroundColor=pressure<55?'#69d3a8':pressure<80?'#efbc65':'#f47b6b';$('pressure-track').setAttribute('aria-valuenow',String(Math.round(pressure)));
     $('pressure-mood').textContent=pressure<40?'还能装作没事':pressure<65?'开始怀疑人生':pressure<85?'别说话，让我过':'体面即将离线';
     $('stamina-fill').style.width=stamina+'%';$('stamina-track').setAttribute('aria-valuenow',String(Math.round(stamina)));$('stamina-hint').textContent=stamina<15?'没力气了，松开恢复':'松开空格恢复';
-    const t=Math.max(0,window.ToiletJourney.budget(selected)-(s.time||0));
+    const t=Math.max(0,window.ToiletJourney.budget(selected)+(s.bonus||0)-(s.time||0));
     $('time-value').parentElement.dataset.urgent=String(t<10);
-    const minutes=Math.floor(t/60),seconds=Math.floor(t%60),tenths=Math.floor((t%1)*10);
-    $('time-value').innerHTML=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')+'<span>.'+tenths+'</span>';$('best-value').textContent=best.toLocaleString('zh-CN');
+    const minutes=Math.floor(t/60),seconds=Math.floor(t%60),tenths=Math.floor(((t+1e-7)%1)*10);
+    $('time-value').innerHTML=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')+'<span>.'+tenths+'</span>';
     document.body.classList.toggle('pressure-high',pressure>=55&&pressure<80);document.body.classList.toggle('pressure-critical',pressure>=80&&s.state==='playing');
     $('mission-label').textContent=journey.label;
     const field=engine.field;
-    $('field-item').textContent=field && field.first && !field.met && field.collected ? field.brief.item : '';
+    $('field-item').textContent=field && (field.first||field.showsItem) && !field.met && field.collected ? field.brief.item : '';
+const meter=$('road-info');
+    if(!meter.hidden&&engine.street){
+      const r=engine.street.rule[0],tip=window.RushRoad.info(engine);
+      if(meter.firstElementChild.textContent!==r)meter.firstElementChild.textContent=r;
+      if(meter.children[1].textContent!==tip)meter.children[1].textContent=tip;
+    }
+    if(book.run)$('floor-kicker').textContent='加演 '+(book.run.at+1)+' / 3　·　关卡 '+String(selected+1).padStart(2,'0');
+    if(s.bonus){
+     $('mission-label').textContent=drama.queue?.firstOpened!=null?'有空位 · 点绿灯进门':'已到 WC · 等空位';
+     $('field-item').textContent='';
+     $('best-value').parentElement.firstChild.textContent='候位加时 ';$('best-value').textContent='+'+(Math.round(s.bonus*10)/10)+' 秒';}
+    else{
+     $('best-value').parentElement.firstChild.textContent='本关最佳 ';$('best-value').textContent=book.row(selected).top||'—';
+    }
+
+
   }
   function input(){let x=touch.x,y=touch.y;if(keys.has('KeyA')||keys.has('ArrowLeft'))x-=1;if(keys.has('KeyD')||keys.has('ArrowRight'))x+=1;if(keys.has('KeyW')||keys.has('ArrowUp'))y-=1;if(keys.has('KeyS')||keys.has('ArrowDown'))y+=1;const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}return{x,y,sprint:touch.sprint||keys.has('ShiftLeft')||keys.has('ShiftRight'),brace:touch.brace||keys.has('Space')};}
   window.addEventListener('keydown',e=>{
-    if(fieldPanel.open)return;
+    if(book.open||fieldPanel.open)return;
     const control=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space'];const s=engine.getSnapshot().state;
     const activatingPausedButton=s==='paused'&&e.code==='Space'&&e.target instanceof HTMLButtonElement;
     if(control.includes(e.code)&&(s==='playing'||s==='paused')&&!activatingPausedButton){e.preventDefault();if(s==='playing'&&$('help-overlay').hidden)keys.add(e.code);}
@@ -6148,18 +6956,47 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
   window.addEventListener('blur',()=>{clearInput();if(engine.getSnapshot().state==='playing')pause();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(engine.getSnapshot().state==='playing')pause();}});
   $('start-button').addEventListener('click',()=>begin());$('pause-button').addEventListener('click',togglePause);$('resume-button').addEventListener('click',resume);$('restart-paused').addEventListener('click',()=>begin());$('help-button').addEventListener('click',openHelp);$('close-help').addEventListener('click',closeHelp);
-  $('next-button').addEventListener('click',()=>{begin(wonRound?(selected+1)%floorNames.length:selected);});
+  $('next-button').addEventListener('click',()=>{advancePage();});
   $('retry-button').addEventListener('click',()=>{begin();});
   $('sound-button').addEventListener('click',()=>{soundEnabled=!soundEnabled;audio.unlock();audio.setEnabled(soundEnabled);updateSoundButton();persist();if(soundEnabled)audio.play('click');});
-  document.querySelectorAll('.level-tab').forEach((el,i)=>el.addEventListener('click',()=>{if(i<=unlocked&&i!==selected)prepare(i);}));
+  document.querySelectorAll('.level-tab').forEach((el,i)=>el.addEventListener('click',()=>{if(i<=unlocked&&i!==selected)goLevel(i);}));
   function bindHold(id,key){const el=$(id);let pointer=null;el.addEventListener('pointerdown',e=>{if(engine.getSnapshot().state!=='playing')return;e.preventDefault();pointer=e.pointerId;el.setPointerCapture(e.pointerId);touch[key]=true;el.classList.add('active');});const stop=e=>{if(pointer!==null&&e.pointerId!==pointer)return;touch[key]=false;pointer=null;el.classList.remove('active');};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('lostpointercapture',stop);el.addEventListener('contextmenu',e=>e.preventDefault());}
   bindHold('sprint-button','sprint');bindHold('brace-button','brace');
   const stick=$('joystick');const moveStick=e=>{if(e.pointerId!==touch.stickId)return;const r=stick.getBoundingClientRect();const max=r.width*.34;let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;let len=Math.hypot(x,y);if(len>max){x=x/len*max;y=y/len*max;}touch.x=x/max;touch.y=y/max;if(Math.hypot(touch.x,touch.y)<.12){touch.x=0;touch.y=0;}$('joystick-knob').style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px))`;};
   stick.addEventListener('pointerdown',e=>{if(engine.getSnapshot().state!=='playing')return;e.preventDefault();touch.stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',moveStick);const releaseStick=e=>{if(e.pointerId!==touch.stickId)return;touch.stickId=null;touch.x=touch.y=0;$('joystick-knob').style.transform='translate(-50%,-50%)';};stick.addEventListener('pointerup',releaseStick);stick.addEventListener('pointercancel',releaseStick);stick.addEventListener('lostpointercapture',releaseStick);stick.addEventListener('contextmenu',e=>e.preventDefault());
-  document.addEventListener('keydown',e=>{if(e.code!=='Tab')return;const active=overlays.map(id=>$(id)).find(el=>!el.hidden);if(!active)return;const buttons=[...active.querySelectorAll('button:not(:disabled)')];if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+  document.addEventListener('keydown',e=>{if(book.open||e.code!=='Tab')return;const active=overlays.map(id=>$(id)).find(el=>!el.hidden);if(!active)return;const buttons=[...active.querySelectorAll('button:not(:disabled)')];if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+document.querySelector('.intro-art').innerHTML=window.RushArt.poster();
+  $('result-home').onclick=()=>book.run?.done?book.show('badges'):home();
+  $('home-paused').onclick=home;
+  $('book-button').onclick=()=>{
+    if(fieldPanel.open||!$('help-overlay').hidden)return;
+    clearInput();audio.update({state:'paused'});book.show();
+  };
+  document.querySelector('.brand').addEventListener('click',e=>{
+    e.preventDefault();if(!drama.active&&['intro','end'].includes(document.body.dataset.game))home();
+    else if(!book.open&&$('help-overlay').hidden&&!fieldPanel.open)togglePause();
+  });
+  book.boot({latest:()=>unlocked,canStart:()=>['intro','end'].includes(document.body.dataset.game),
+    replay:i=>{book.clear();begin(i);},trio:r=>{returnLevel=selected;begin(r.route[0]);},
+    restore:()=>{if(!drama.active&&engine.state==='playing')canvas.focus({preventScroll:true});}});
+  window.addEventListener('keydown',e=>{if(e.repeat||book.open||fieldPanel.open||!$('help-overlay').hidden)return;
+    if(e.code==='KeyB')$('book-button').click();
+  });
+  $('near-toggle').onclick=()=>{
+    const on=document.body.classList.toggle('nearby');
+    $('near-toggle').setAttribute('aria-pressed',String(on));
+    $('near-toggle').textContent=on?'全图':'放大';
+    canvas.focus({preventScroll:true});window.scrollTo(0,0);
+  };
+  function fitOnTurn(){
+    if(['road','intro','end'].includes(document.body.dataset.game))window.scrollTo(0,0);
+  }
+  window.addEventListener('resize',fitOnTurn);
   updateSoundButton();prepare();
+
+
   let previous=performance.now(),hudClock=0;
-  function frame(now){const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;if(drama.active||lastResultHandled||fieldPanel.open){if(drama.active)drama.tickWait(dt);requestAnimationFrame(frame);return;}animTime+=dt;try{engine.update(dt,input());const s=engine.getSnapshot();renderer.render(s,{time:animTime,reducedMotion});if(audio.update)audio.update(s,dt);const combined=journey.total(s);const timed={...combined,time:combined.time+investigationSeconds};hudClock+=dt;if(hudClock>.05||s.state!==lastState){refreshHUD(timed);hudClock=0;}const limit = window.ToiletJourney.budget(selected);
+  function frame(now){const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;if(book.open){requestAnimationFrame(frame);return;}if(drama.active||lastResultHandled||fieldPanel.open){if(drama.active)drama.tickWait(dt);requestAnimationFrame(frame);return;}animTime+=dt;try{engine.update(dt,input());const s=engine.getSnapshot();renderer.render(s,{time:animTime,reducedMotion});if(audio.update)audio.update(s,dt);const combined=journey.total(s);const timed={...combined,time:combined.time+investigationSeconds};hudClock+=dt;if(hudClock>.05||s.state!==lastState){refreshHUD(timed);hudClock=0;}const limit = window.ToiletJourney.budget(selected);
     if(timed.time>=limit) {
       const timeout={...timed,state:'lost',score:0,time:limit,reason:'time'};
       engine.pause();audio.update(timeout);audio.play('lose');finish(timeout);refreshHUD(timeout);
@@ -6167,10 +7004,10 @@ window.installRushRoutes(window.TOILET_LEVELS);window.RushField.tune(window.TOIL
       confront();
     } else if(s.state==='won') {
       clearInput();$('event-toast').classList.remove('visible');
-      if(journey.last) drama.reachDoor({...combined,heardHint:journey.heardHint});
+      if(journey.last) {screen('story');drama.reachDoor({...combined,heardHint:journey.heardHint,solved:engine.street.solved,usedItem:engine.street.usedItem,accomplished:engine.street.accomplished,blunders:engine.street.blunders,roadStory:engine.street.story});}
       else {
-        const pressure=journey.advance(s), grip=engine.shoeGrip;
-        engine.reset(journey.index);engine.shoeGrip=grip;engine.pressure=pressure;engine.start();
+        const pressure=journey.advance(s), grip=engine.shoeGrip,prev={...engine.street,carry:engine.field.collected};
+        engine.reset(journey.index);window.RushRoad.attach(engine,runSeed,prev);engine.shoeGrip=grip;engine.pressure=pressure;engine.start();
         refreshHUD({...engine.getSnapshot(),time:investigationSeconds+journey.time});
         toast('通过！'+journey.label,'good');canvas.focus({preventScroll:true});
       }
