@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#132d36">
-  <meta name="description" content="会议可以等，膀胱不可以。躲开同事和咖啡，冲过十二个离谱场景，在最后一秒保住体面。">
-  <title>憋不住啦！ · 门口有戏 · 十二关奇遇篇</title>
+  <meta name="description" content="手机点地走，听动静猜门。十二关闯关、十二幕猜门快局，也能两个人轮流玩。">
+  <title>憋不住啦！ · 三扇门的事 · 跑图闯关与猜门快局</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2378e6bd'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23132d36'%3EWC%3C/text%3E%3C/svg%3E">
   <style>
 :root{color-scheme:dark;--ink:#17343b;--night:#132d36;--mint:#8aefc5;--coral:#ff7e71;--paper:#f3fcf7;--yellow:#ffd56d;--muted:#a3b8bd;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-synthesis:none}
@@ -487,6 +487,587 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
 }
 
 
+
+/* Phone edition. All sizes include hardware safe areas. */
+:root{--top-safe:env(safe-area-inset-top,0px);--btm-safe:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+body{padding-top:var(--top-safe);padding-bottom:var(--btm-safe)}
+button,.intro-art,#road-info,#game-canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body[data-game=intro] .hud{display:none}
+body[data-game=intro] #pause-button{display:none}
+body[data-game=intro] .game-machine{width:min(100%,1030px,max(760px,(100dvh - 230px)*1.77))}
+body[data-game=intro] .arena{aspect-ratio:1.85;min-height:450px}
+body[data-game=intro] .intro-overlay{padding:5% 5.2% 5%}
+.intro-overlay .intro-copy{position:relative;z-index:2;pointer-events:none}
+.intro-overlay .intro-copy button{pointer-events:auto}
+.intro-overlay .intro-copy h1{font-size:clamp(42px,4.7vw,69px)}
+body[data-game=intro] .intro-art{top:39%;width:43%;right:4%;max-height:70%;display:grid;place-items:center}
+body[data-game=intro] .intro-art svg{max-height:100%;display:block}
+#start-button{min-width:min(255px,90%);min-height:55px;justify-content:center;touch-action:manipulation}
+#quick-start{color:#13393c;background:#ffe198;border:2px solid #173b3b;display:flex;gap:13px;align-items:center;text-align:left;padding:12px 15px;min-height:66px;position:absolute;z-index:4;bottom:8%;right:5%;width:40%;max-width:385px;border-radius:14px;box-shadow:0 4px 0 #143438;transition:transform .12s}
+#quick-start:active,#yield-button:active{transform:translateY(3px);box-shadow:0 1px 0 #143438}
+#quick-start .quick-door{display:grid;place-items:center;color:#f7ffe6;background:#183e3b;border-radius:10px;width:45px;height:45px;transform:rotate(-4deg)}
+.quick-door svg{height:30px;width:30px}
+#quick-start strong,#quick-start small{display:block;line-height:1.28}
+#quick-start strong{font-size:20px;font-weight:950}#quick-start small{font-size:13px;font-weight:650;margin-top:3px}
+#quick-start>svg{margin-left:auto}
+.level-index{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#26514a;line-height:1.3;flex:0 0 auto;gap:3px}
+.level-index span{font-size:12px;font-weight:700;color:#35675e}
+body[data-game=intro] .campaign-footer{display:grid;grid-template-columns:1fr;gap:9px;padding:14px 18px 17px;background:#ecf6ed}
+.campaign-footer .campaign-tabs .level-tab{min-height:38px;min-width:0}
+body[data-game=intro] .campaign-tabs .level-tab.active{background:#184544;color:#fbfaec}
+body[data-game=intro] .campaign-tabs .level-tab:disabled{opacity:.64}
+.campaign-footer .footer-hint{display:none}
+#road-call{position:absolute;left:50%;transform:translateX(-50%);z-index:3;top:10px;max-width:90%;background:#fff2c7;font-size:14px;line-height:1.45;color:#243734;padding:7px 12px;border:2px solid #183d3f;box-shadow:0 3px #183d3f40;border-radius:11px;font-weight:800;pointer-events:none;width:max-content}
+#road-call.nice{background:#c9f5bc}
+#yield-button{border-radius:18px;border:2px solid #0b272d;box-shadow:0 4px #081f25;color:#d5e9e5;background:#244e51;height:85px;width:72px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
+#yield-button strong{font-size:15px;line-height:1.1}#yield-button small{font-size:11px}
+#yield-button.available{background:#ffe996;color:#213839;box-shadow:0 4px #071f24,0 0 0 2px #ffc156}
+.control-label{display:none}
+#game-canvas{cursor:crosshair}
+@media(hover:hover){
+ #quick-start:hover{background:#ffda76}
+ #quick-start:active{background:#ffc962}
+}
+@media(min-width:851px) and (pointer:fine){
+ body[data-game=road] #road-info:after{content:"E 借过　·　点地移动";flex-shrink:0;margin-left:auto;opacity:.8;font-size:12px}
+}
+@media(max-width:850px){
+ body[data-game=intro] .game-machine{width:min(100%,630px);min-width:0}
+ body[data-game=intro] .intro-overlay{display:block;padding:0}
+ body[data-game=intro] .intro-copy{position:absolute;inset:5.7% 5% 22%;width:auto;height:auto;display:flex;align-items:stretch;justify-content:flex-start;flex-direction:column;padding:0}
+ body[data-game=intro] .intro-art{right:2%;width:49%;top:34%;max-height:54%}
+ body[data-game=intro] .intro-art svg{max-height:min(60vw,267px)}
+ body[data-game=intro] .intro-copy h1{font-size:clamp(28px,8.6vw,53px);line-height:1.12;margin:0 0 12px}
+ body[data-game=intro] .intro-copy p{font-size:clamp(13px,3.8vw,17px);line-height:1.55;max-width:49%;margin:0}
+ body[data-game=intro] .intro-copy .intro-mobile-hint,body[data-game=intro] .intro-controls{display:none}
+ body[data-game=intro] .chapter-tag{margin:0 0 13px}
+ body[data-game=intro] .arena{min-height:0;aspect-ratio:auto;height:clamp(352px,52dvh,510px)}
+ #start-button{width:100%;display:flex;justify-content:center;min-height:50px;margin:auto 0 0;align-self:stretch;font-size:18px}
+ #quick-start{width:90%;max-width:none;min-height:55px;bottom:5.3%;height:14%;padding:6px 12px;gap:11px;border-radius:10px}
+ #quick-start .quick-door{width:35px;height:35px;border-radius:7px}
+ #quick-start .quick-door svg{height:24px;width:24px}
+ #quick-start strong{font-size:17px}#quick-start small{font-size:12px;margin-top:1px}
+ body[data-game=intro] .campaign-footer{gap:9px;padding:13px}
+ .campaign-footer .campaign-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .campaign-footer .campaign-tabs .level-tab{min-height:46px;justify-content:center;padding:4px 2px}
+ .campaign-tabs .level-caption{font-size:13px}
+ .campaign-tabs .level-number{font-size:10px}
+ .shell .masthead .tools{gap:5px}
+ .shell .masthead .tools button{width:40px;height:40px;padding:0;display:grid;place-items:center}
+ body[data-game=intro] #pause-button{display:none}
+ .tools .book-short span{display:none}
+ body[data-game=story] .drama-panel[data-stage=search] .place-actions button{min-height:44px}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-place{border-radius:12px}
+ .field-actions button{min-height:46px}
+}
+@media(max-width:650px){
+ .masthead{height:60px}
+ .shell .game-machine{min-width:0;width:100%}
+ .brand-sub{font-size:8px;letter-spacing:.5px}.brand-name{font-size:18px}
+ body[data-game=road] .shell{padding:0 7px}
+ body[data-game=road] .hud{padding:7px 10px;gap:5px 10px}
+ body[data-game=road] .hud .floor-info{gap:3px}
+ body[data-game=road] .hud .floor-info .eyebrow{display:none}
+ body[data-game=road] .hud .timer-block strong{font-size:23px}
+ body[data-game=road] #road-info{font-size:12px;min-height:47px;padding:5px 8px;gap:7px}
+ body[data-game=road] #road-info strong{max-width:56px;white-space:normal;text-align:center;line-height:1.3}
+ body[data-game=road] .event-toast{max-width:93%;white-space:normal;width:max-content;line-height:1.4;font-size:13px;text-align:center}
+ body[data-game=road] .hud .floor-info #floor-name{font-size:15px}
+ body[data-game=road] .hud .floor-info .scene-corner{font-size:11px!important}
+ body[data-game=road] #road-call{font-size:13px;padding:5px 8px}
+}
+@media(orientation:portrait) and (max-width:850px){
+ body[data-game=road] .game-machine{max-width:680px;min-width:0}
+ body[data-game=road] .shell{padding-inline:max(6px,env(safe-area-inset-left))}
+ body[data-game=road].nearby #arena{aspect-ratio:auto;height:clamp(calc(62vw - 10px),calc(100dvh - var(--top-safe) - var(--btm-safe) - 358px),126vw)}
+ body[data-game=road] .touch-controls:not([hidden]){display:flex!important;width:100%;max-width:520px;gap:clamp(5px,2vw,12px);justify-content:space-between;align-items:center;position:relative;margin:14px auto 0;padding:0 5px 23px}
+ body[data-game=road] .touch-controls .control-label{display:block;position:absolute;bottom:0;left:0;right:0;text-align:center;pointer-events:none;font-size:12px;color:#b6d2d1}
+ body[data-game=road] .joystick-group{margin-right:auto}
+ body[data-game=road] .joystick-group>span{display:none}
+ body[data-game=road] .joystick{width:clamp(88px,min(29vw,15dvh),140px);height:clamp(88px,min(29vw,15dvh),140px);margin:0}
+ body[data-game=road] .touch-actions{gap:clamp(5px,2vw,12px)}
+ body[data-game=road] :is(.touch-action,#yield-button){width:clamp(56px,18.8vw,95px);height:clamp(68px,min(23vw,12dvh),107px);gap:4px;padding:0;border-radius:15px}
+ body[data-game=road] :is(.touch-action,#yield-button) strong{font-size:15px}
+ body[data-game=road] :is(.touch-action,#yield-button) small{font-size:11px}
+ #near-toggle{display:block;height:39px;min-width:48px;flex-shrink:0;margin-left:auto;background:#275858;border:1px solid #95c5b4;color:#e4fff3;border-radius:9px;font-size:13px;font-weight:800;padding:6px 8px}
+}
+@media(orientation:portrait) and (max-width:650px) and (max-height:735px){
+ .shell .masthead{height:50px}.shell .masthead .tools button{width:37px;height:38px}
+ body[data-game=road].nearby #arena{height:clamp(calc(62vw - 10px),calc(100dvh - var(--top-safe) - var(--btm-safe) - 306px),123vw)}
+ body[data-game=road] .touch-controls:not([hidden]){margin-top:8px;padding-bottom:19px}
+ body[data-game=road] .hud{padding:5px 10px;gap:3px 8px}
+ body[data-game=road] .hud .floor-info .scene-corner{font-size:10px!important}
+ body[data-game=intro] .arena{height:clamp(327px,54dvh,405px)}
+ body[data-game=intro] .intro-copy p{font-size:13px;line-height:1.45}
+ body[data-game=intro] .intro-copy{bottom:23.5%;top:5%}
+ body[data-game=intro] .intro-copy h1{font-size:clamp(27px,8.6vw,33px);margin:0 0 9px}
+ body[data-game=intro] .intro-copy .chapter-tag{margin-bottom:8px}
+ #start-button{min-height:45px;padding:8px 10px}
+ #quick-start{min-height:49px;bottom:4.4%}
+ body[data-game=intro] .campaign-footer{padding:9px}
+ .campaign-footer .campaign-tabs .level-tab{min-height:39px}
+ body[data-game=story] .hud{padding:6px 10px;gap:3px 8px}
+ body[data-game=story] .floor-info .eyebrow{display:none}
+ body[data-game=story] .drama-panel[data-stage=search]{padding:10px}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-place{gap:4px;padding:7px}
+}
+@media(max-width:368px){
+ .shell .masthead .tools{gap:4px}
+ .brand-sub{display:none}
+ .brand-mark{height:31px;width:31px}.brand-name{font-size:17px}
+ .brand{gap:5px}
+ body[data-game=road] :is(.touch-action,#yield-button) small{display:none}
+ body[data-game=road] .touch-controls:not([hidden]){padding-inline:1px}
+ body[data-game=road] #road-info{font-size:11px}
+ .campaign-footer .campaign-tabs .level-tab{padding:3px}
+ .campaign-tabs .level-tab .level-caption{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:570px) and (pointer:coarse),(orientation:landscape) and (max-height:500px) and (max-width:1000px){
+ body[data-game=road] #yield-button{height:clamp(53px,20vh,77px);width:calc(var(--side) - 15px);max-width:96px;position:fixed;right:calc((var(--side) - min(96px,var(--side) - 15px)) / 2);top:5dvh;z-index:2;border-radius:14px;gap:2px}
+ body[data-game=road] #yield-button small{display:none}
+ body[data-game=road] #yield-button svg{height:18px}
+ body[data-game=road] .touch-actions{justify-content:flex-end;padding-bottom:6dvh;gap:5dvh}
+ body[data-game=road] .touch-action{height:26dvh}
+ body[data-game=road] .shell .masthead .tools button{width:33px;height:34px}
+ body[data-game=road] #near-toggle{display:none}
+ body[data-game=road] #road-call{font-size:11px;padding:4px 7px}
+ body[data-game=intro] .intro-copy h1{font-size:29px}
+ body[data-game=intro] .intro-copy>p{font-size:13px;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#rush-shorts,.v-queue,#quick-start,.touch-controls) *{transition:none!important;animation:none!important}
+}
+@media(max-width:380px){
+ .campaign-footer .campaign-tabs .level-tab .level-caption{font-size:11.5px;overflow:visible;text-overflow:clip;white-space:normal}
+ .campaign-footer .campaign-tabs .level-tab{gap:0;padding-inline:1px}
+ .campaign-footer .campaign-tabs .level-number{display:none}
+}
+@media(max-width:650px) and (max-height:690px){
+ body[data-game=story] .drama-panel[data-stage=search] .drama-cards{gap:6px;margin:6px 0}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-kicker{display:none}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-head p{font-size:13px;margin:4px 0 6px}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-head h2{font-size:20px}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-place{padding:5px 7px}
+ body[data-game=story] .drama-panel[data-stage=search] .drama-place .place-clue:not(:has(b)){display:none}
+ body[data-game=story] .drama-panel[data-stage=search] .place-heading h3{font-size:14px}
+ body[data-game=story] .drama-panel[data-stage=search] .place-actions button{min-height:39px}
+ .drama-panel .place-clue{font-size:13px;padding:3px 6px}
+}
+@media(orientation:landscape) and (max-height:555px) and (min-width:540px){
+ body:not([data-game=road]) .shell{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+ body:is([data-game=intro],[data-game=story]) .shell .masthead{height:46px;max-width:940px;margin:auto}
+ body:is([data-game=intro],[data-game=story]) .masthead-tagline{display:none}
+ body:is([data-game=intro],[data-game=story]) .shell .brand-mark{width:33px;height:33px}
+ body:is([data-game=intro],[data-game=story]) .brand-name{font-size:19px}
+ body:is([data-game=intro],[data-game=story]) .brand-sub{display:none}
+ body:is([data-game=intro],[data-game=story]) .shell .masthead .tools button{height:35px;width:39px}
+ body:is([data-game=intro],[data-game=story]) .book-short span{display:none}
+ body[data-game=intro] .game-machine{width:min(100%,860px)}
+ body[data-game=intro] #arena{aspect-ratio:auto;height:clamp(247px,calc(100dvh - 83px),342px);min-height:0}
+ body[data-game=intro] #intro-overlay{padding:0;display:block}
+ body[data-game=intro] #intro-overlay .intro-copy{display:flex;flex-direction:column;align-items:flex-start;position:absolute;inset:7% 52% 8% 4%;padding:0;width:auto;height:auto}
+ body[data-game=intro] #intro-overlay .intro-art{top:36%;width:40%;right:5%;height:61%;display:block}
+ body[data-game=intro] #intro-overlay .intro-art svg{width:100%;height:100%}
+ body[data-game=intro] #intro-overlay h1{font-size:clamp(25px,9.1vh,45px);margin-bottom:8px}
+ body[data-game=intro] #intro-overlay .chapter-tag{margin-bottom:8px}
+ body[data-game=intro] #intro-overlay .intro-copy p{width:100%;max-width:100%;font-size:14px;line-height:1.38;margin:0}
+ body[data-game=intro] :is(.intro-controls,.intro-mobile-hint){display:none!important}
+ body[data-game=intro] #intro-overlay #start-button,body[data-game=intro] #quick-start{height:52px;min-height:52px;padding:5px 10px;font-size:16px}
+ body[data-game=intro] #start-button{width:100%;margin-top:auto}
+ body[data-game=intro] #quick-start{bottom:8%;width:43%;right:4%;max-width:none}
+ body[data-game=intro] #quick-start .quick-door{height:34px;width:34px}body[data-game=intro] #quick-start strong{font-size:16px}
+ body[data-game=intro] #quick-start small{font-size:12px}
+ body[data-game=story] .game-machine{width:min(100%,940px)}
+ body[data-game=story] .hud{height:52px;min-height:0;padding:4px 11px;display:flex;align-items:center;justify-content:space-between}
+ body[data-game=story] .hud .floor-info>.eyebrow,body[data-game=story] .hud .floor-subtitle,body[data-game=story] .hud .timer-block>.eyebrow,body[data-game=story] .hud .pressure-block .stamina-row,body[data-game=story] .hud .pressure-block .mood{display:none}
+ body[data-game=story] .hud .pressure-block{display:block;min-width:26%;width:35%}
+ body[data-game=story] .pressure-track{height:7px}
+ body[data-game=story] .hud .meter-heading{margin-bottom:3px;font-size:12px}body[data-game=story] .hud .meter-heading strong{font-size:15px}
+ body[data-game=story] .hud .timer-block>strong{font-size:19px}
+ body[data-game=story] .hud .floor-info strong{font-size:15px}
+ body[data-game=story] #drama-panel[data-stage=search]{padding:9px 10px}
+ body[data-game=story] #drama-panel[data-stage=search] .drama-head{margin-bottom:8px}
+ body[data-game=story] #drama-panel[data-stage=search] .drama-head h2{font-size:19px;margin:0 0 3px}
+ body[data-game=story] #drama-panel[data-stage=search] .drama-head p{font-size:13px;line-height:1.35;margin:0}
+ body[data-game=story] #drama-panel[data-stage=search] :is(.drama-kicker,.drama-instruction,.drama-place>p){display:none}
+ body[data-game=story] #drama-panel[data-stage=search] .drama-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:7px 0}
+ body[data-game=story] #drama-panel[data-stage=search] .drama-place{display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:10px}
+ body[data-game=story] .drama-place .place-clue{font-size:13px;padding:6px;line-height:1.38;min-height:32px;max-height:100px;overflow:auto}
+ body[data-game=story] .place-heading h3{font-size:14px}
+ body[data-game=story] .place-heading .place-icon{width:23px;height:23px;font-size:14px}
+ body[data-game=story] #drama-panel[data-stage=search] .place-actions{display:flex;flex-direction:row;gap:4px;margin-top:auto}
+ body[data-game=story] #drama-panel[data-stage=search] .place-actions button{flex:1;min-height:39px;padding:4px 1px;font-size:12px}
+ body[data-game=story] #drama-panel[data-stage=search] .drama-notes{font-size:13px;margin:6px 0 0}
+}
+@media(orientation:landscape) and (max-height:555px) and (min-width:540px){
+ body[data-game=story] #drama-panel{min-height:0}
+}
+@media(orientation:portrait) and (max-width:650px) and (max-height:735px){
+ body[data-game=road].nearby #arena{height:clamp(calc(62vw - 10px),calc(100dvh - var(--top-safe) - var(--btm-safe) - 325px),123vw)}
+}
+@media(max-width:480px) and (orientation:portrait){
+ .intro-overlay .intro-copy>p{max-width:46%;margin-block:0}
+}
+
+/* Three separate interactive doors, with an actual hinged leaf, shoes and occupant. */
+.leaf-box{display:block;position:relative;isolation:isolate;width:100%;height:100%;margin:auto;border:3px solid #1c4341;background:#173d40;box-shadow:0 3px 0 #42645b,2px 5px 0 #0c363743;border-radius:6px 6px 3px 3px;perspective:430px}
+.wood-leaf,.inside-leaf,.shoe-pair{position:absolute;display:block;overflow:hidden}
+.wood-leaf{z-index:2;inset:1px 1px 12%;border:1.5px solid #18433c;box-shadow:inset 0 0 0 2px #e3ffd656,inset 0 -5px 0 #1539381a;border-radius:4px 4px 1px 1px;transform-origin:0 50%;background:linear-gradient(116deg,#faffed26 0 23%,transparent 23% 30%,#faffed24 30% 36%,transparent 36%),linear-gradient(var(--panel-top,#96e3bf),var(--panel-low,#54b097));color:#163d39;text-align:center}
+.wood-leaf .v-print{display:block;position:absolute;top:46%;left:0;width:100%;height:29%;opacity:.38;stroke:#143c3a;fill:none;stroke-width:2.15;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.wood-leaf b{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);font:900 clamp(22px,7vw,39px)/1 Arial,sans-serif;letter-spacing:-.04em;text-shadow:1px 1px #e5ffe1b3}
+.leaf-box .lamp{position:absolute;top:7%;left:8%;width:8px;height:8px;border-radius:50%;background:#ff825f;border:1.5px solid #6a342a;box-shadow:0 0 0 2px #ffe4c862}
+.leaf-box .bolt{position:absolute;top:55%;right:5%;width:19%;height:6px;border-radius:3px;background:#fff3ce;border:1.6px solid #183536;box-shadow:0 2px 0 #244c47}
+.leaf-box .louvres{position:absolute;bottom:8%;height:13%;width:50%;left:25%;background:repeating-linear-gradient(#143b3a70 0 1.6px,#ffffff39 1.6px 2.5px,transparent 2.5px 5px)}
+.leaf-box .shoe-pair{display:flex;gap:5%;justify-content:center;align-items:end;bottom:1px;left:0;right:0;height:12%}
+.shoe-pair i{display:block;width:18%;height:74%;background:var(--shoe);border-radius:60% 70% 23% 24%;border:1px solid #11393a;border-bottom:2px solid #fff6d1;transform-origin:bottom left}
+.leaf-box .inside-leaf{inset:0;display:grid;place-items:end center;background:linear-gradient(165deg,#80d69a,#f3e8ac);border-radius:4px}
+.leaf-box[data-free=false] .inside-leaf{display:none}
+.leaf-box .inside-leaf svg{width:94%;height:auto;align-self:end;display:block;stroke:none}
+.leaf-box[data-free=true] .wood-leaf{transform:rotateY(74deg);box-shadow:2px 0 2px #17383654;background:#60b99a}
+.leaf-box[data-free=true] .lamp{background:#33ee88}
+.leaf-box[data-free=true] .shoe-pair{display:none}
+.leaf-box .welcome,.leaf-box .door-label{position:absolute;z-index:3;line-height:1.4;top:5%;left:54%;transform:translateX(-50%);padding:0 7px;background:#16534a;color:#ecffde;font-size:13px;border-radius:5px;white-space:nowrap}
+.leaf-box .door-label{left:50%;top:58%;padding:1px 6px;background:#fff4cb;color:#673b1d}
+.leaf-box[data-mood=angry] .wood-leaf,.leaf-box[data-mood=flustered] .wood-leaf{background:linear-gradient(#ffca98,#fd9470)}
+.leaf-box[data-mood=conceded] .wood-leaf,.leaf-box[data-mood=helped] .wood-leaf{background:linear-gradient(#c3e7a6,#89cca1)}
+.leaf-box .bump-burst{position:absolute;z-index:6;top:14%;left:60%;padding:5px 8px;border-radius:20px;color:#282615;background:#ffe794;border:2px solid #203534;transform:rotate(-9deg);pointer-events:none;font-size:16px;font-weight:900;white-space:nowrap;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .leaf-box[data-free=true] .wood-leaf{animation:v-open .4s cubic-bezier(.15,.75,.27,1.15)}
+ .leaf-box .bump-burst{animation:v-knock .65s ease-out}
+ .leaf-box:has(.bump-burst) .wood-leaf{animation:v-rattle .15s ease-out 2}
+ .leaf-box .shoe-pair i:first-child{animation:v-tap 2.8s ease-in-out infinite}
+ :nth-child(2)>.leaf-box .shoe-pair i:first-child,.drama-stall:nth-child(2) .shoe-pair i:first-child{animation-delay:-1.5s}
+ :nth-child(3)>.leaf-box .shoe-pair i:first-child,.drama-stall:nth-child(3) .shoe-pair i:first-child{animation-delay:-.8s}
+}
+@keyframes v-open{0%{transform:rotateY(0deg)}100%{transform:rotateY(74deg)}}
+@keyframes v-tap{0%,72%,86%,100%{transform:rotate(0)}78%,90%{transform:rotate(-11deg)}}
+@keyframes v-rattle{30%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
+@keyframes v-knock{0%{opacity:0;scale:.65}12%,67%{opacity:1;scale:1.15}100%{opacity:0;translate:0 -10px}}
+/* Dense phone screens get one large dialogue readout and compact physical door buttons. */
+.v-queue{max-width:900px;margin:auto}
+.v-queue .drama-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.v-queue .drama-doors .drama-stall{display:flex;flex-direction:column;gap:6px;padding:9px;align-items:stretch;min-width:0;overflow:visible}
+.v-queue .v-door-main{padding:0;width:100%;min-width:0;appearance:none;display:flex;flex-direction:column;align-items:center;gap:9px;border:0;background:none;color:#143937}
+.v-door-main .leaf-box{width:min(100%,120px);height:clamp(88px,14dvh,132px)}
+.v-queue .v-door-main .door-meta{font-size:14px;line-height:1.25;font-weight:800;margin:0;white-space:normal;overflow-wrap:anywhere}
+.v-queue [data-selected=true] .door-meta{color:#00684a}
+.v-queue .door-clue{font-size:14px;margin:0;line-height:1.43;min-height:38px}
+.v-queue .drama-stall .door-actions{margin-top:auto}
+.v-queue .drama-actions{display:grid;gap:7px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.v-queue .drama-actions .drama-btn{grid-column:span 2;min-height:44px}
+.v-queue .drama-actions:not(:has([data-drama=assist])) :is([data-drama=wait],[data-drama=auto]){grid-column:span 3}
+.v-queue .drama-cues .guard{font-size:14px;margin:0}
+.v-queue .guard strong{font-size:15px}
+.v-queue .door-line .drama-btn{min-height:42px}
+.v-queue .door-history{max-height:190px;overflow:auto;overscroll-behavior:contain}
+.v-queue .queue-tip{line-height:1.45;color:#35544d;margin:7px 0;font-size:14px}
+.v-queue .door-line{min-height:75px}
+.v-queue .door-actions .drama-btn[data-drama=enter]{background:#9ff1c2;color:#07362d;border:2px solid #146753;font-size:17px;min-height:47px}
+.v-queue .drama-stall[data-open=true]{background:#adf0c3;box-shadow:0 0 0 2px #034d34;border-color:#146649}
+.v-queue .drama-doors [data-open=false] .v-door-main:enabled:hover .wood-leaf{filter:brightness(1.05)}
+.v-queue .drama-btn:active:not(:disabled),.v-door-main:active:not(:disabled){transform:translateY(2px)}
+.v-queue .grace span{font-size:12px}
+@media(max-width:730px){
+ .v-queue .drama-doors{gap:7px;margin:9px 0 0}
+ .v-queue .drama-doors .drama-stall{gap:6px;padding:6px}
+ .v-door-main .leaf-box{height:clamp(76px,13.6dvh,min(34vw,132px))}
+ .v-queue .door-clue{display:none}
+ .v-queue .v-door-main .door-meta{font-size:12px;min-height:15px;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+ .v-queue .door-actions .drama-btn,.v-queue .drama-actions .drama-btn{padding:5px 1px;font-size:13px;min-height:43px;font-weight:800;line-height:1.2}
+ .v-queue .door-actions{gap:5px;display:grid;grid-template-columns:1fr}
+ .v-queue .door-actions .locked{font-size:13px;min-height:31px;display:grid;place-items:center}
+ .v-queue .door-line{margin:10px 0 0;min-height:76px;gap:8px}
+ .v-queue .door-line p{font-size:14px;line-height:1.42;margin:1px 0}
+ .v-queue .door-line b{font-size:13px}
+ .v-queue .door-line .drama-btn{min-height:44px;padding-inline:6px}
+ .v-queue .guard,.v-queue .guard strong,.v-queue .guard span{font-size:12px}
+ .v-queue .queue-tip{font-size:13px;margin:5px 0}
+ .v-queue .queue-top h2{font-size:21px!important}
+ .v-queue .drama-actions{gap:6px}
+ .v-queue .drama-cues{gap:6px;margin-top:9px}
+ body[data-game=story][data-story=queue] #drama-panel{padding:11px 10px 13px}
+ .v-queue .door-aside{font-size:13px}
+}
+@media(max-width:370px),(max-width:680px) and (max-height:730px){
+ .v-queue .drama-doors{gap:5px;margin-top:6px}
+ .v-queue .drama-doors .drama-stall{padding:4px;gap:4px}
+ .v-queue .v-door-main .door-meta{font-size:11px}
+ .v-queue .v-door-main{gap:6px}
+ .v-queue .leaf-box .door-label{font-size:11px}
+ .v-queue .leaf-box .wood-leaf b{font-size:21px}
+ .v-queue .leaf-box{height:clamp(62px,11dvh,83px)}
+ .v-queue .queue-top .grace{padding:6px}
+ .v-queue .queue-top .grace span,.v-queue .queue-top .drama-kicker{display:none}
+ .v-queue .queue-top .grace b{font-size:13px}
+ .v-queue .queue-top h2{font-size:19px!important}
+ .v-queue .door-actions .drama-btn,.v-queue .drama-actions .drama-btn{min-height:39px;font-size:12px}
+ .v-queue .door-line{min-height:61px;padding:6px;gap:5px}
+ .v-queue .door-line p{font-size:13px}
+ .v-queue .door-line .portrait-v4{width:33px}
+ .v-queue .drama-cues .guard span{display:none}
+}
+@media(orientation:landscape) and (max-height:555px) and (min-width:540px){
+ body[data-game=story][data-story=queue] #drama-panel{padding:7px 9px 9px}
+ .v-queue{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:7px 14px;align-items:center}
+ .v-queue .queue-top{grid-column:1;grid-row:1}
+ .v-queue .queue-top .grace{padding:5px 6px}.v-queue .grace b{font-size:13px}
+ .v-queue .queue-top h2{font-size:19px!important;margin:0}
+ .v-queue .drama-kicker,.v-queue .queue-top .grace span,.v-queue .door-clue{display:none}
+ .v-queue .queue-tip{font-size:12px;margin:0;line-height:1.25;grid-column:2;grid-row:1}
+ .v-queue .drama-doors{grid-column:1;grid-row:2/5;gap:6px;align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+ .v-queue .drama-doors .drama-stall{padding:4px;gap:4px}
+ .v-queue .v-door-main{gap:6px}
+ .v-queue .v-door-main .leaf-box{max-width:112px;height:clamp(63px,calc(100dvh - 288px),125px)}
+ .v-queue .leaf-box b{font-size:22px}
+ .v-queue .door-label,.v-queue .v-door-main .door-meta{font-size:11px}
+ .v-queue .door-actions{display:grid;grid-template-columns:1fr;gap:4px}
+ .v-queue .door-actions .drama-btn,.v-queue .door-actions .locked,.v-queue .drama-actions .drama-btn{padding:3px 0;min-height:37px;font-size:12px}
+ .v-queue .door-line{grid-column:2;grid-row:2;gap:7px;padding:6px 7px;min-height:61px;margin:0}
+ .v-queue .door-line p{line-height:1.32;font-size:13px}
+ .v-queue .door-line .portrait-v4{width:36px}
+ .v-queue .door-line .drama-btn{min-height:36px;padding:3px}
+ .v-queue .door-aside{grid-column:2;grid-row:3;font-size:12px;padding:4px 7px;margin:0}
+ .v-queue .drama-cues{grid-row:4;grid-column:2;gap:5px;margin:0}
+ .v-queue .drama-cues .guard,.v-queue .drama-cues .guard strong{font-size:12px}
+ .v-queue .drama-cues .guard span{display:none}
+ .v-queue .door-history{grid-column:1/-1}
+ .v-queue .drama-actions{gap:4px}
+}
+.v-queue .drama-cues{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch;width:100%;min-width:0}
+.v-queue .drama-cues .drama-actions,.v-queue .drama-cues .guard,.v-queue .waiting-live{width:100%;min-width:0}
+.v-queue .drama-cues .guard{justify-content:space-between}
+.v-queue .drama-actions .drama-btn{min-width:0;white-space:normal}
+.v-queue .drama-cues .guard>span{color:#4b655c}
+@media(max-width:370px){.v-queue .drama-cues .guard{font-size:12px}}
+
+/* Pocket theatre. The scene is interrupted only for the two-player handoff. */
+body.q-live{overflow:hidden}
+#rush-shorts{font-family:inherit;display:none;position:fixed;inset:0;margin:auto;max-height:calc(100dvh - var(--top-safe) - var(--btm-safe) - 22px);max-width:none;width:min(96vw,536px);border:2.5px solid #102f30;border-radius:23px;padding:0;color:#143839;overflow:auto;overflow-x:hidden;background:#fff9eb;box-shadow:0 7px 0 #0c272e,0 20px 75px #00141155;color-scheme:light;overscroll-behavior:contain;scrollbar-width:thin}
+#rush-shorts[open]{display:block}
+#rush-shorts::backdrop{background:#081f26e8;backdrop-filter:blur(3px)}
+#q-body{display:flex;flex-direction:column;--dark:#133b3c;--cream:#fff9e9;--mint:#a2eac7;--ink:#12363b}
+.q-btn,.q-cell{margin:0;border:none;padding:0;font-family:inherit;color:inherit;font-weight:800;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.q-btn{min-width:0;display:flex;gap:7px;align-items:center;justify-content:center;border:1.8px solid #173e3f;background:#fffdf1;border-radius:12px;padding:10px 8px;font-size:16px;min-height:48px;box-shadow:0 3px 0 var(--ink);transition:transform .1s;position:relative}
+.q-btn:hover:not(:disabled){filter:brightness(.97)}
+.q-btn:active:not(:disabled),.q-cell:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.q-btn.q-lite,.q-btn.q-switch,.q-btn.q-episodes{background:transparent;box-shadow:none;font-weight:750;font-size:14px;min-height:40px;border:none;color:inherit;border-radius:10px;gap:4px;padding:4px 7px}
+.q-btn.q-episodes{min-height:36px;background:#fff9e913;border:1px solid #eefdf25c;color:var(--cream);padding:5px 10px;font-size:13px}
+.q-btn.q-switch{background:#235352;color:white;padding:6px 13px;font-size:14px;border-radius:20px;min-height:37px}
+.q-btn.q-switch[aria-pressed=true]{background:#ffe18a;color:var(--dark)}
+.q-topbar,.q-heading,.q-steps,.q-score>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.q-topbar{background:var(--dark);color:#f6fbe7;min-height:56px;padding:6px 16px 6px 7px;border-bottom:1px solid #ffffff20;display:grid;grid-template-columns:1fr 1fr 1fr}
+.q-topbar>b{font-size:17px;text-align:center;letter-spacing:2px;white-space:nowrap}
+.q-topbar .q-lite{justify-self:start;color:#c8e9dc;padding-right:10px}
+.q-topbar .q-lite svg{width:21px;height:21px;stroke-width:2.7}
+.q-topbar>:last-child{justify-self:end}
+.q-topbar strong{font-size:13px;color:var(--accent)}
+.q-head{background-color:#163f40;color:#fffde9;background-image:radial-gradient(#ffffff10 .9px,transparent 1.5px);background-size:10px 10px;padding:13px 22px 20px}
+.q-head small{display:flex;align-items:center;gap:9px;letter-spacing:.5px;color:var(--accent);font-size:15px;font-weight:800}
+.q-head small i{display:grid;place-items:center;background:var(--accent);color:#183b3e;width:32px;height:32px;border-radius:9px;transform:rotate(-5deg)}
+.q-heading>span{font-size:14px;color:var(--cream);border:1px solid #e9eccc75;padding:6px 10px;border-radius:8px}
+.q-head h2,#q-title{font-size:clamp(25px,7.6vw,37px);letter-spacing:-.03em;line-height:1.23;margin:12px 0 6px;outline:none;text-wrap:balance}
+.q-head p,.q-cover p{font-size:15px;line-height:1.48;margin:0;color:#dbf2e5}
+.q-set{background-color:#bddecf;background-image:linear-gradient(90deg,#ffffff30 1px,transparent 2px),linear-gradient(#3f756127 1px,transparent 2px),linear-gradient(90deg,#25464121 1px,transparent 2px),linear-gradient(180deg,#e6f2e767,#ffffff00 65%,#6caa9a44 65%);background-size:37px 37px,37px 37px,37px 37px,100% 100%;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-block:2px solid var(--ink);box-shadow:inset 0 6px 0 #48786f44}
+.q-cell{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;gap:12px;background:none;transition:transform .1s;opacity:1}
+.q-cell .leaf-box{height:clamp(108px,19.2dvh,174px);width:94%;margin:0 auto}
+.q-cell .q-hint{position:relative;background:#fffcec;color:var(--ink);font-size:clamp(13px,3.65vw,16px);border:1.7px solid var(--dark);font-weight:750;border-radius:10px;width:100%;padding:9px 2px;line-height:1.38;box-shadow:0 2px #17363724}
+.q-hint:after{content:"";position:absolute;bottom:-5.8px;left:calc(50% - 5px);width:9px;height:9px;transform:rotate(45deg);background:inherit;border:solid var(--dark);border-width:0 1.5px 1.5px 0}
+.q-cell.is-here .q-hint{background:#ffe290}
+.q-cell.is-here .leaf-box{outline:3px solid #ffca54;outline-offset:2px}
+.q-point{font-size:14px;border:1.5px solid #214a43;border-radius:9px;min-height:33px;display:grid;place-items:center;width:95%;padding:4px 0;background:#ffda77;color:#153638;box-shadow:0 2px 0 #163738}
+.q-cell:disabled .q-point{color:#29514a;border:1px solid #4b796e;background:#d7ebd9;box-shadow:none}
+.q-cell:disabled:has([data-free=true]) .q-point,.q-cell.is-here .q-point{background:#153e3b;color:#fff7de;border-color:#123a35}
+.q-cell.drop-ready{transform:translateY(-6px);filter:drop-shadow(0 3px 5px #ffc31a)}
+.q-cell.drop-ready .q-point{background:#fff3b0;color:#163d3f}
+.q-bottom{display:flex;flex-direction:column;padding:16px 20px 21px;gap:13px;background:var(--cream)}
+.q-line{display:flex;align-items:center;gap:12px;min-height:67px}
+.q-face{height:56px;flex:0 0 56px;border-radius:50%;border:2px solid var(--dark);overflow:hidden;background:#ffdd8c}
+.q-face svg{width:100%;height:100%;stroke:none}
+.q-line b{color:#126957;font-size:14px;line-height:1.4}
+.q-line p,.q-score p{line-height:1.45;font-size:16px;margin:3px 0 0;font-weight:600;overflow-wrap:anywhere}
+.q-explain{display:flex;justify-content:space-evenly;align-items:center;gap:4px;line-height:1.4;font-size:14px;padding:13px 7px 1px;border-top:1.5px dashed #b6b495;color:#376053}
+.q-explain span{font-size:13px;border:1px solid #97713e;border-radius:7px;color:#73430c;background:#fff0b9;padding:1px 6px;font-weight:800}
+.q-tools,.q-end-actions,.q-end-links,.q-give{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-end-links{margin-top:-6px;color:#41635b}
+.q-btn.wide{grid-column:1/-1}
+.q-btn.q-mint{background:var(--mint)}
+.q-btn.q-gold{background:#ffd774}
+.q-btn.q-coral{background:#ffbea1}
+.q-btn small{font-size:12px;font-weight:700;color:#6e4f1d}
+.q-give{grid-template-columns:.86fr 1.65fr}
+.q-token-button{touch-action:none;cursor:grab;min-height:58px}
+.q-token-button span{display:grid;place-items:center}
+.q-float{pointer-events:none;position:fixed;z-index:8;padding:10px 16px;transform:translate(-50%,-135%) rotate(-5deg);background:#ffd677;border:2px solid var(--ink);font-size:16px;border-radius:9px;box-shadow:0 3px 0 var(--ink);font-weight:900}
+.q-stamps{display:flex;align-items:center;justify-content:center;gap:9px}
+.q-stamps b{font-size:14px;padding:5px 12px;border-radius:8px;border:1.7px dashed #976a53;background:#fff2e9;color:#905532}
+.q-stamps b.yes{background:#d6f7d2;color:#165943;border:1.7px solid #156652;transform:rotate(-1.5deg)}
+.q-stamps b.yes:nth-child(even){transform:rotate(1deg)}
+.q-reason{font-size:14px;line-height:1.4;color:#38514c;margin:0;padding:8px 10px;background:#ebeedd;border-radius:9px}
+.q-reason b{font-weight:850;color:#215949;margin-right:5px}
+.q-cover{min-height:430px;display:grid;justify-items:center;align-content:center;text-align:center;padding:28px 17px 38px;gap:8px}
+.q-cover p{color:#3e605a;font-size:15px;margin-bottom:18px}.q-cover small{font-size:15px;color:#216453;font-weight:800}
+.q-cover .q-token{width:82px;height:82px;background:var(--accent);display:grid;place-items:center;border:2px solid #1a413d;border-radius:20px;transform:rotate(-6deg);box-shadow:0 5px var(--ink);margin-bottom:20px}
+.q-cover .q-token svg{width:50px;height:50px}
+.q-cover .q-btn{width:100%;max-width:310px}
+.q-comparison{display:grid;gap:12px;padding:16px}
+.q-score{border:1.5px solid #8aa596;background:#f5f4e5;padding:16px;border-radius:13px}
+.q-score>div{font-size:16px}
+.q-score p{margin:10px 0;color:#173f3f}
+.q-score>div:first-child span{font-size:13px;color:#5b6855}
+.q-score strong{font-size:19px;color:#176052}
+.q-comparison+.q-end-actions{padding:0 16px 20px}
+.q-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px;gap:11px 9px}
+.q-select .q-scene{display:flex;flex-direction:column;gap:5px;border:1.5px solid #4f7563;box-shadow:0 2px #325849;font-size:15px}
+.q-select .q-scene i{display:grid;place-items:center;width:33px;height:33px;border-radius:9px}
+.q-select .q-scene small{font-size:12px}
+.q-select .q-on{background:#ffdd8b}
+.q-select+.q-plain{margin:0 16px 16px}
+@media(min-width:581px) and (max-height:820px){
+ .q-set{padding:12px 22px;gap:16px}.q-cell .leaf-box{height:119px;width:80%}
+ .q-head{padding:8px 21px 15px}.q-head #q-title{margin-top:6px;font-size:30px}
+ .q-topbar{min-height:50px;padding-block:4px}
+ .q-cell{gap:9px}.q-hint{font-size:14px!important}
+ .q-bottom{padding:12px 17px 14px;gap:10px}
+ .q-line p{font-size:15px}.q-line{min-height:53px}
+ .q-tools .q-btn{min-height:43px}
+}
+@media(max-width:580px){
+ #rush-shorts{width:min(100%,510px);max-height:calc(100dvh - var(--top-safe) - var(--btm-safe) - 4px);border-radius:18px}
+ .q-topbar{min-height:49px;padding:4px 12px 4px 5px}
+ .q-topbar>b{font-size:16px;letter-spacing:.5px}
+ .q-head{padding:10px 16px 16px}
+ .q-heading small{font-size:14px}
+ .q-head #q-title{font-size:clamp(24px,7.1vw,33px);margin-top:9px}
+ .q-head p{font-size:14px}
+ .q-set{padding:14px 12px;gap:9px}
+ .q-cell .q-hint{font-size:clamp(12px,3.5vw,16px);padding:8px 0}
+ .q-cell .leaf-box{height:clamp(94px,min(38vw,18.4dvh),174px)}
+ .q-bottom{padding:13px 14px 17px;gap:11px}
+ .q-line{gap:10px;min-height:59px}
+ .q-line p{font-size:15px;line-height:1.45}
+ .q-face{height:50px;flex-basis:50px}
+ .q-point{font-size:14px}
+ .q-btn.q-episodes{min-height:38px}
+ .q-give .q-btn{font-size:15px}
+}
+@media(max-height:738px),(max-width:360px){
+ .q-head{padding:7px 12px 12px}.q-head #q-title{font-size:25px;margin:4px 0}
+ .q-head p{font-size:13px;line-height:1.42}
+ .q-head small{font-size:13px}.q-head i{width:28px;height:28px}
+ .q-btn.q-switch{font-size:13px;min-height:36px}
+ .q-topbar{min-height:44px;padding-block:2px}
+ .q-topbar>b{font-size:15px}
+ .q-set{padding:11px 10px;gap:7px}
+ .q-cell{gap:10px}.q-cell .leaf-box{height:clamp(79px,16.5dvh,118px)}
+ .q-cell .q-hint{font-size:clamp(12px,3.65vw,14px);line-height:1.3;padding:6px 1px}
+ .q-point{font-size:13px;min-height:28px}
+ .q-line{min-height:48px;gap:7px}
+ .q-line b{font-size:13px}
+ .q-line p,.q-score p{font-size:14px;line-height:1.4}
+ .q-face{height:43px;flex-basis:43px}
+ .q-btn{font-size:15px;min-height:43px;padding:7px 6px}
+ .q-tools{gap:8px}
+ .q-bottom{gap:9px;padding:10px 11px 13px}
+ .q-reason{font-size:13px;padding:6px 8px}
+ .q-stamps b{font-size:13px;padding:3px 9px}
+ .q-explain{font-size:13px;padding-top:9px}
+ .q-select{padding:10px;gap:8px}
+ .q-select .q-scene{font-size:14px;gap:4px}
+ .q-select+.q-plain{margin:3px 10px 14px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ .q-head #q-title{font-size:21px}.q-line p{font-size:13px}
+ .q-set{padding:8px 10px}.q-cell .leaf-box{height:78px}
+ .q-btn.q-episodes{min-height:33px}.q-select .q-scene{padding:5px}
+ .q-bottom{gap:7px;padding:8px 9px 12px}.q-btn{min-height:40px}
+ .q-end-links .q-btn{min-height:34px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .q-line .q-face{animation:v-pop .2s ease-out}
+ .q-stamps b.yes{animation:v-pop .32s cubic-bezier(.15,1.5,.4,1)}
+}
+@keyframes v-pop{0%{scale:.83}100%{scale:1}}
+/* On a sideways phone the dialogue and controls are always beside the doors. */
+@media(orientation:landscape) and (max-height:555px) and (min-width:540px){
+ #rush-shorts{width:min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 10px),955px);border-radius:14px;max-height:calc(100dvh - 6px - var(--top-safe) - var(--btm-safe))}
+ #rush-shorts #q-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+ .q-topbar{grid-column:1/-1;min-height:41px;padding-block:1px}
+ .q-head{grid-column:1/2;grid-row:2;padding:8px 11px}
+ .q-head #q-title{font-size:clamp(18px,2.8vw,25px);margin:2px 0 5px}
+ .q-head small{font-size:13px;gap:5px}.q-head small i{width:24px;height:24px}
+ .q-heading .q-episodes{min-height:31px;padding:5px 9px}
+ .q-head p{font-size:13px;line-height:1.3}
+ .q-set{grid-column:1/2;grid-row:3;align-content:center;padding:11px 9px 12px;gap:8px;border-bottom:0}
+ .q-set .q-hint{font-size:clamp(11px,1.65vw,15px)!important;padding:5px 0}
+ .q-cell .leaf-box{height:clamp(68px,calc(100dvh - 273px),128px);width:91%}
+ .q-cell .wood-leaf b{font-size:clamp(18px,5.5vh,27px)}
+ .q-cell .q-point{font-size:12px;min-height:25px}
+ .q-bottom{grid-column:2;grid-row:2/4;justify-content:center;gap:13px;padding:13px 14px;border-left:2px solid #153a3d}
+ .q-bottom .q-tools{gap:9px}.q-btn{font-size:14px;min-height:42px}
+ .q-bottom .q-line p{font-size:14px}
+ .q-line .q-face{height:42px;flex-basis:42px}
+ .q-line{min-height:49px}
+ .q-cover,.q-comparison,.q-comparison+.q-end-actions,[data-mode=list] .q-head,[data-mode=list] .q-select,.q-select+.q-btn,[data-mode=out] .q-head:not(:has(.q-heading)){grid-column:1/-1}
+ .q-cover{min-height:0;padding:18px;gap:4px}
+ .q-cover .q-token{display:none}
+ .q-comparison{grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+ .q-comparison .q-score{padding:8px;font-size:13px}
+ .q-score p{font-size:13px;margin:5px 0}
+ .q-select{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ .q-select .q-scene{padding:7px 2px;font-size:13px;gap:3px}.q-scene small{font-size:10px}
+ .q-select .q-scene i{height:26px;width:26px}
+ #rush-shorts[data-mode=list] .q-head small{display:none}
+}
+@media(orientation:landscape) and (max-height:375px) and (min-width:540px){
+ .q-head{padding:4px 9px 6px}.q-heading{float:right}.q-heading small{display:none}
+ .q-head #q-title{font-size:18px;margin:3px 0 5px}.q-head p{font-size:12px;clear:both}
+ .q-set{padding:10px 7px;gap:6px}.q-cell .leaf-box{height:clamp(70px,calc(100dvh - 230px),121px)}
+ .q-bottom{gap:8px;padding:7px 10px}.q-line .q-face{display:none}.q-end-links .q-lite{font-size:12px;min-height:32px}
+ .q-bottom .q-line p{font-size:13px}
+ .q-stamps b{font-size:12px;padding:3px 6px}
+ .q-bottom .q-btn,.q-select+.q-btn{min-height:38px;font-size:13px}
+ .q-select .q-scene i{display:none}
+}
+.q-totals{font-size:18px;line-height:1.2;font-weight:850;background:#143b3e;color:#ffe698;border-radius:12px;display:grid;place-items:center}
+@media(max-height:610px) and (orientation:portrait){
+ .q-set{padding-block:6px}.q-stamps b{font-size:12px}
+ .q-comparison{padding:10px;gap:7px}.q-score{padding:10px}
+ .q-score p{margin:6px 0}
+}
+@media(orientation:landscape) and (max-height:375px) and (min-width:540px){
+ .q-comparison .q-score p{font-size:12px;margin-block:4px}
+ .q-comparison{padding:7px}
+ .q-comparison+.q-end-actions{padding-bottom:10px}
+}
+
+.q-end-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.q-end-links .q-lite{white-space:nowrap;padding-inline:3px;min-height:43px}
+.q-end-links [data-q=invite]{color:#075c4f;background:#e2eddd}
+.q-id{padding:24px 16px 16px;min-height:0}
+.q-id h2{font-size:clamp(22px,6vw,28px);color:var(--dark);margin:0 0 8px}
+.q-id p{line-height:1.6;margin:0 0 7px}
+.q-id .q-paper,.q-id .q-number{min-width:0;max-width:255px;width:100%;border:2px dashed var(--dark);border-radius:12px;background:#ffedb0;font-family:inherit;font-weight:800;font-size:18px;line-height:1.4;padding:9px 15px;text-align:center;color:var(--dark);margin:4px auto 7px}
+.q-paper b,.q-id .q-number{font-family:inherit;font-size:30px;letter-spacing:.13em;font-variant-numeric:tabular-nums;font-weight:900;vertical-align:middle}
+.q-id .q-number{background:white;border-style:solid;letter-spacing:.12em;user-select:text;-webkit-user-select:text}
+.q-id .q-number::placeholder{color:#70837c;font-size:20px;letter-spacing:.03em}
+.q-id input:focus-visible{outline:3px solid #148364;outline-offset:2px}
+.q-id .q-full-url{box-sizing:border-box;resize:none;word-break:break-all;text-align:center;width:100%;min-width:0;font:16px/1.4 system-ui;padding:6px 9px;color:#265650;background:#eff0db;border:1px solid #719085;border-radius:8px;user-select:text;-webkit-user-select:text}
+.q-id-actions{display:flex;justify-content:center;gap:12px;width:100%}
+.q-id-actions .q-btn{flex:1;min-height:48px}
+.q-join-note{margin-top:5px;font-size:13px;line-height:1.5;color:#386157}
+.q-id .q-btn.q-lite{color:#2b5b4b}
+@media(orientation:landscape) and (max-height:555px) and (min-width:540px){
+ .q-id{grid-column:1/-1;grid-template-columns:1fr 1.1fr;gap:4px 16px;padding:12px}
+ .q-id small,.q-id h2,.q-id p,.q-id .q-paper,.q-id .q-number{grid-column:1}
+ .q-id .q-full-url{grid-column:2;grid-row:1/3}.q-id-actions{grid-column:2;grid-row:3}
+ .q-id .q-join-note{grid-column:2;grid-row:4}
+ .q-id>.q-lite{grid-column:2;grid-row:5}
+ [data-mode=join] .q-id [data-q=load]{grid-column:2;grid-row:2/4}
+ .q-id p{font-size:13px;margin:0}.q-id h2{font-size:20px}
+ .q-id .q-paper,.q-id .q-number{padding:6px;margin:2px auto}
+}
+
 </style>
 </head>
 <body>
@@ -503,6 +1084,8 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
  <button data-book="records">逐关纪录</button><button data-book="badges">成就</button><button data-book="stories">结局</button><button data-book="rush">三关加演</button>
  </div><section id="book-content"></section></div>
 </dialog>
+
+<dialog id="rush-shorts" aria-labelledby="q-title"><section id="q-body"></section></dialog>
 
 <div class="shell">
     <header class="masthead">
@@ -536,8 +1119,8 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
 
         <section id="drama-panel" class="drama-panel" aria-labelledby="drama-title" hidden></section>
 
-        <div class="arena" id="arena">
-          <canvas id="game-canvas" width="1000" height="620" tabindex="0" aria-label="用方向键或 WASD 移动黄色衣服的角色，找到标记为通道或 WC 的出口。按 Shift 冲刺，按空格夹紧。"></canvas>
+        <div class="arena" id="arena"><div id="road-call" aria-live="polite" hidden></div>
+          <canvas id="game-canvas" width="1000" height="620" tabindex="0" aria-label="点附近地面走一段，拖动或用方向键移动。Shift 冲刺，空格夹紧，E 喊借过。寻找通道或 WC。"></canvas>
           
           <div class="event-toast" id="event-toast" role="status" aria-live="polite"></div>
           <div class="overlay intro-overlay" id="intro-overlay">
@@ -548,9 +1131,11 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
 <p id="intro-line">认地标，穿过人群，再猜哪扇门先开。</p>
               <button class="primary-button" id="start-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>出发，找厕所！</button>
               <div class="intro-controls"><span><kbd>W A S D</kbd> 移动</span><span><kbd>Shift</kbd> 冲刺</span><span><kbd>空格</kbd> 夹紧</span></div>
-              <div class="intro-mobile-hint">左侧摇杆移动 · 右侧按钮冲刺 / 夹紧</div>
+              <div class="intro-mobile-hint">轻点地面走一段 · 按住拖动也能走</div>
             </div>
 <div class="intro-art" aria-hidden="true"></div>
+<button type="button" id="quick-start" aria-label="猜门快局，直接玩一幕"><span class="quick-door" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M4 23V4h18v19M2 23h22M8 22V4l11 3v16m-4-8h1"/></svg></span><span><strong>猜门快局</strong><small id="quick-entry-sub">直接猜门 · 双人轮流玩</small></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+
           </div>
 
           <div class="overlay center-overlay" id="pause-overlay" hidden>
@@ -575,7 +1160,7 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
 <p class="small-note">每关到门口补 8–12 秒，只补一次。倒计时见零或压力满格就失败。阅读停钟。P / Esc 暂停。过完第十二关，在「手册」里开启三关加演。</p>
 
 
-              <button class="primary-button" id="close-help">懂了，厕所要紧</button>
+              <p class="small-note pocket-note">轻点附近地面走一段，点脚下可停。拖地图或摇杆也能控方向。路人头顶出现对话标记，点「借过」或按 E，趁他让开赶快走。首页「猜门快局」能直接猜门、递道具，也能两人轮流玩。</p><button class="primary-button" id="close-help">懂了，厕所要紧</button>
             </section>
           </div>
 
@@ -594,16 +1179,16 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
         </div>
 
         <div class="machine-footer campaign-footer">
-          <div class="level-tabs campaign-tabs" aria-label="选择已解锁的关卡"><button class="level-tab active" data-level="0" aria-current="step"><span class="level-number">01</span><span class="level-caption">写字楼</span></button><button class="level-tab" data-level="1" disabled><span class="level-number">02</span><span class="level-caption">美食广场</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="2" disabled><span class="level-number">03</span><span class="level-caption">最后五十米</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="3" disabled><span class="level-number">04</span><span class="level-caption">影院</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="4" disabled><span class="level-number">05</span><span class="level-caption">超市</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="5" disabled><span class="level-number">06</span><span class="level-caption">车站</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="6" disabled><span class="level-number">07</span><span class="level-caption">水族馆</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="7" disabled><span class="level-number">08</span><span class="level-caption">夜市</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="8" disabled><span class="level-number">09</span><span class="level-caption">酒店</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="9" disabled><span class="level-number">10</span><span class="level-caption">机场</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="10" disabled><span class="level-number">11</span><span class="level-caption">博物馆</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="11" disabled><span class="level-number">12</span><span class="level-caption">缆车站</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button></div>
+          <div class="level-index"><strong>跑图闯关</strong><span id="journey-progress"></span></div><div class="level-tabs campaign-tabs" aria-label="选择已解锁的关卡"><button class="level-tab active" data-level="0" aria-current="step"><span class="level-number">01</span><span class="level-caption">写字楼</span></button><button class="level-tab" data-level="1" disabled><span class="level-number">02</span><span class="level-caption">美食广场</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="2" disabled><span class="level-number">03</span><span class="level-caption">最后五十米</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="3" disabled><span class="level-number">04</span><span class="level-caption">影院</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="4" disabled><span class="level-number">05</span><span class="level-caption">超市</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="5" disabled><span class="level-number">06</span><span class="level-caption">车站</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="6" disabled><span class="level-number">07</span><span class="level-caption">水族馆</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="7" disabled><span class="level-number">08</span><span class="level-caption">夜市</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="8" disabled><span class="level-number">09</span><span class="level-caption">酒店</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="9" disabled><span class="level-number">10</span><span class="level-caption">机场</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="10" disabled><span class="level-number">11</span><span class="level-caption">博物馆</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button><button class="level-tab" data-level="11" disabled><span class="level-number">12</span><span class="level-caption">缆车站</span><svg viewBox="0 0 16 16" class="lock-icon" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4z"/></svg></button></div>
           <div class="footer-hint" id="footer-hint"><span class="key-legend"><kbd>Shift</kbd> 冲刺</span><span class="key-legend"><kbd>空格</kbd> 夹紧</span><span class="key-legend"><kbd>P</kbd> 暂停</span></div>
         </div>
       </section>
 
       <div class="touch-controls" id="touch-controls" aria-label="触屏游戏控制">
-        <div class="joystick-group"><div class="joystick" id="joystick" role="group" aria-label="拖动摇杆移动"><div class="joystick-cross" aria-hidden="true"></div><div class="joystick-knob" id="joystick-knob"></div></div><span>拖动移动</span></div>
-        <div class="touch-actions"><button class="touch-action brace-action" id="brace-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 8l4 4M16 4l4 4-4 4M4 8h5m6 0h5M10 14l2 6 2-6"/></svg><strong>夹紧</strong><small>压力慢点涨</small></button><button class="touch-action sprint-action" id="sprint-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-9 12h7l-2 8L21 9h-8z"/></svg><strong>冲刺</strong><small>跑快也更急</small></button></div>
+        <div class="control-label" id="control-label">点地走一段　·　拖动控制方向</div><div class="joystick-group"><div class="joystick" id="joystick" role="group" aria-label="拖动摇杆移动"><div class="joystick-cross" aria-hidden="true"></div><div class="joystick-knob" id="joystick-knob"></div></div><span>拖动移动</span></div>
+        <button type="button" id="yield-button" aria-label="喊借过，提醒身边的人让路"><svg viewBox="0 0 24 24"><path d="M4 10h4l10-6v16L8 14H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm2 5 2 6h3l-2-6m12-6q2 3 0 6"/></svg><strong>借过</strong><small>附近有人时</small></button><div class="touch-actions"><button class="touch-action brace-action" id="brace-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 8l4 4M16 4l4 4-4 4M4 8h5m6 0h5M10 14l2 6 2-6"/></svg><strong>夹紧</strong><small>压力慢点涨</small></button><button class="touch-action sprint-action" id="sprint-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-9 12h7l-2 8L21 9h-8z"/></svg><strong>冲刺</strong><small>跑快也更急</small></button></div>
       </div>
-      <footer class="page-footer"><span><i></i> 门口有戏　·　十二关奇遇篇</span><span>纯属游戏 · 现实里有尿就去</span></footer>
+      <footer class="page-footer"><span><i></i> 门口有戏　·　十二关闯关与猜门快局</span><span>纯属游戏 · 现实里有尿就去</span></footer>
     </main>
   </div>
   <script>
@@ -1505,6 +2090,7 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
     }
 
     reset(levelIndex = 0) {
+      this.greeted=0;this.chain=0;
       this.levelIndex = Number.isInteger(levelIndex) ? clamp(levelIndex, 0, LEVELS.length - 1) : 0;
       this.level = LEVELS[this.levelIndex];
       this.state = 'ready';this.street=null;this.field = window.RushField.setup(this);
@@ -1650,6 +2236,7 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
     }
 
     hitNpc(npc) {
+      if(this.time < (npc.yieldUntil||0))return;
       const player = this.player;
       const dx = player.x - npc.x;
       const dy = player.y - npc.y;
@@ -1665,7 +2252,7 @@ body[data-game=story] .drama-head h2,.drama-panel .queue-top h2{font-size:clamp(
       const braced = player.action === 'brace';
       const penalty = braced ? 2.5 : 5;
       this.pressure += penalty;
-      this.stats.bumps++;
+      this.stats.bumps++;this.chain=0;
       player.vx = player.vx * 0.25 + nx * 88;
       player.vy = player.vy * 0.25 + ny * 88;
       const words=window.RushWardrobe.chatter[this.level.chapter];
@@ -1763,7 +2350,7 @@ checkHazards() {
         state: this.state, time: this.time+this.slipSeconds+this.street.penalty, motionTime:this.time, pressure: this.pressure, stamina: this.stamina, progress: this.progress,
         player: { ...this.player }, start: { ...level.start }, goal: { ...level.goal },
         walls: level.walls.map((wall) => ({ ...wall })),
-        npcs: this.npcs.map(({ x, y, r, vx, vy, kind }) => ({ x, y, r, vx, vy, kind })),
+        npcs: this.npcs.map(({x,y,r,vx,vy,kind,yieldUntil,aside})=>({x,y,r,vx,vy,kind,yieldUntil,aside})),
         hazards: level.hazards.map((hazard) => ({ ...hazard })),
         pickups: this.pickups.map((item) => ({ ...item })),
         effects: this.effects.map((effect) => ({ ...effect })),
@@ -2538,11 +3125,12 @@ checkHazards() {
       const pixelH=Math.max(1,Math.round((canvas.clientHeight||h)*dpr));
       if(canvas.width!==pixelW)canvas.width=pixelW;
       if(canvas.height!==pixelH)canvas.height=pixelH;
-      const closeUp=document.body.dataset.game==='road'&&document.body.classList.contains('nearby')&&window.matchMedia('(orientation:portrait) and (max-width:650px) and (min-height:620px)').matches;
+      const closeUp=document.body.dataset.game==='road'&&document.body.classList.contains('nearby')&&window.matchMedia('(orientation:portrait) and (max-width:850px)').matches;
       const scale=(closeUp?Math.max:Math.min)(pixelW/w,pixelH/h);
       const ox=closeUp?Math.max(pixelW-w*scale,Math.min(0,pixelW/2-snapshot.player.x*scale)):(pixelW-w*scale)/2,oy=(pixelH-h*scale)/2;
 
       const theme=snapshot.levelIndex||0;
+      this.viewport={ox,oy,scale,pixelW,pixelH,closeUp,levelIndex:theme};
       const key=[theme,closeUp,pixelW,pixelH,w,h,snapshot.walls?.length].join('/');
       if(key!==this.backgroundKey){
         this.backgroundKey=key;
@@ -2567,11 +3155,12 @@ checkHazards() {
       for(const p of snapshot.pickups||[])if(p.active!==false)item(c,p,t);
       window.RushRoad.draw(c,snapshot,t,character);window.RushField.draw(c,snapshot,t,character);
       const styles=window.RushWardrobe.passers[window.TOILET_LEVELS[theme].chapter];
-      const people=(snapshot.npcs||[]).map((npc,i)=>({...npc,kind:styles[i%styles.length]}));
+      const people=(snapshot.npcs||[]).map((npc,i)=>({...npc,x:npc.x+(npc.aside?.x||0),y:npc.y+(npc.aside?.y||0),kind:styles[i%styles.length]}));
       if(snapshot.player)people.push(snapshot.player);
       people.sort((a,b)=>a.y-b.y);
       for(const person of people)character(c,person,person===snapshot.player,t,snapshot.pressure||0);
       for(const e of snapshot.effects||[])effect(c,e,w,h);
+      if(this.overlay)this.overlay(c,snapshot,t,this.viewport);
     }
   }
 
@@ -6517,7 +7106,7 @@ reachDoor(map) {
       this.queue=new window.ToiletDrama.Queue({
         level:this.level,pressure,spare,tissues:map.stats.tissues,remix:this.remix,kindness:map.solved,hint:map.heardHint
       });
-      this.autoWait=false;this.expanded=false;this.keeper=0;
+      this.autoWait=false;this.expanded=false;this.keeper=0;this.peekAction=null;this.freshKnock=false;
       this.show('queue');
     }
 
@@ -6574,6 +7163,7 @@ handle(action,target){
         }
         const i=target?.door===undefined?undefined:Number(target.door);
         const before=this.queue.logSequence;
+        this.peekAction=action;this.freshKnock=action==='knock';if(action==='listen' && Number.isInteger(i))this.queue.act('select',i);
         const q=this.queue.act(action,i);
         const spent=this.seconds+this.map.time+q.elapsed;
         const limit=window.ToiletJourney.budget(this.level)+q.bonus;
@@ -6633,52 +7223,10 @@ handle(action,target){
     }
 
 queueScreen(q){
-      const free=q.firstOpened!==null,sel=q.selected,p=q.stalls[sel],canTalk=p&&!p.taken&&!free;
-      const badge={neutral:'有人',angry:'生气了',refused:'婉拒',conceded:'答应了',helped:'在收拾',flustered:'紧张了',taken:'被抢先'};
-      const doors=q.stalls.map((d,i)=>{
-        const open=d.status==='free',chosen=sel===i,pred=q.selection===i;
-        const clue=d.heard?d.clue:'还没听清';
-        const action=(open?option('enter','进这间'):free?'':option('listen',d.heard?'已听过':'听动静 · 1 秒',d.heard||d.taken));
-        let decide='';
-        if(!free&&!d.taken){
-         if(!q.predictionLocked)decide=option('predict',pred?'已猜 · 可取消':'猜它先开',!d.heard);
-         else if(pred)decide='<span class="locked">已猜这间</span>';
-        }
-        return '<article class="drama-stall" data-door="'+i+'" data-attitude="'+d.attitude+'" data-open="'+open+'" data-selected="'+chosen+'" data-guess="'+pred+'">'+
-        '<button class="drama-door" type="button" data-drama="'+(open?'enter':'select')+'" aria-pressed="'+chosen+'" aria-label="'+(open?'进入':chosen?'守在':'选中')+d.label+'"'+muted(free&&!open)+'>'+
-        '<span class="door-light"></span><span class="door-number">0'+(i+1)+'</span><span class="door-lock">'+(open?'空闲':badge[d.attitude])+'</span><span class="door-handle"></span>'+
-        '<span class="under-door"><i></i><i></i></span></button>'+
-        '<div class="door-meta">'+(open?'快进去！':q.rival===i?'有人盯着':chosen?'正在守位':d.heard?escape(d.name):'点门守位')+'</div>'+
-        '<p class="door-clue">'+(open?'门开了。':escape(clue))+'</p><div class="door-actions">'+action+decide+'</div></article>';
-      }).join('');
-      const picked=q.selection===null?'':('已猜 '+(q.selection+1)+' 号门');
-      const note=q.predictionLocked?(picked?picked+' · 已锁定':'本轮未猜门'):picked?picked+' · 交涉前可改':'听过再猜，开口或等待就锁定';
-      const rival=q.rival!==null?'旁边有人盯着 '+(q.rival+1)+' 号门，想守住就点门。':q.rivalTook!==null?'有人抢了 '+(q.rivalTook+1)+' 号门，只占一会儿。':'';
-      const brief=free?'点亮绿灯的门就能进去。':rival||'点门选人。猜的是没人催时，谁本来会先出来。';
-      const latest=q.feed.slice().reverse().find(e=>e.kind!=='quip'&&e.kind!=='clue'&&e.kind!=='door');
-      const reply=q.feed.slice().reverse().find(e=>e.kind==='reply'&&e.role);
-      const quip=q.feed.slice().reverse().find(e=>e.kind==='quip');
-      const shown=free?{who:'门锁',text:'咔哒！'+(q.firstOpened+1)+' 号门空了。',kind:'door'}:
-        q.lastAction==='listen'?q.feed.slice().reverse().find(e=>e.kind==='clue')||latest:
-        ['assist','polite','knock','rude'].includes(q.lastAction)&&reply?reply:
-        q.lastAction==='wait'&&quip&&(!latest||latest.id<quip.id&&latest.kind!=='event')?quip:latest;
-      const roleIndex=shown?.kind==='reply'?Math.max(0,['soft','busy','proud','kind','gamer','shy','paper','joke','tough','lazy'].indexOf(shown.role)):this.level;
-      const balloon=shown?'<div class="door-line" role="status"><div class="portrait-v4">'+window.RushArt.face(roleIndex,shown.kind==='reply'?q.stalls.find(s=>s.name===shown.who)?.attitude:'ok',shown.kind!=='reply')+'</div>'+
-        '<div><b>'+escape(shown.who)+'</b><p>'+escape(shown.text)+'</p></div>'+option('history',this.expanded?'收起':'回看')+'</div>':'';
-      const history=this.expanded?'<div class="door-history">'+q.feed.slice().reverse().map(e=>'<p><b>'+escape(e.who)+'</b> '+escape(e.text)+'</p>').join('')+'</div>':'';
-      const assist=canTalk&&p.aid?option('assist',p.aid+(p.paper&&!q.tissues?' · 没有纸':' · 2 秒'),p.used.assist||p.paper&&!q.tissues):'';
-      const rate=Math.round(q.bonus*10)/10;
-      const actions=free?'': '<section class="drama-cues">'+
-        '<div class="guard"><strong>'+(p?'守 '+(sel+1)+' 号门':'点门选人')+'</strong><span>'+note+'</span></div>'+
-        '<div class="drama-actions">'+option('knock',p?.used.knock?'再敲 · 2 秒':'敲门 · 2 秒',!canTalk||p?.used.knock>=2)+option('polite','礼貌问 · 3 秒',!canTalk||p?.used.polite)+option('rude','暴躁催 · 2 秒',!canTalk||p?.used.rude)+assist+
-        option('wait','安静等 · 4 秒')+option('auto','等到有动静')+'</div></section>';
-      const extra=latest&&latest!==shown&&latest.kind==='event'&&this.keeper<latest.id?'<div class="door-aside">'+escape(latest.text)+'</div>':'';
-      return '<div class="queue-top"><div><div class="drama-kicker">候位区　·　纸巾 '+q.tissues+'</div><h2 tabindex="-1" id="drama-title">'+(free?'有空位了！':'三间都有人。')+'</h2></div>'+
-        '<div class="grace"><b>候位 +'+rate+' 秒</b><span>每关一次 · 阅读停钟</span></div></div><p class="queue-tip">'+escape(brief)+'</p>'+
-        '<div class="drama-cards drama-doors">'+doors+'</div>'+actions+balloon+extra+history;
+      return window.RushDoors.queue(this,q,escape,option);
     }
     waitPulse(){
-      this.pendingWait=1.05;
+      this.pendingWait=.8;
       this.keeper=this.queue.logSequence;
       this.render();
     }
@@ -6686,7 +7234,7 @@ queueScreen(q){
       if(!this.pendingWait||this.paused||document.hidden)return;
       this.pendingWait=Math.max(0,this.pendingWait-dt);
       const bar=stage.querySelector('.queue-wait-progress b');
-      if(bar)bar.style.transform='scaleX('+(1-this.pendingWait/1.05)+')';
+      if(bar)bar.style.transform='scaleX('+(1-this.pendingWait/.8)+')';
       if(!this.pendingWait){
         this.settlingWait=true;
         try{this.handle('wait');}finally{this.settlingWait=false;}
@@ -6700,6 +7248,7 @@ queueScreen(q){
       const oldTarget = previouslyFocused?.closest('[data-place],[data-door]')?.dataset;
       const q = this.mode === 'queue' ? this.queue.snapshot() : null;
       stage.dataset.stage = this.paused ? 'paused' : this.mode;
+      document.body.dataset.story=stage.dataset.stage;
       stage.innerHTML = this.paused
         ? '<div class="drama-paused"><h2 id="drama-title" tabindex="-1">容我缓一缓。</h2><p>调查与排队均已暂停。</p>'
           + option('resume','继续游戏') + option('restart','本关从头再来')+option('home','返回选关') + '</div>'
@@ -6712,6 +7261,7 @@ if(this.pendingWait>0&&!this.paused){
 
 
       if (oldAction) {
+        // Preserve keyboard focus across door redraws.
         const oldCard = [...stage.querySelectorAll('[data-place],[data-door]')].find(node => oldTarget
           && ((oldTarget.place !== undefined && node.dataset.place === oldTarget.place)
             || (oldTarget.door !== undefined && node.dataset.door === oldTarget.door)));
@@ -6720,6 +7270,7 @@ if(this.pendingWait>0&&!this.paused){
           || oldCard?.querySelector('[data-drama]:not(:disabled)') || stage.querySelector('#drama-title');
         nextFocus?.focus({preventScroll:true});
       }
+      if(q&&!this.paused)window.RushDoors.ready(stage,q);
       this.callbacks.hud({
         state:this.paused ? 'paused' : 'playing',
         pressure:q ? q.pressure : this.pressure,
@@ -6733,6 +7284,701 @@ if(this.pendingWait>0&&!this.paused){
 })();
 
 
+
+</script>
+<script>
+/* Cut-paper signs and door faces are shared by the street game and the quick rounds. */
+(function(w) {
+ const paths=[
+   '<rect x="5" y="7" width="22" height="21" rx="3"/><path d="M13 3h6v8h-6zM9 22h7m-6-5h5m5-1h3v7h-3z"/>',
+   '<path d="M3 16h26q-2 13-13 13T3 16zm8-11c-5 3 4 5-1 8m7-10c-5 4 5 5 0 10m6-6c-4 3 4 4 0 6"/>',
+   '<path d="M16 3Q7 15 7 20a9 9 0 0 0 18 0Q25 15 16 3Z"/><path d="M11 20q0 4 4 4"/>',
+   '<path d="M4 15h24v13H4zm0 0L2 8l23-5 2 6-23 5m5-7 5 5m3-6 5 4"/><path fill="currentColor" d="m14 19 5 3-5 3z"/>',
+   '<path d="M2 5h4l5 16h14l4-11H8m6 1 1 6m6-6-1 6"/><circle cx="13" cy="26" r="2"/><circle cx="23" cy="26" r="2"/>',
+   '<rect x="6" y="3" width="20" height="21" rx="5"/><path d="M7 15h18M11 7h10m-9 17-5 5m14-5 5 5m-15-9h1m8 0h1"/>',
+   '<path d="M2 16Q12 2 23 13l6-5v16l-6-5Q12 30 2 16Zm13-7-1-5 7 6M9 15h.5"/>',
+   '<path d="M16 2v3m-6 0h12m-12 21h12M16 26v4M5 15q0-10 11-10t11 10q0 11-11 11T5 15Zm12-10c-7 5-7 15 0 21m-1-21c6 6 6 14 0 21"/>',
+   '<path d="M16 27 5 16C-2 6 9 1 16 10 23 1 34 6 27 16Z"/><path d="M20 11q2-3 5 0"/>',
+   '<path d="m16 5 2 7 11 7v3l-11-3-1 6 4 3H11l4-3-1-6-11 3v-3l11-7 1-7q.5-4 1 0z"/>',
+   '<path d="M3 11 16 3l13 8zm4 4v8m6-8v8m6-8v8m6-8v8M4 26h24M2 29h28"/>',
+   '<path d="m2 10 28-6m-15 4 1 4m-6 0h12l6 7v6l-4 4H8l-4-4v-6zm-5 9h22m-11-8v8"/>'
+ ];
+ const colors=['#84debd','#ffd28f','#9dd7ff','#efacbf','#f0bd7a','#a6baff','#76e0df','#ff9f74','#ffb7ca','#96c8fe','#f9d998','#aed8ef'];
+ const sign=i=>'<svg class="v-sign" viewBox="0 0 32 32" aria-hidden="true">'+paths[i%12]+'</svg>';
+ // Printed venue motifs leave the number and status lamp clear.
+ const paint=[
+ ['#9ee7ca','#53b39b','M0 28h7V16h9v12h3V9h13v19h5V5h12v23h3V13h12v15h4V20h6v8h22M23 14v1m5-1v1m-5 5v1m5-1v1m13-10v2m4-2v2m-4 5v2m4-2v2M33 10l4-2m8-4V1'],
+ ['#ffe1a4','#e8aa60','M0 23h20m4-9h30q-2 15-15 15T24 14m5 6h21M34 9q5-2 0-6m8 6q5-2 0-6m3 11L63 3m-11 11 15-7M61 23h35'],
+ ['#ace2ea','#65acb8','M0 29h96M5 23h27V9H10zM32 12h10l6 6v5H32M13 9v8m7-8v8m-14 0h26M14 23a3 3 0 1 0 .1 0m23 0a3 3 0 1 0 .1 0M55 27V6h12v8H56m13 15 6-11 6 11'],
+ ['#e6c6fa','#a78cc9','M0 14 96 2M0 28l96-12M0 10 96-2M0 32l96-12M9 13v14m16-16v14m16-16v14M57 7v14m16-16v14m16-16v14'],
+ ['#ffe7a7','#e7bd6a','M0 20h20m0-16h7l5 17h19l5-12H29m7 0 2 11m11-11-3 11M36 24a2.5 2.5 0 1 0 .1 0m13 0a2.5 2.5 0 1 0 .1 0m9-4h38M38 8q-1-8 8-4l3 4'],
+ ['#c5dafa','#829dcb','M0 23h69q-9-17-34-17H0M1 10h18v8H1m23-8h11v8H24zm17 1h6q7 1 12 7H41zM0 28h96M11 23v4m30-4v4m12-23h17'],
+ ['#8ae2ea','#4cb0bf','M0 24q7 7 14 0t14 0 14 0 14 0 14 0 14 0 14 0M23 11q12-14 27 0-15 14-27 0l-8 6V5zM42 10h1M58 6a3 3 0 1 0 .1 0M65 1a1 1 0 1 0 .1 0'],
+ ['#ffd4a0','#e78657','M0 2Q46 15 96 2M10 5v3m0 0c-9 0-9 14 0 14s9-14 0-14m0 14v4M33 9v3m0 0c-9 0-9 14 0 14s9-14 0-14m0 14v4M56 9v3m0 0c-9 0-9 14 0 14s9-14 0-14m0 14v4'],
+ ['#ffcfce','#df8a9b','M0 18h21l6-7 4 7h5l-5-6c-4-7 5-13 11-5 6-8 15-2 11 5L42 25l-6-7m14 0h6l3-4 5 4h32M9 7h9m-4-4v8'],
+ ['#c6e6fc','#77abc9','M0 27h96M6 19l15-5m-9 10 11-4m6-7-4-5 4-1 8 4 9-3-10-6 7-1 11 5L68 3q9 1 5 4l-18 5-7 10-5 1 3-9-16 5-8-5z'],
+ ['#ffedbc','#d4a15d','M15 29h55m-51-4h46M18 11 42 1l24 10zm6 0v14m6-14v14m10-14v14m6-14v14m10-14v14m6-14v14M41 7h2'],
+ ['#b7e5e9','#6baaac','M0 28 18 9l14 19 17-25 21 25 13-14 13 14M10 18l9-1 5 1 4 2m11-3 9-3 5 3 5-2M0 29h96']
+ ];
+ function door({i,face=0,open=false,tag='',mood='neutral',busy=false,scene=0}){
+  const [light,shade,ink]=paint[scene]||paint[0];
+  const print='<svg class="v-print" viewBox="0 0 96 32" preserveAspectRatio="none"><path d="'+ink+'"/></svg>';
+  return '<span class="leaf-box" data-mood="'+mood+'" data-free="'+open+'" aria-hidden="true">'+
+   '<span class="inside-leaf">'+(open?window.RushArt.face(face,'free',false):'')+'</span>'+
+   '<span class="wood-leaf" style="--panel-top:'+light+';--panel-low:'+shade+'">'+print+'<i class="lamp"></i><b>0'+(i+1)+'</b><i class="louvres"></i><i class="bolt"></i>'+
+   '<span class="knock-ripples"><i></i><i></i></span></span>'+
+   '<span class="shoe-pair" style="--shoe:'+['#334f60','#a66645','#cc5942','#804375'][face%4]+'"><i></i><i></i></span>'+
+   (open?'<strong class="welcome">开了</strong>':tag?'<strong class="door-label">'+tag+'</strong>':'')+
+   (busy?'<span class="bump-burst">咚！</span>':'')+'</span>';
+ }
+ w.RushSigns={sign,door,colors};
+})(window);
+
+</script>
+<script>
+/* Each case has three actors. Index 0 would leave first, 1 has a solvable problem.
+   The display order is permuted on a new visit. + means the actor offers a spot.
+   The expected first door and the door opened by the action are scored independently. */
+(function(w){
+const guest=(name,a,b,aside,polite,shout,knock)=>({name,a,b,aside,polite,shout,knock});
+const story=(venue,title,setup,tool,pass,miss,why,calm,actors)=>({venue,title,setup,tool,pass,miss,why,calm,actors});
+w.RushCases=[
+story('写字楼','晨会还差一个人','经理来点名了。身后的同事也在等。','纸巾','“刚才递纸那位先进！”同事把伸出去的脚又收了回去。','“我有纸啊。”接纸的人又擦了一遍手表。','工牌扣好了，人已经站起来了。','“你也去开那个本来能发邮件的会？”',
+ [guest('小陶','啪嗒一声','扣上工牌','“门锁都拧了一半了。别催，我一急就忘事。”','+“早说呀，工牌借你打卡……算了，你先进！”','“糟了，稿子忘拿了！”咔哒，锁又转回去了。','“经理？”他吓得把工牌又摘了。'),
+ guest('实习生','纸筒空转','“有人吗？”','“我今天入职，工位有了，这里差两张纸。”','“我也挺想出去的。你手里是不是有纸？”','“没纸！听清没？没！纸！”隔壁替他接了话。','“敲两下是会掉纸下来吗？”'),
+ guest('摸鱼前辈','每次水声后','同一声咳嗽','第三次了。连咳嗽的长短都没变。','“马上就好。”连这句也像录好的。','+“别声张，录音的事就咱俩知道！”他立刻关了外放。','咚咚。里面的手机也跟着响了两声。')]),
+story('美食广场','叫到我的号了吗','取餐器都在响，只有一个人准备真走。','小票','“原来我是六十九号，倒着看了半天！”他跑去取面，你捡到空位。','“这是隔壁的票。”对方顺便给你报了一遍菜名。','取餐器在响，托盘也端起来了。','“我那碗面要坨啦！”他端着托盘冲了出去。',
+ [guest('牛肉面客人','滴滴两声','端起托盘','“帮我看看取餐屏，六十八是不是好了？”','+“六十八！谢谢，你先进！”','+“我听见了！面也听见了！”他比你还急。','门里的取餐器掉到地上，滚到最里面。'),
+ guest('迷糊食客','“九十六？”','摸遍口袋','“号码忘了，门缝底下那张票是不是我的？”','“我倒想走，可我还没想起吃的啥。”','“我重新排个号好了。”他点开了菜单。','+他一低头，看见小票贴在自己鞋上。'),
+ guest('探店博主','“家人们”','又说了一遍','“我再录个开头，就一次！”','你被请去当背景音。重录第四遍。','他把你刚才那句剪进了预告片。','咚咚两下正好合拍，他决定再录一条。')]),
+story('服务区','大巴只等最后一位','导游数到第三遍，全车还差最后一位。','车钥匙','“我的钥匙！全车都在等我！”原来你找到了正牌司机。','“我不会开大巴啊。”人群忽然安静了。','行李杆拉开，轮子已经朝外了。','箱子刚出门，你就听见一声“齐了，开车！”',
+ [guest('赶车的游客','咔哒两声','拉起箱杆','“导游刚数到三十九了，快把我也算上。”','+“你顶我一下，我先上车！”','他慌忙一拉，箱杆卡在门锁上。','+“收到！”他把你的敲门声当集合信号。'),
+ guest('蓝衬衫师傅','腰间空空','“车呢？”','“裤腰上那串东西，刚还在这儿的。”','“找我开车？我也想啊！”','“车钥匙能靠嗓门喊回来？”','“两短一长？这谁教你的倒车暗号？”'),
+ guest('跟团大叔','塑料袋响','剥第二个蛋','“车上的鸡蛋限时吃吗？”','他分你一个，还要从头给你讲卤法。','“急什么，我这车昨天就走了。”','“进！”你俩都愣了。')]),
+story('电影院','片尾还有彩蛋吗','散场灯亮了，外头一群人正往这边跑。','电影票','“下一场在七号厅！”他拿回电影票，顺手替你挡住人潮。','“我的那场早看完了。”他开始给你讲结局。','眼镜放回了回收篮，鞋也转向门口。','他走前严肃叮嘱你，别搜片名，会被剧透。',
+ [guest('散场观众','眼镜入篮','鞋尖朝外','“千万别接我的话。我一聊电影就停不下来。”','他盛情邀请你一起看完十分钟的片尾字幕。','“什么？男主没死？”他开始翻影评。','“是敲门的彩蛋？”他坐回去等下一声。'),
+ guest('连看两场的人','翻空票夹','“几号厅？”','“我的票滑出去了，只记得七点开场。”','“你先帮我找张票嘛。”','他把七家影院的订单全翻了出来。','+“开场铃？”他冲出来才发现听错了。'),
+ guest('影评人','压低嗓音','“结局其实”','“你猜，谁才是真凶？”','他很客气地从片头开始讲。','+“有人要投诉剧透？我先走！”','“两下？对！凶手就是第二个！”他越讲越起劲。')]),
+story('超市','最后一盒半价桃','特价广播一响，隔间里全是塑料袋声。','购物币','“这下能推车了！”他赶去取车，还说替你留一盒桃。','“你给我一块钱干吗？”他非要找零。','袋口扎紧，购物篮已经离地了。','“红标签才半价！”他冲向果蔬区。',
+ [guest('抢购阿姨','扎好袋口','提起篮子','“妹妹说留了盒桃，三秒钟还算数吗？”','+“来来来，我得赶紧去！”','+“你也抢桃？”她一个健步就出去了。','她又打开袋子数了一遍鸡蛋。'),
+ guest('新手爸爸','硬币滚远','“没法取车”','“孩子他妈让我推辆车，我没带零钱。”','“我先问问能不能扫码。”他拨起了电话。','他急得把钱包夹层都翻出来了。','+一震，购物币从门栓上掉了下来！'),
+ guest('精打细算客','计算器响','“满减差点”','“第二件五折和三件七折，帮我算算？”','他又给你加了一道优惠券的题。','“急也得算啊！”计算器清零了。','滴滴。他把敲门声也当成了两件。')]),
+story('火车站','有人拿错了箱子','检票快截止了，门外只剩一只蓝箱子。','蓝箱子','“哎，我的是这个！”他把同款黑箱还给失主，空位留给你。','“蓝色？我从来只背书包。”两个箱子又转了一圈。','票已核对，行李轮已经滚到门口。','他拎着包跑了，还顺手扶住门。',
+ [guest('靠窗的乘客','读完车票','滚轮靠门','“我戴着降噪耳机呢。要检票就敲两下！”','他没听见，还给耳机切了个更安静的模式。','他听成了“十六号口”，急着重新查票。','+“查票！”他把票举到你鼻尖上，门倒是开了。'),
+ guest('短发旅客','“我箱子呢”','黑箱打不开','“这只拉链不对。我的手柄是蓝的！”','他十分诚恳地请你一起试密码。','“我知道急！这不是我箱子！”','“别敲，我刚才试到哪个数了？”'),
+ guest('送行的大哥','“路上小心”','又发了条语音','“孩子都上车了，我还有两句要交代。”','“谢谢关心。”语音录满六十秒。','+“不用送我了？好嘞！”他以为你在学他儿子。','他嫌杂音重，从第一句重新录。')]),
+story('水族馆','企鹅下班前','企鹅巡游就要路过，走廊正被围观的人堵住。','防雾布','“看清啦，原来门锁在这边。”潜水员一开门就让你先进去。','他擦了半天手机屏，给企鹅拍了二十张照片。','哨子收好了，胶靴已经转身。','饲养员冲出去，身后跟着一串摇摇摆摆的企鹅。',
+ [guest('饲养员','哨子归袋','胶靴转身','“外面那只不肯走的，是不是又盯上我的鱼了？”','+“我马上去领它！”他拉开了门。','哨子掉进桶里，企鹅们都停住了。','两下是喂鱼暗号，三只企鹅堵住了门。'),
+ guest('潜水员','面镜白蒙蒙','“啥也看不清”','“我能看见鱼，可我现在看不见锁扣。”','“能借块干净的布吗？”','“我看不见，不是听不见！”','+他顺着声音摸到了门闩。'),
+ guest('海豚训练员','还在吹哨','门外有回声','“跟我吹，长长短！”','他要教你吹第三遍才算过关。','+你这一嗓子让他以为海豚越池了。','他等你模仿第三下。')]),
+story('夜市','烤串快糊了','一股焦香飘过来，有人还在讨价还价。','夹子','“有夹子就能翻面了！”他赶去救烤串，又送你一串。','他拿夹子夹起你的号码牌，看了又看。','扫码收款完毕，围裙已经系好。','摊主拉开门，大声招呼“六十三号好了！”',
+ [guest('炒粉摊主','收款到账','系上围裙','“油烟机太响！要是冒烟了就大声喊我！”','你的话没传过去，他只听到油锅滋啦一响。','+“糊啦？”他抡着锅铲就往外跑。','隔壁锅铲也敲了两下，他在等第三声。'),
+ guest('烤串小哥','空手比划','“怎么翻面”','“拿串的家伙落外头了，光用手可不行。”','他开始问能不能借你两根筷子。','他隔着门指导你怎么烤，自己一点没动。','“你敲的这是几成熟？”'),
+ guest('砍价高手','“再便宜点”','打开计算器','“十块三串，给我算成一串三块，行不行？”','他觉得你好说话，拉你一起凑单。','你提醒了他，他重新对了一遍账。','+“成交！”他把两下当成两块钱。')]),
+story('酒店婚宴','把新郎藏哪儿了','主持人第三次喊有请新郎，摄影师蹲在门外。','戒指盒','“戒指在盒子夹层！”伴郎奔向台上，你先进去。','“又一对戒指？”门里立刻开起了家庭会议。','领结扶正，皮鞋也转向了门。','摄影师换镜头那一秒，新郎猫腰溜走了。',
+ [guest('新郎','扶正领结','皮鞋转向门','“摄影师还在吗？我一出门又得补拍八遍。”','+你答应挡住镜头，他出来还塞给你一颗糖。','摄影师闻声举机，新郎把锁又扣上了。','他以为要拍接亲镜头，隔门找起了红包。'),
+ guest('伴郎','“戒指呢”','翻遍口袋','“手里光剩两个印子。那只小盒子在哪？”','+你问他有没有摸过马甲内袋。他笑着冲出去了。','他把裤兜里的东西全部倒在了地上。','“先对暗号，谁派你来的？”'),
+ guest('新郎同学','清清嗓子','第六遍致辞','“在这个美好的日子里……后面是什么来着？”','你被选成了第一位试讲观众。','“现在就上？”他从头背了一遍。','+他把你的两声当成了掌声，鞠躬出场。')]),
+story('机场','请勿代看行李','登机广播又响了，有人还在跟箱子较劲。','行李带','“有救了！”他把爆开的箱子扎紧，塞回最后一只袜子。','“我只带了个腰包。”他开始给你演示怎么系。','拉链合上，登机牌也夹进护照了。','他比对完座号，一路小跑去登机。',
+ [guest('商务旅客','拉链合拢','收好护照','“登机口还是 A6 吧？我今天已经跑了三趟了。”','+你点点头，他一手拉箱一手替你扶门。','“又改了？”他打开手机查第四遍。','+“催登机的来了！”他冲出来给你看护照。'),
+ guest('特产采购员','砰的一声','袜子飞出来','“箱子撑开了！谁能给我捆一下？”','他请你帮忙坐在箱子上。','他决定先吃完半箱特产再试。','他以为有东西掉了，把箱子彻底打开。'),
+ guest('第一次坐飞机','“窗边在哪”','电话还没挂','“坐窗边是不是得负责开窗？”','你解释了半天，他又问起了雨刷。','+“要起飞了？”他连手机都没挂就出来了。','他以为飞机已经滑行，扶着墙没动。')]),
+story('博物馆','安静，展品会说话','不能大声喧哗。门后却有两个人在讲解。','耳机','“终于不用外放了。”他戴上耳机，把讲解声一起带走。','对方多戴了一副，只好请你把话再说一遍。','卷起导览图，脚步声已到门边。','他出来还给你比了个请，果然是专业的。',
+ [guest('讲解员','收起导览图','鞋底轻响','“外面的小旗子还在吗？我带的团快跟错人了。”','+你轻声指了方向，他带着旗子一路小跑。','管理员赶来劝你安静，讲解员躲回去了。','讲解员小声说“请勿敲击展柜”。'),
+ guest('外放游客','讲解循环','“插头呢？”','“语音导览没法关，进来时发给我的东西丢了。”','他把导览递出来，请你从头研究。','音量被他又按大了一格。','+你敲门时他碰到了暂停键，世界终于清静了。'),
+ guest('临摹画家','铅笔沙沙','橡皮掉下来','“别走，你的鞋刚好有光影。”','他很客气地请你站十分钟。','“就差鞋带了！”他又拿出一支笔。','敲门把线抖歪了，他决定重画。')]),
+story('山顶缆车站','末班车还差一人','发车铃随时会响。谁先坐不住？','登山杖','“手杖回来了！”他一把撑起身，还说替你留个座。','对方问你是登山队还是仪仗队的。','背包扣紧，只等铃响。','叮！背包客一阵风冲了出去。',
+ [guest('背包客','背包扣响','“铃响没？”','“听铃呢，谁也别出声。叮一下我就走。”','他把发车铃当成你手机的消息提示音了。','他没听清，以为末班车已经走了。','“刚才是铃还是你？”他决定等下一声。'),
+ guest('登山客','手杖滚落','“够不着！”','“我的杖就在门外。我起不来啊。”','他客气地请你先帮忙找杖。','“光喊能把我喊起来吗？”','他低头看了半天，手杖还在外头。'),
+ guest('排位玩家','游戏外放','“刚开一局”','“这个游戏好像能暂停，哪个键来着？”','他请你等一下，队友倒下了。','他一慌按到了再来一局。','+他吓得按下了暂停。“咦？真能停！”')])
+];
+for(const [i,hint,loss] of [
+ [1,'身后那人端着托盘往前挤，干等会被抢先。','你给端托盘的让了让。他把托盘往你手里一搁，自己进去了。'],
+ [5,'行李箱都挤到脚边了，光等会丢位置。','你只顾着听检票广播，旁边的人拖着箱子挤进了门。'],
+ [7,'摊主的伙计想插队，光等可守不住。','“我来接班！”伙计冲进了你在等的那间，也没说接谁的班。'],
+ [8,'摄影师正往前挤，别光等着。','摄影师问你能不能让一让。你刚侧身，他就把门关上了。']
+])w.RushCases[i].rival={hint,loss};
+})(window);
+
+</script>
+<script>
+(function(W){
+'use strict';
+const cases=W.RushCases, {sign,colors,door}=W.RushSigns;
+const ids=['wait','knock','polite','shout','gift'];
+const labels=['守着不催','敲两下','礼貌问','催一嗓子','递道具'];
+const num=n=>String(n+1).padStart(2,'0');
+const permutations=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const storageKey='rush-pocket-stamps-v1';
+const face=(index,role)=>[index%12,(index+5)%12,(index+8)%12][role];
+const button=(act,label,cls='',extra='')=>'<button type="button" class="q-btn '+cls+'" data-q="'+act+'" '+extra+'>'+label+'</button>';
+const count=n=>n.reduce((x,y)=>x+y,0);
+function read(){
+ let s={};try{s=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}
+ return {scores:cases.map((_,i)=>[0,1,2].includes(s.scores?.[i])?s.scores[i]:0),cursor:cases[s.cursor]&&Number.isInteger(s.cursor)?s.cursor:0};
+}
+function judge(c,order,pick,action,target){
+ const role=order[pick],actor=c.actors[role],natural=order.indexOf(0);
+ let success=role===0,who=natural,why=c.calm,tag='等对人了';
+ if(action==='wait'&&!success){why='你等的这位还没起身。另一扇门开了，身后的人先你一步。';tag='站错队了';}
+ if(action==='wait'&&success&&c.rival){success=false;why=c.rival.loss;tag='慢了半步';}
+ if(action==='gift'){
+  success=order[target]===1;who=success?target:natural;why=success?c.pass:c.miss;tag=success?'帮到点子上':'递错人了';
+ }else if(action!=='wait'){
+  const line=actor[action];success=line.startsWith('+');why=line.replace(/^\+/,'');
+  who=success?pick:role===0?order.indexOf(2):natural;
+  tag=success?(action==='knock'?'敲得正好':action==='polite'?'好好说有用':'嗓门立功'):(action==='shout'?'越催越慢':action==='polite'?'聊过头了':'好心敲坏事');
+ }
+ const correct=pick===natural,score=Number(correct)+Number(success);
+ return {pick,action,target,success,correct,natural,who,score,why,tag,move:action==='gift'?'给 '+(target+1)+' 号递'+c.tool:labels[ids.indexOf(action)]};
+}
+W.RushShorts=({sound,unlock})=>{
+ const win=document.getElementById('rush-shorts'),root=document.getElementById('q-body');
+ let save=read(),index=save.cursor,order=[],mode='choose',pick=null,answers=[],duel=false,drag=null,ignoreClick=false,round=1,totals=[0,0];
+ const curr=()=>cases[index];
+ function counter(){
+  document.getElementById('quick-entry-sub').textContent=count(save.scores)?'收集 '+count(save.scores)+' / 24 印 · 可双人同玩':'不用跑图 · 可双人同玩';
+ }
+ function haltDrag(){
+  if(drag){drag.ghost?.remove();drag=null;}
+  root.querySelectorAll('.drop-ready').forEach(b=>b.classList.remove('drop-ready'));
+ }
+ // A short code carries only the scene and the order of three doors.
+ const cardId=()=>101+index*permutations.length+permutations.indexOf(order);
+ const challengeURL=()=>'https://anchor123456.github.io/toilet-rush/#door='+cardId();
+ function recall(id){
+  const k=Number(id)-101;
+  if(!/^1[0-9]{2}$/.test(id)||k<0||k>=cases.length*permutations.length)return false;
+  if(!win.open){document.body.classList.add('q-live');win.showModal();}
+  order=permutations[k%permutations.length];duel=false;round=1;totals=[0,0];
+  next(Math.floor(k/permutations.length),true);
+  return true;
+ }
+ function arrive(){
+  const code=location.hash.match(/^#door=(1[0-9]{2})$/);
+  if(!code||win.open||document.body.dataset.game!=='intro'||document.querySelector('dialog[open]')||W.RushAlbum?.open)return;
+  if(recall(code[1]))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ }
+ function invite(){
+  const link=challengeURL();
+  return '<section class="q-cover q-id"><small>'+curr().venue+'　/　同题挑战</small><h2 id="q-title" tabindex="-1">换朋友来猜</h2><div class="q-paper">题号 <b>'+cardId()+'</b></div><p>朋友打开链接，看到的三扇门跟你一样。<br>你的选择和得分会保密。</p>'+
+    '<textarea class="q-full-url" rows="2" aria-label="本题链接" readonly spellcheck="false">'+link+'</textarea>'+
+    '<div class="q-id-actions">'+button('copy','复制同题链接','q-gold')+(typeof navigator.share==='function'?button('send','分享…','q-mint'):'')+'</div>'+
+    '<div role="status" class="q-join-note">离线玩，去「选幕」里输题号就行。</div>'+button('result','返回结果','q-lite')+'</section>';
+ }
+ function join(){
+  return '<section class="q-cover q-id"><small>同题挑战</small><h2 id="q-title" tabindex="-1">朋友出了哪一题？</h2><p>输入三位题号，门的位置也会一样。</p><input inputmode="numeric" pattern="[0-9]{3}" type="text" maxlength="3" autocomplete="off" placeholder="101 – 172" class="q-number" aria-label="三位题号">'+
+   '<div class="q-join-note" role="status">玩完一幕，点「给朋友猜」就有题号。</div>'+button('load','就猜这题','q-gold')+button('library','回到选幕','q-lite')+'</section>';
+ }
+ function notify(text){const el=root.querySelector('.q-join-note');if(mode==='invite'&&el)el.textContent=text;}
+ async function offer(system){
+  const link=challengeURL();
+  if(system&&typeof navigator.share==='function'){
+   try{await navigator.share({title:'憋不住啦！',text:curr().venue+'的三扇门，你猜哪扇会先开？',url:link});return}
+   catch(err){if(err.name==='AbortError')return;}
+  }
+  try{await navigator.clipboard.writeText(link);notify('链接已复制，可以粘贴给朋友了。');}
+  catch{const el=root.querySelector('.q-full-url');if(!el)return;el.focus();el.select();notify('长按上面的链接复制，也可以直接告诉朋友题号。');}
+ }
+ function close(){
+  haltDrag();win.close();counter();document.body.classList.remove('q-live');
+  document.getElementById('quick-start').focus({preventScroll:true});
+ }
+ function next(i,same=false){
+  if(!cases[i])return;
+  index=i;
+  if(!same||!order.length){
+   const pool=permutations.filter(q=>q!==order);
+   order=pool[Math.floor(Math.random()*pool.length)];
+  }
+  pick=null;answers=[];mode='choose';render();
+ }
+ function begin(){
+  if(win.open)return;
+  unlock();duel=false;round=1;totals=[0,0];document.body.classList.add('q-live');win.showModal();
+  next(save.cursor);sound('click');
+ }
+ function finish(action,target=pick){
+  if(!['talk','gift'].includes(mode)||pick===null||!ids.includes(action)||!(target>=0&&target<=2))return;
+  const a=judge(curr(),order,pick,action,target);
+  answers.push(a);
+  if(duel&&answers.length===1){mode='handoff';pick=null;sound('stamp');render();return}
+  if(duel){totals[0]+=answers[0].score;totals[1]+=answers[1].score;}
+  mode='out';save.scores[index]=Math.max(save.scores[index],...answers.map(a=>a.score));save.cursor=(index+1)%cases.length;
+  try{localStorage.setItem(storageKey,JSON.stringify(save))}catch{}
+  counter();sound(a.success?'door':'knock');render();
+ }
+ function line(person,words,k=0,hero=false,mood='ok'){
+  return '<div class="q-line"><div class="q-face">'+W.RushArt.face(k,mood,hero)+'</div><div><b>'+person+'</b><p>'+words+'</p></div></div>';
+ }
+ function progress(a){
+  return '<div class="q-stamps" aria-label="本轮得分 '+a.score+' 枚"><b class="'+(a.correct?'yes':'')+'">'+(a.correct?'✓ 猜中了':'没猜中')+'</b><b class="'+(a.success?'yes':'')+'">'+(a.success?'✓ 抢到空位':'错失空位')+'</b></div>';
+ }
+ function displayAnswer(a,player){
+  return '<section class="q-score"><div><b>'+player+' · '+(a.pick+1)+' 号</b><span>'+a.move+'</span><strong>'+a.score+' 印</strong></div><p><b>'+(a.who+1)+' 号先开。</b>'+a.why+'</p>'+progress(a)+'</section>';
+ }
+ function stage(c){
+  const ended=mode==='out',result=answers[0],dropped=mode==='gift';
+  const doors=order.map((role,i)=>{
+   const a=c.actors[role],on=pick===i,open=ended&&result.who===i;
+   const selected=on?' is-here':'',hint=ended?open?'先开门':i===result.natural?'原本最快':on?'你猜的':'还在等':dropped?'递给这位':mode==='choose'?'猜这扇':on?'我选的':'换这扇';
+   const tone=ended&&on&&!result.success?'angry':'neutral';
+   return '<button type="button" data-q="door" data-i="'+i+'" data-slot="'+i+'" class="q-cell'+selected+'" '+(ended?'disabled':'aria-pressed="'+on+'"')+' aria-label="'+(i+1)+' 号门，'+a.a+'，'+a.b+'，'+hint+'"><span class="q-hint">'+a.a+'<br>'+a.b+'</span>'+
+    door({i,scene:index,face:face(index,role),open,mood:tone,busy:ended&&on&&!result.success&&result.action==='knock'})+
+    '<span class="q-point">'+hint+'</span></button>';
+  }).join('');
+  return '<div class="q-set">'+doors+'</div>';
+ }
+ function drawGrid(){
+  return '<div class="q-head"><small>猜门快局　/　'+count(save.scores)+' 枚印记</small><h2 id="q-title" tabindex="-1">换一个地方猜</h2><p>猜对一枚，进门再得一枚。每幕保留最好的一次。</p></div><div class="q-select">'+
+    cases.map((scene,i)=>button('scene','<i style="background:'+colors[i]+'">'+sign(i)+'</i><strong>'+scene.venue+'</strong><small>'+['未集印','◆ 一枚','◆◆ 两枚'][save.scores[i]]+'</small>','q-scene'+(index===i?' q-on':''),'data-i="'+i+'"')).join('')+'</div>'+button('back','回到这局','q-plain wide');
+ }
+ function handoff(){
+  return '<div class="q-cover"><div class="q-token">'+sign(index)+'</div><small>双人同题　/　第一位已选好</small><h2 id="q-title" tabindex="-1">轮到第二位啦！</h2><p>把手机传给朋友。题目和门的位置一样，<br>两人都选完再揭晓。</p>'+button('ready','接好了，我来猜','q-mint wide')+'</div>';
+ }
+ function duoResult(c){
+  const [x,y]=answers;
+  const last=round===3,lead=last?totals:[x.score,y.score],winner=lead[0]===lead[1]?'平局':lead[0]>lead[1]?'第一位赢了':'第二位赢了';
+  return '<div class="q-head"><small>双人三幕　'+round+' / 3　·　'+c.venue+'</small><h2 id="q-title" tabindex="-1">'+(last?'总分':'本幕')+winner+'！</h2><p>原本 '+(x.natural+1)+' 号最快。'+c.why+'</p></div><div class="q-comparison">'+displayAnswer(x,'第一位')+displayAnswer(y,'第二位')+'</div><div class="q-end-actions"><span class="q-totals">总分　'+totals[0]+' ∶ '+totals[1]+'</span>'+button('next',last?'再比三幕':'下一幕再比','q-gold')+'</div>';
+ }
+ let back='choose';
+ function render(){
+  haltDrag();const c=curr(),out=mode==='out',a=answers[0];
+  win.style.setProperty('--accent',colors[index]);
+  win.dataset.mode=mode;
+  let body='';
+  const canSwap=!['list','handoff','invite','join'].includes(mode)&&answers.length===0&&(!duel||round===1);
+  const bar='<div class="q-topbar">'+button('home','<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>首页','q-lite')+
+    '<b>猜门快局</b>'+
+    (mode==='list'?button('code','输题号','q-switch'):canSwap?button('duel',duel?'转单人':'双人玩','q-switch','aria-pressed="'+duel+'"'):duel?'<strong>双人同题</strong>':'<strong>'+count(save.scores)+' / 24 印</strong>')+'</div>';
+  if(mode==='list')body=drawGrid();
+  else if(mode==='invite')body=invite();
+  else if(mode==='join')body=join();
+  else if(mode==='handoff')body=handoff();
+  else if(duel&&out)body=duoResult(c);
+  else {
+   const pickActor=pick===null?null:c.actors[order[pick]],gift=mode==='gift';
+   const headline=mode==='choose'?'哪扇门会先开？':gift?'谁更需要'+c.tool+'？':out?a.tag+'！':'选了 '+(pick+1)+' 号，怎么办？';
+   const note=out?(a.natural===a.who?(a.who+1)+' 号果然先开了。':'本来 '+(a.natural+1)+' 号最快，'+(a.who+1)+' 号却先开了。')+(a.success?'你赶上了！':'后面的人抢先一步。'):gift?'把'+c.tool+'拖到门上，或直接点一扇门。':mode==='talk'?(c.rival?.hint||'还能改选。你的一句话，可能让别人抢先。'):c.setup;
+   body='<div class="q-head"><div class="q-heading"><small><i>'+sign(index)+'</i>'+num(index)+'　'+c.venue+'</small>'+
+     (duel?'<span>'+round+' / 3 幕　·　第 '+(answers.length+1)+' 位</span>':button('list','选幕　'+num(index)+'/12','q-episodes'))+'</div>'+
+     '<h2 id="q-title" tabindex="-1">'+headline+'</h2><p>'+note+'</p></div>'+stage(c);
+   body+='<div class="q-bottom">';
+   if(out){
+    body+=progress(a)+line(a.move,a.why,face(index,order[a.who]),false,a.success?'helped':'ok')+
+      '<p class="q-reason"><b>看懂线索</b> '+c.why+'</p><div class="q-end-actions">'+button('redo','换个做法','q-plain')+button('next','下一幕','q-gold')+'</div><div class="q-end-links">'+button('replay','重新洗牌','q-lite')+button('invite','给朋友猜','q-lite')+button('duel','双人玩','q-lite')+'</div>';
+   }else if(mode==='choose'){
+     body+=line('黄小急　·　'+c.title,'先看三扇门上的动静，再点你觉得会先开的那一扇。',index,true)+
+       '<div class="q-explain"><b>猜得准</b><span>＋1 印</span><b>进得去</b><span>＋1 印</span></div>';
+   }else if(gift){
+    body+=line(pickActor.name,pickActor.aside,face(index,order[pick]))+
+     '<div class="q-give">'+button('cancel','先不递','q-plain')+button('token','<span>'+sign(index)+'</span>按住拖动 · '+c.tool,'q-gold q-token-button','aria-label="把'+c.tool+'递给所选的 '+(pick+1)+' 号门，或拖动到其他门"')+'</div>';
+   }else{
+    body+=line(pickActor.name,pickActor.aside,face(index,order[pick]))+
+     '<div class="q-tools">'+button('wait','守着不催','q-plain')+button('knock','敲两下','q-plain')+button('polite','礼貌问','q-mint')+button('shout','催一嗓子','q-coral')+
+       button('gift','<b>递'+c.tool+'</b><small>选一扇门帮忙</small>','q-gold wide')+'</div>';
+   }
+   body+='</div>';
+  }
+  root.innerHTML=bar+body;
+  win.scrollTop=0;root.querySelector('#q-title')?.focus({preventScroll:true});
+ }
+ // A completed drag may consume the browser's next synthetic click.
+ // Handle stationary taps at touchend. Native scroll, cancelled touches, mouse and keyboard keep their defaults.
+ let finger=null;
+ root.addEventListener('touchstart',e=>{
+  const b=e.target.closest('button[data-q]');
+  if(!b||b.disabled||e.touches.length!==1){finger=null;return;}
+  const touch=e.touches[0];
+  finger={b,x:touch.clientX,y:touch.clientY,id:touch.identifier};
+ },{passive:true});
+ root.addEventListener('touchmove',e=>{
+  const t=e.touches[0];
+  if(!finger||e.touches.length!==1||Math.hypot(t.clientX-finger.x,t.clientY-finger.y)>7)finger=null;
+ },{passive:true});
+ root.addEventListener('touchcancel',()=>{finger=null;},{passive:true});
+ root.addEventListener('touchend',e=>{
+  const f=finger;finger=null;
+  if(!f||e.touches.length||!e.cancelable||!root.contains(f.b)||f.b.disabled)return;
+  const end=e.changedTouches[0];
+  if(end.identifier!==f.id||Math.hypot(end.clientX-f.x,end.clientY-f.y)>7)return;
+  if(document.elementFromPoint(end.clientX,end.clientY)?.closest('button[data-q]')!==f.b)return;
+  e.preventDefault();f.b.click();
+ },{passive:false});
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]'); if(!b||b.disabled||!win.open||!root.contains(b))return;
+  const action=b.dataset.q,id=Number(b.dataset.i);
+  if(ignoreClick&&e.detail&&b.dataset.q==='token'){ignoreClick=false;return;}
+  if(action==='home'){close();return;}
+  if(action==='invite'){mode='invite';render();return;}
+  if(action==='result'){mode='out';render();return;}
+  if(action==='code'){mode='join';render();return;}
+  if(action==='library'){mode='list';render();return;}
+  if(action==='load'){
+   const input=root.querySelector('.q-number');
+   if(!recall(input.value.trim())){root.querySelector('.q-join-note').textContent='请输入 101 到 172 之间的三位题号。';input.focus();input.select();}
+   return;
+  }
+  if(action==='copy'||action==='send'){offer(action==='send');return;}
+  if(action==='duel'){
+   duel=!duel;round=1;totals=[0,0];next(mode==='out'?(index+1)%cases.length:index,mode!=='out');return;
+  }
+  if(action==='scene')return next(id);
+  if(action==='list'){back=mode;mode='list';render();return;}
+  if(action==='back'){mode=back;render();return;}
+  if(action==='next'){
+   if(duel){if(round===3){totals=[0,0];round=1;}else round++;}
+   return next((index+1)%cases.length);
+  }
+  if(action==='replay')return next(index);
+  if(action==='ready'){mode='choose';render();return;}
+  if(action==='redo'){answers=[];mode='talk';render();return;}
+  if(action==='door'){
+   if(mode==='gift')return finish('gift',id);
+   pick=id;mode='talk';sound('click');render();return;
+  }
+  if(action==='cancel'){mode='talk';render();return;}
+  if(action==='gift'){mode='gift';render();return;}
+  if(action==='token')return finish('gift',pick);
+  if(ids.includes(action))finish(action);
+ });
+ function destination(e){
+  return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]');
+ }
+ root.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('[data-q=token]');
+  if(!b||mode!=='gift'||drag||e.button!==0)return;
+  drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};b.setPointerCapture(drag.id);
+ });
+ root.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+  if(!drag.ghost){
+   drag.ghost=document.createElement('div');drag.ghost.className='q-float';drag.ghost.textContent=curr().tool;root.append(drag.ghost);
+  }
+  const g=drag.ghost;g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+  const target=destination(e);root.querySelectorAll('[data-slot]').forEach(el=>el.classList.toggle('drop-ready',el===target));
+ });
+ root.addEventListener('pointerup',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const hit=destination(e),gesture=!!drag.ghost;
+  haltDrag();
+  if(gesture){finger=null;ignoreClick=true;setTimeout(()=>{ignoreClick=false},75);if(hit)finish('gift',Number(hit.dataset.slot));}
+ });
+ ['pointercancel','lostpointercapture'].forEach(k=>root.addEventListener(k,e=>{if(drag?.id===e.pointerId)haltDrag();}));
+ win.addEventListener('cancel',e=>{e.preventDefault();if(mode==='invite'){mode='out';render()}else if(mode==='join'){mode='list';render()}else if(mode==='gift'){mode='talk';render()}else if(mode==='list'){mode=back;render()}else close()});
+ win.addEventListener('keydown',e=>{
+  if(mode==='join'&&e.key==='Enter'&&e.target.matches('.q-number')){e.preventDefault();root.querySelector('[data-q=load]').click();return;}
+  if(e.repeat||mode==='handoff'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(['choose','gift','talk'].includes(mode)&&/^[123]$/.test(e.key)){
+   e.preventDefault();root.querySelector('[data-slot="'+(Number(e.key)-1)+'"]')?.click();
+  }
+ });
+ document.getElementById('quick-start').addEventListener('click',begin);
+ W.addEventListener('hashchange',arrive);
+ W.addEventListener('load',arrive,{once:true});
+ return {get open(){return win.open},counter};
+};
+})(window);
+
+</script>
+<script>
+/* Mobile movement uses swept local samples of the level's walls.
+   No route hint or route solution is used. Each tap buys one short walk. */
+((W)=>{
+'use strict';
+const len=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+const clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
+const move=(a,b,f)=>({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f});
+function fits(walls,x,y,r){
+ if(x<r||y<r||x>1000-r||y>620-r)return false;
+ return !walls.some(o=>{const dx=x-clamp(x,o.x,o.x+o.w),dy=y-clamp(y,o.y,o.y+o.h);return dx*dx+dy*dy<r*r-.001});
+}
+function clear(walls,a,b,r=16.02){
+ const n=Math.max(1,Math.ceil(len(a,b)/3));
+ for(let i=1;i<=n;i++){const p=move(a,b,i/n);if(!fits(walls,p.x,p.y,r))return false;}
+ return true;
+}
+const grids=new WeakMap();
+function grid(walls){
+ if(grids.has(walls))return grids.get(walls);
+ const step=8,cols=126,rows=78,n=cols*rows;
+ const solid=new Uint8Array(n);
+ for(let i=0;i<n;i++){
+  const x=i%cols*step,y=(i/cols|0)*step;
+  if(x<17||y<17||x>983||y>603)solid[i]=1;
+ }
+ for(const b of walls){
+  for(let v=Math.max(0,Math.floor((b.y-18)/step));v<=Math.min(rows-1,Math.ceil((b.y+b.h+18)/step));v++)
+   for(let u=Math.max(0,Math.floor((b.x-18)/step));u<=Math.min(cols-1,Math.ceil((b.x+b.w+18)/step));u++){
+    const dx=u*step-clamp(u*step,b.x,b.x+b.w),dy=v*step-clamp(v*step,b.y,b.y+b.h);
+    if(dx*dx+dy*dy<17.5**2)solid[v*cols+u]=1;
+   }
+ }
+ const area={step,cols,n,solid,point:i=>({x:i%cols*step,y:(i/cols|0)*step})};
+ grids.set(walls,area);return area;
+}
+function pathTo(e,goal){
+ const w=e.level.walls,a=e.player,d=len(a,goal);
+ if(d<14)return [];
+ const b=d>260?move(a,goal,260/d):goal;
+ if(clear(w,a,b))return [b];
+ const {step,cols,n,solid,point}=grid(w);
+ const center=Math.round(a.y/step)*cols+Math.round(a.x/step);
+ let seed=-1,min=Infinity;
+ for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){
+  const k=center+v*cols+u,p=point(k),r=len(a,p);
+  if(k>=0&&k<n&&!solid[k]&&r<min&&clear(w,a,p,15.999)){min=r;seed=k}
+ }
+ if(seed<0)return [];
+ const prev=new Int16Array(n),steps=new Int16Array(n),list=new Int16Array(n);
+ let count=1,best=seed,near=len(point(seed),b);
+ prev.fill(-1);prev[seed]=seed;steps[seed]=0;list[0]=seed;
+ for(let h=0;h<count;h++){
+  const i=list[h],p=point(i),r=len(p,b);
+  if(r<near){best=i;near=r;if(r<step*.62)break}
+  if(steps[i]>=Math.min(39,Math.ceil(d/step)+16))continue;
+  for(const diff of [-1,1,-cols,cols]){
+   const k=i+diff;
+   if(prev[k]!==-1||solid[k])continue;
+   prev[k]=i;steps[k]=steps[i]+1;list[count++]=k;
+  }
+ }
+ if(best===seed||near>len(a,b)-6)return [];
+ const raw=[];
+ for(let i=best;i!==seed;i=prev[i])raw.push(point(i));
+ raw.push(point(seed));raw.reverse();
+ if(near<15&&clear(w,point(best),b))raw.push(b);
+ const route=[];let here=a;
+ for(let i=0;i<raw.length;){
+  let to=raw.length-1;
+  while(to>i&&!clear(w,here,raw[to],16.55))to--;
+  here=raw[to];route.push(here);i=to+1;
+ }
+ return route;
+}
+const words=[
+ ['抱歉！卡还在打。','走这边，我挡住经理！','这会我替你开。'],
+ ['撒点葱花？先让你过！','借过可以，端稳这碗！','小心背后的汤！'],
+ ['收管子！快过去！','地还湿，慢点啊。','先走，我去关水。'],
+ ['弯点腰，别挡字幕。','借过可以，不许剧透！','这排我给你留着。'],
+ ['车我挪，你先走！','别踩到我的桃！','这条道不查小票！'],
+ ['票先收好，跟我走！','赶车？先把包抱好。','前面那位也在赶车。'],
+ ['企鹅都给你让路啦。','别急，玻璃是实心的。','馆长，先放他过！'],
+ ['串儿帮你拿着，快去！','别把我的棚拽走了！','回来记得取锅盔。'],
+ ['我来挡镜头，你快跑！','还以为你要去抢捧花。','这次真不拉你合影。'],
+ ['箱子我挪开了！','说好了，不算插队。','比登机还急？快去！'],
+ ['嘘，我假装没看见。','脚步轻点，展柜在响。','这件展品会跑！'],
+ ['我替你按住车门！','栏杆边风大，当心！','先别挥手告别，快去！']
+];
+W.RushFoot=function({engine:e,canvas,renderer,touch,toast,reducedMotion}){
+ const $=s=>document.getElementById(s),call=$('yield-button'),bubble=$('road-call'),tip=$('control-label');
+ const portrait=matchMedia('(orientation:portrait) and (max-width:850px)');
+ let route=[],gesture=null,drift=0,stale=0,last=1e5,tracked=null,nearby=null,cool=0,saidUntil=0;
+ let lastUI='',map=e.levelIndex,autoZoom=true,preference;
+ try{preference=localStorage.getItem('rush-zoom-v5');}catch{}
+ if(preference!==null&&preference!==undefined)autoZoom=preference!=='wide';
+ function zoom(on,save=true){
+  autoZoom=on;document.body.classList.toggle('nearby',on&&portrait.matches);
+  $('near-toggle').setAttribute('aria-pressed',String(on&&portrait.matches));
+  $('near-toggle').textContent=on&&portrait.matches?'全图':'放大';
+  if(save)try{localStorage.setItem('rush-zoom-v5',on?'follow':'wide')}catch{}
+  gesture=null;route=[];
+ }
+ function stop(){route=[];gesture=null;stale=drift=0;last=1e5;tip.textContent='点地走一段　·　拖动控制方向'}
+ function clearInput(){stop();bubble.hidden=true;saidUntil=0}
+ function screen(name){
+  if(name==='road'){zoom(autoZoom,false);lastUI='';}
+  if(name==='intro'){tracked=null;cool=0;nearby=null;map=-1;lastUI='';}
+  if(name!=='road')clearInput();
+ }
+ portrait.addEventListener?.('change',()=>{zoom(autoZoom,false);});
+ function worldPoint(x,y){
+  const rect=canvas.getBoundingClientRect(),v=renderer.viewport;
+  if(!v||!rect.width||!rect.height)return null;
+  return {x:((x-rect.left)*v.pixelW/rect.width-v.ox)/v.scale,y:((y-rect.top)*v.pixelH/rect.height-v.oy)/v.scale};
+ }
+ function say(text,good=true){
+  bubble.textContent=text;bubble.classList.toggle('nice',good);
+  bubble.hidden=false;saidUntil=e.time+1.8;
+ }
+ function setPath(target){
+  const d=len(e.player,target);
+  stop();
+  if(d<21){e.player.vx=0;e.player.vy=0;return;}
+  route=pathTo(e,target);
+  if(!route.length){say('这边挤不过去，点一下空地。',false);return;}
+  tip.textContent='点脚下停住　·　按住夹紧或冲刺';
+ }
+ const ready=()=>e.state==='playing'&&!W.RushAlbum.open&&document.body.dataset.game==='road'&&!document.hidden;
+ canvas.addEventListener('pointerdown',ev=>{
+  if(!ready()||gesture||ev.button!==0)return;
+  const world=worldPoint(ev.clientX,ev.clientY);if(!world)return;
+  ev.preventDefault();canvas.focus({preventScroll:true});stop();
+  gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,dx:0,dy:0,drag:false,world};
+  canvas.setPointerCapture(ev.pointerId);
+ });
+ canvas.addEventListener('pointermove',ev=>{
+  if(!gesture||gesture.id!==ev.pointerId)return;
+  const dx=ev.clientX-gesture.x,dy=ev.clientY-gesture.y,m=Math.hypot(dx,dy);
+  if(!gesture.drag&&m<8)return;
+  gesture.drag=true;gesture.dx=dx/Math.max(26,m);gesture.dy=dy/Math.max(26,m);
+  if(m>52){gesture.x=ev.clientX-dx*52/m;gesture.y=ev.clientY-dy*52/m;}
+ });
+ function release(ev){
+  if(!gesture||gesture.id!==ev.pointerId)return;const g=gesture;gesture=null;
+  if(ev.type==='pointerup'&&ready()&&!g.drag)setPath(g.world);
+ }
+ for(const key of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(key,release);
+ canvas.addEventListener('contextmenu',ev=>ev.preventDefault());
+ $('joystick').addEventListener('pointerdown',stop,{capture:true});
+ function input(base,dt){
+  if(!ready())return base;
+  if(touch.stickId!==null||base.x||base.y){if(route.length||gesture)stop();return base;}
+  if(gesture?.drag)return {...base,x:gesture.dx,y:gesture.dy};
+  while(route.length){
+   const next=route[0],d=len(next,e.player);
+   if(d<(route.length===1?4:5.5)){route.shift();last=1e5;stale=0;if(!route.length)stop();continue;}
+   if(d<last-.35){last=d;stale=0}else stale+=dt;
+   drift+=dt;
+   if(stale>.85||drift>6.8){stop();say('被挡住了，换个落脚点。',false);return base;}
+   const pace=Math.max(d,route.length===1?11:7);
+   return {...base,x:(next.x-e.player.x)/pace,y:(next.y-e.player.y)/pace};
+  }
+  return base;
+ }
+ function closest(){
+  let out=null,dist=112;
+  for(const n of e.npcs){
+   if(n.movedForMe||n.yieldUntil>e.time)continue;
+   const d=len(n,e.player);if(d>dist||!clear(e.level.walls,n,e.player,2))continue;
+   dist=d;out=n;
+  }return out;
+ }
+ function ask(){
+  if(!ready())return;
+  nearby=closest();
+  if(e.time<cool){say('喘口气，马上就能再喊。',false);return;}
+  if(!nearby){say('等路人头顶冒出气泡，再喊借过。',false);return;}
+  const n=nearby,p=e.player,r=Math.max(1,len(n,p));
+  const dx=(n.y-p.y)/r,dy=(p.x-n.x)/r;
+  let shift={x:0,y:0};
+  for(const z of [27,-27,18,-18,10,-10]){
+   if(fits(e.level.walls,n.x+dx*z,n.y+dy*z,10)){
+    shift={x:dx*z,y:dy*z};break;
+   }
+  }
+  n.yieldUntil=e.time+2.45;n.yieldStart=e.time;n.shift=shift;n.aside={x:0,y:0};n.movedForMe=true;
+  cool=e.time+3.5;tracked=n;nearby=null;
+  const quips=words[e.level.chapter];say(quips[e.greeted%quips.length]);e.greeted++;
+ }
+ call.addEventListener('click',ask);
+ function after(dt){
+  if(e.levelIndex!==map||cool>e.time+3.51||tracked&&!e.npcs.includes(tracked)){
+   tracked=null;nearby=null;cool=0;map=e.levelIndex;lastUI='';saidUntil=0;
+  }
+  if(e.state!=='playing')return;
+  if(tracked){
+   const n=tracked;
+   const f=clamp(Math.min(e.time-n.yieldStart,n.yieldUntil-e.time)*6,0,1);
+   n.aside={x:n.shift.x*f,y:n.shift.y*f};
+   if(n.yieldUntil<=e.time){n.aside=null;tracked=null;}
+   else if(!n.reward&&len(n,e.player)<e.player.r+n.r+7){
+    n.reward=true;e.chain++;const bonus=Math.min(3,e.chain)*25;e.street.score+=bonus;
+    e.effects.push({life:.92,x:e.player.x,y:e.player.y-22,text:(e.chain>1?e.chain+' 连让':'借过')+' +'+bonus,kind:'tissue'});
+    say((e.chain>1?e.chain+' 次连让！':'顺利借过！')+'　体面 +'+bonus);
+   }
+  }
+  if(saidUntil&&saidUntil<e.time){bubble.hidden=true;saidUntil=0;}
+  nearby=closest();
+  const active=!!nearby&&cool<=e.time;
+  const label=cool>e.time?Math.ceil(cool-e.time)+' 秒':active?'快喊一声':'靠近路人';
+  if(label!==lastUI){
+   lastUI=label;call.classList.toggle('available',active);call.querySelector('small').textContent=label;
+   call.setAttribute('aria-label','借过 · '+label);
+  }
+ }
+ renderer.overlay=(c,s,t,v)=>{
+  if(s.state!=='playing')return;
+  const p=s.player; c.save();
+  if(route.length){
+   const dest=route[route.length-1],r=10+Math.sin(t*7)*1.8;
+   c.lineWidth=6;c.strokeStyle='#114e4a';c.beginPath();c.arc(dest.x,dest.y,r,0,Math.PI*2);c.stroke();c.lineWidth=3;c.strokeStyle='#ffe16a';c.stroke();c.fillStyle='#184f40';c.beginPath();c.arc(dest.x,dest.y,2.4,0,Math.PI*2);c.fill();
+  }
+  if(nearby&&cool<=e.time){
+   const q=nearby,yy=Math.max(13,q.y-46+2*Math.cos(t*5)),xx=clamp(q.x,18,982);
+   c.fillStyle='#ffe18b';c.strokeStyle='#183c3e';c.lineWidth=2.3;c.beginPath();c.roundRect(xx-15,yy-10,30,18,7);c.fill();c.stroke();
+   for(let a=-1;a<=1;a++){c.beginPath();c.arc(xx+7*a,yy-1,2.2,0,Math.PI*2);c.fillStyle='#153736';c.fill();}
+  }
+  if(gesture?.drag){
+   const g=gesture,pt=worldPoint(g.x,g.y),sc=canvas.clientWidth/v.pixelW*v.scale;
+   if(pt){c.fillStyle='#0f393e55';c.strokeStyle='#fffdeeb8';c.lineWidth=2/sc;c.beginPath();c.arc(pt.x,pt.y,29/sc,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#8ef2c2c9';c.beginPath();c.arc(pt.x+g.dx*22/sc,pt.y+g.dy*22/sc,12/sc,0,Math.PI*2);c.fill();c.stroke();}
+  }
+  c.restore();
+ };
+ return {clear:clearInput,screen,call:ask,after,input,dirty:true,zoom};
+};
+})(window);
+
+</script>
+<script>
+/* All costs, character reactions and waiting rules still come from ToiletDrama.Queue. */
+((w)=>{
+ const {door}=w.RushSigns;
+ const labels={neutral:'有人',angry:'生气了',refused:'婉拒',conceded:'答应了',helped:'在收拾',flustered:'紧张了',taken:'被抢先'};
+ const roleId=role=>Math.max(0,['soft','busy','proud','kind','gamer','shy','paper','joke','tough','lazy'].indexOf(role));
+ function queue(ui,q,esc,opt){
+  const free=q.firstOpened!==null,sel=q.selected,p=q.stalls[sel],can=p&&!p.taken&&!free;
+  const tiles=q.stalls.map((d,i)=>{
+   const open=d.status==='free',chosen=sel===i,pred=q.selection===i;
+   const doListen=!d.heard&&!d.taken,tag=open?'':d.attitude!=='neutral'?labels[d.attitude]:q.rival===i?'有人盯着':'';
+   const head=door({i,scene:ui.level,face:roleId(d.role),mood:d.attitude,open,tag,busy:chosen&&q.lastAction==='knock'&&ui.freshKnock});
+   const hint=open?'快进去！':chosen?'正在守位':d.heard?esc(d.name):'点门守位';
+   const readback=d.heard?esc(d.clue):'还没听清';
+   const button='<button type="button" class="v-door-main" data-drama="'+(open?'enter':'select')+'" aria-pressed="'+chosen+'" aria-label="'+(open?'进入':chosen?'守在':'选中')+d.label+'"'+(free&&!open?' disabled':'')+'>'+head+'<span class="door-meta">'+hint+'</span></button>';
+   let actions='';
+   if(open)actions=opt('enter','进这间');
+   else if(!free){
+    actions=opt('listen',doListen?'听一下 · 1秒':d.taken?'被抢先':'已听过',!doListen);
+    if(!q.predictionLocked&&!d.taken)actions+=opt('predict',pred?'已猜 · 撤回':'猜它先开',!d.heard);
+    else if(pred)actions+='<span class="locked">猜了这间</span>';
+   }
+   return '<article class="drama-stall" data-door="'+i+'" data-attitude="'+d.attitude+'" data-open="'+open+'" data-selected="'+chosen+'" data-guess="'+pred+'">'+button+'<p class="door-clue">'+readback+'</p><div class="door-actions">'+actions+'</div></article>';
+  }).join('');
+  ui.freshKnock=false;
+  const last=[...q.feed].reverse();
+  const event=last.find(v=>v.kind==='event'&&v.id>ui.keeper);
+  const response=last.find(v=>v.kind==='reply');
+  const recent=last.find(v=>v.kind==='scene'||v.kind==='quip'||v.kind==='event');
+  const what=q.lastAction;
+  const addressed=p&&response&&response.who===p.name;
+  const n=sel+1;
+  let reply=free?{who:'门开了',text:'咔哒，'+(q.firstOpened+1)+' 号门空了。点绿门进去！'}:
+    ui.peekAction==='select'||ui.peekAction==='predict'||what==='listen'?p?.heard?{who:n+' 号 · '+p.name,text:p.clue,role:p.role}:{who:'黄小急',text:'我守在 '+n+' 号。听听动静，再决定怎么开口。'}:
+    ['knock','polite','rude','assist'].includes(what)&&response?response:
+    what==='wait'&&recent?recent:last[0];
+  if(!reply)reply={who:'黄小急',text:'先听听谁准备出来了。'};
+  const text=reply.text,agent=reply.role?roleId(reply.role):ui.level;
+  const phrase=free?'':q.rival!==null?'有人也盯着 '+(q.rival+1)+' 号，点门就能守位。':q.rivalTook!==null?'有人抢了 '+(q.rivalTook+1)+' 号，换一间试试。': q.predictionLocked?'守位可以换，猜门已锁定。': '猜谁本来会先出来。开口或等待后锁定。';
+  const info=free?'':(p?'守 '+n+' 号':'先点门')+'　·　'+(q.selection!=null?'已猜 '+(q.selection+1)+' 号':q.predictionLocked?'未猜门':'可以先听三扇门');
+  const portrait=w.RushArt.face(agent,free?'helped':addressed?p.attitude:'ok',!reply.role&&!free);
+  const talk='<div class="door-line" role="status"><div class="portrait-v4">'+portrait+'</div><div><b>'+esc(reply.who)+'</b><p>'+esc(text)+'</p></div>'+opt('history',ui.expanded?'收起':'回看')+'</div>';
+  const aside=event&&event!==reply&&!free?'<div class="door-aside">'+esc(event.text)+'</div>':'';
+  const assist=can&&p.aid?opt('assist',p.aid+(p.paper&&!q.tissues?' · 缺纸':' · 2秒'),p.used.assist||p.paper&&!q.tissues):'';
+  const history=ui.expanded?'<div class="door-history">'+last.map(v=>'<p><b>'+esc(v.who)+'</b> '+esc(v.text)+'</p>').join('')+'</div>':'';
+  const actions=free?'':'<section class="drama-cues"><div class="guard"><strong>'+info+'</strong><span>读对白时停钟</span></div><div class="drama-actions">'+
+   opt('knock',p?.used.knock?'再敲 · 2秒':'敲门 · 2秒',!can||p.used.knock>=2)+
+   opt('polite','礼貌问 · 3秒',!can||p.used.polite)+opt('rude','暴躁催 · 2秒',!can||p.used.rude)+assist+
+   opt('wait','等 4 秒')+opt('auto','等到有动静')+'</div></section>';
+  return '<div class="v-queue"><div class="queue-top"><div><div class="drama-kicker">候位区　·　纸巾 '+q.tissues+'</div><h2 tabindex="-1" id="drama-title">'+(free?'有空位了！':'三间都有人。')+'</h2></div><div class="grace"><b>候位 +'+Math.round(q.bonus*10)/10+' 秒</b><span>每关只补一次</span></div></div>'+
+    (phrase?'<p class="queue-tip">'+esc(phrase)+'</p>':'')+'<div class="drama-cards drama-doors">'+tiles+'</div>'+talk+aside+actions+history+'</div>';
+ }
+ function ready(stage,q){
+  const el=stage.querySelector('.v-queue');
+  if(el)el.dataset.free=String(q.firstOpened!==null);
+ }
+ w.RushDoors={queue,ready};
+})(window);
 
 </script>
 <script>
@@ -6757,6 +8003,8 @@ if(this.pendingWait>0&&!this.paused){
   let soundEnabled = stored.sound === true;
   let selected = 0, toastUntil = 0, helpWasPlaying = false, lastState = 'ready', lastResultHandled = false, animTime=0;
   const engine = new window.ToiletEngine({onEvent:handleEvent});
+  const foot=window.RushFoot({engine,canvas,renderer,touch,toast,reducedMotion});
+  const shorts=window.RushShorts({sound:t=>audio.play(t),unlock:()=>audio.unlock(),home:()=>home()});
   let investigationSeconds = 0, helpPausedDrama = false, wonRound = false;
   const dramaPanel = $('drama-panel');
   const drama = new window.DramaUI({
@@ -6798,7 +8046,7 @@ clearInput();engine.field.met=true;
   audio.setEnabled(soundEnabled);
   function persist() { try {localStorage.setItem('toilet-rush-twelve-v1',JSON.stringify({best,unlocked,sound:soundEnabled}));} catch (_) {} }
   function showOverlay(id) { for (const name of overlays) $(name).hidden=name!==id; }
-  function clearInput() {keys.clear();touch.x=0;touch.y=0;touch.sprint=false;touch.brace=false;touch.stickId=null;$('joystick-knob').style.transform='translate(-50%,-50%)';$('brace-button').classList.remove('active');$('sprint-button').classList.remove('active');}
+  function clearInput() {foot.clear();keys.clear();touch.x=0;touch.y=0;touch.sprint=false;touch.brace=false;touch.stickId=null;$('joystick-knob').style.transform='translate(-50%,-50%)';$('brace-button').classList.remove('active');$('sprint-button').classList.remove('active');}
   function toast(text,kind='') {if(!text)return;const el=$('event-toast');el.textContent=text;el.className='event-toast visible '+kind;toastUntil=performance.now()+2300;}
   function handleEvent(e) {
     if (!e || !e.type) return;
@@ -6818,6 +8066,7 @@ clearInput();engine.field.met=true;
 let runSeed=0,lastFinish=null,returnLevel=0;
   function screen(name){
    document.body.dataset.game=name;
+   foot.screen(name);
    $('road-info').hidden=name!=='road';
    if(['intro','road','end'].includes(name))window.scrollTo(0,0);
   }
@@ -6826,12 +8075,14 @@ let runSeed=0,lastFinish=null,returnLevel=0;
   function prepare(level=0){
     fieldPanel.close();fieldDecision=false;drama.hide();dramaPanel.inert=false;investigationSeconds=0;
     clearInput();selected=level;journey.prepare(level);lastResultHandled=false;lastState='ready';lastFinish=null;
-    engine.reset(journey.index);showOverlay('intro-overlay');$('scene-corner').hidden=true;$('pause-button').disabled=true;
+    engine.reset(journey.index);foot.dirty=true;showOverlay('intro-overlay');$('scene-corner').hidden=true;$('pause-button').disabled=true;
     $('event-toast').classList.remove('visible');toastUntil=0;updateTabs();screen('intro');
     document.querySelector('.chapter-tag').textContent='第 '+String(level+1).padStart(2,'0')+' 关　/　'+book.names[level];
     $('intro-line').textContent=level===0?'找对入口，躲开经理。到了门口，还得跟里面的人商量。':window.RushRoad.rules[level][1];
     $('start-button').lastChild.textContent=book.row(level).wins?'再闯一次':'出发，找厕所！';
-    $('start-button').focus({preventScroll:true});
+    $('journey-progress').textContent=book.run?'三关加演中':'已通关 '+book.save.levels.filter(l=>l.wins>0).length+' / 12';
+    shorts.counter();
+    if(document.activeElement!==document.body && !shorts.open)$('start-button').focus({preventScroll:true});
     refreshHUD(engine.getSnapshot());
   }
   function begin(level=selected){
@@ -6946,7 +8197,8 @@ const meter=$('road-info');
   }
   function input(){let x=touch.x,y=touch.y;if(keys.has('KeyA')||keys.has('ArrowLeft'))x-=1;if(keys.has('KeyD')||keys.has('ArrowRight'))x+=1;if(keys.has('KeyW')||keys.has('ArrowUp'))y-=1;if(keys.has('KeyS')||keys.has('ArrowDown'))y+=1;const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}return{x,y,sprint:touch.sprint||keys.has('ShiftLeft')||keys.has('ShiftRight'),brace:touch.brace||keys.has('Space')};}
   window.addEventListener('keydown',e=>{
-    if(book.open||fieldPanel.open)return;
+    if(book.open||fieldPanel.open||shorts.open)return;
+    if(e.code==='KeyE'&&!e.repeat&&engine.state==='playing'){e.preventDefault();foot.call();}
     const control=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space'];const s=engine.getSnapshot().state;
     const activatingPausedButton=s==='paused'&&e.code==='Space'&&e.target instanceof HTMLButtonElement;
     if(control.includes(e.code)&&(s==='playing'||s==='paused')&&!activatingPausedButton){e.preventDefault();if(s==='playing'&&$('help-overlay').hidden)keys.add(e.code);}
@@ -6954,7 +8206,7 @@ const meter=$('road-info');
   });
   window.addEventListener('keyup',e=>keys.delete(e.code));
   window.addEventListener('blur',()=>{clearInput();if(engine.getSnapshot().state==='playing')pause();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(engine.getSnapshot().state==='playing')pause();}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(engine.getSnapshot().state==='playing')pause();else if(drama.active&&!drama.paused&&$('help-overlay').hidden&&!book.open)drama.setPaused(true);}});
   $('start-button').addEventListener('click',()=>begin());$('pause-button').addEventListener('click',togglePause);$('resume-button').addEventListener('click',resume);$('restart-paused').addEventListener('click',()=>begin());$('help-button').addEventListener('click',openHelp);$('close-help').addEventListener('click',closeHelp);
   $('next-button').addEventListener('click',()=>{advancePage();});
   $('retry-button').addEventListener('click',()=>{begin();});
@@ -6979,24 +8231,24 @@ document.querySelector('.intro-art').innerHTML=window.RushArt.poster();
   book.boot({latest:()=>unlocked,canStart:()=>['intro','end'].includes(document.body.dataset.game),
     replay:i=>{book.clear();begin(i);},trio:r=>{returnLevel=selected;begin(r.route[0]);},
     restore:()=>{if(!drama.active&&engine.state==='playing')canvas.focus({preventScroll:true});}});
-  window.addEventListener('keydown',e=>{if(e.repeat||book.open||fieldPanel.open||!$('help-overlay').hidden)return;
+  window.addEventListener('keydown',e=>{if(e.repeat||shorts.open||book.open||fieldPanel.open||!$('help-overlay').hidden)return;
     if(e.code==='KeyB')$('book-button').click();
   });
   $('near-toggle').onclick=()=>{
     const on=document.body.classList.toggle('nearby');
     $('near-toggle').setAttribute('aria-pressed',String(on));
-    $('near-toggle').textContent=on?'全图':'放大';
+    $('near-toggle').textContent=on?'全图':'放大';foot.zoom(on);
     canvas.focus({preventScroll:true});window.scrollTo(0,0);
   };
   function fitOnTurn(){
-    if(['road','intro','end'].includes(document.body.dataset.game))window.scrollTo(0,0);
+    foot.dirty=true;if(['road','intro','end'].includes(document.body.dataset.game))window.scrollTo(0,0);
   }
   window.addEventListener('resize',fitOnTurn);
-  updateSoundButton();prepare();
+  updateSoundButton();prepare(unlocked>0&&!book.row(unlocked).wins?unlocked:0);
 
 
   let previous=performance.now(),hudClock=0;
-  function frame(now){const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;if(book.open){requestAnimationFrame(frame);return;}if(drama.active||lastResultHandled||fieldPanel.open){if(drama.active)drama.tickWait(dt);requestAnimationFrame(frame);return;}animTime+=dt;try{engine.update(dt,input());const s=engine.getSnapshot();renderer.render(s,{time:animTime,reducedMotion});if(audio.update)audio.update(s,dt);const combined=journey.total(s);const timed={...combined,time:combined.time+investigationSeconds};hudClock+=dt;if(hudClock>.05||s.state!==lastState){refreshHUD(timed);hudClock=0;}const limit = window.ToiletJourney.budget(selected);
+  function frame(now){const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;if(book.open||shorts.open){requestAnimationFrame(frame);return;}if(drama.active||lastResultHandled||fieldPanel.open){if(drama.active)drama.tickWait(dt);requestAnimationFrame(frame);return;}if(engine.state==="ready"&&renderer.drawnIntro&&!foot.dirty){requestAnimationFrame(frame);return;}renderer.drawnIntro=engine.state==="ready";foot.dirty=false;animTime+=dt;try{engine.update(dt,foot.input(input(),dt));foot.after(dt);const s=engine.getSnapshot();renderer.render(s,{time:animTime,reducedMotion});if(audio.update)audio.update(s,dt);const combined=journey.total(s);const timed={...combined,time:combined.time+investigationSeconds};hudClock+=dt;if(hudClock>.095||s.state!==lastState){refreshHUD(timed);hudClock=0;}const limit = window.ToiletJourney.budget(selected);
     if(timed.time>=limit) {
       const timeout={...timed,state:'lost',score:0,time:limit,reason:'time'};
       engine.pause();audio.update(timeout);audio.play('lose');finish(timeout);refreshHUD(timeout);
